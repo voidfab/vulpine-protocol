@@ -39,6 +39,6 @@ herdr_version: string | null,
  */
 hops: Array<AdminHerdrHop>,
 /**
- * Herdr-core on that host, under the hc backend only (absent under herdr09).
+ * herdr-core on that host, under the hc backend only (absent under herdr09).
  */
 hc?: AdminHerdrCoreState, };

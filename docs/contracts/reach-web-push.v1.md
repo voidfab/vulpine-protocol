@@ -1,6 +1,5 @@
 # reach-web-push.v1 — a gateway tells a browser with no link that a reply is held for it: one push with no body
 
-
 - Status: **experimental; both sides are built, and both are off by default**. Vigil registers when its
   Session → Notify switch is on. `experimental` is its label in the API catalog. Decided in
 .

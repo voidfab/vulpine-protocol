@@ -1,6 +1,5 @@
 # vulpine-gateway-client
 
-
 The shell-neutral Rust client of a Vulpine voice gateway. One tokio worker owns the WebSocket and runs the bind (the
 gateway hello, the client hello as a fresh or resumed owner, the accepted capabilities, then the session). It watches
 for receive silence, reconnects with jittered backoff and resumes the owner it was admitted as.

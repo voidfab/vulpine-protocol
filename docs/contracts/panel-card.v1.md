@@ -1,6 +1,5 @@
 # panel-card.v1 — the panel the brain or a tool fills, drawn in the conversation
 
-
 - Status: **landed on protocol 5, additive**, version 1.0. The kind `card.v1`, its body `CardSpec` and the block kinds below are in
   the protocol crate. The gateway validates, bounds, degrades and projects cards; the brain's `pi_show_render` sends
   them, and some tools fill [their own panels](#panels-the-tools-fill).

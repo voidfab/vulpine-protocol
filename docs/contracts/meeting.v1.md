@@ -1,7 +1,5 @@
 # meeting.v1 — typed meeting events into the Gateway's store
 
-<!-- docs: class=contract; status=living; verified=2026-12-17; stale_after=90d; sources=the gateway,the gateway,the gateway,the gateway,the gateway
-
 - Status: **gateway half built, off by default**. The events travel on an owner-local unix socket between
   an adapter and the Gateway, not on the WebSocket protocol, so no client sees them.
 - Producers: `meetctl` (the local two-leg path) and `meet-cloud` (the Media API path). meet-cloud does not send to a Gateway yet. Consumer: the Gateway's meeting inlet

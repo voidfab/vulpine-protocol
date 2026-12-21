@@ -1,0 +1,138 @@
+{
+  "_doc": "A synthetic first-generation pack: one flat `intent` choice, no cascade and no gates block, invented for decidectl's own tests.",
+  "state_schema": {
+    "utterance": "string: the words said so far, partial or final",
+    "final": "boolean: the recognizer marked the utterance final",
+    "silent_ms": "integer: milliseconds since the utterance last grew",
+    "playback": "one of idle | speaking: whether the assistant is talking right now",
+    "pending_card": "one of none | approval | question: a card awaiting the user's answer",
+    "follow_up_open": "boolean: the follow-up window after the last reply is still open",
+    "reading_open": "boolean: a read is in progress",
+    "home_undo_open": "boolean: a change can still be undone",
+    "home_open": "boolean: device verbs are available on this station",
+    "dictation_open": "boolean: a text field is focused for dictation",
+    "assistant_last_said": "object {text, ended_ms_ago}: the line the assistant last said aloud and how long ago its speakers fell silent; absent when it said nothing recent"
+  },
+  "model": "local",
+  "questions": {
+    "intent": {
+      "type": "choice",
+      "instructions": {
+        "question": "Which verb does `utterance` mean?",
+        "focus": "Pick none when the words commit to nothing."
+      },
+      "criteria": {
+        "hangup": {
+          "what": "End the session",
+          "ways": [
+            "that is all"
+          ]
+        },
+        "status": {
+          "what": "Ask for status",
+          "ways": [
+            "status please"
+          ]
+        },
+        "recalibrate": {
+          "what": "Re-measure the microphone",
+          "ways": [
+            "fix the mic"
+          ]
+        },
+        "reading": {
+          "what": "Drive the text being read (only while reading_open is true)",
+          "ways": [
+            "hold the read"
+          ]
+        },
+        "undo": {
+          "what": "Reverse the last change (only while home_undo_open is true)",
+          "ways": [
+            "undo that"
+          ]
+        },
+        "devices": {
+          "what": "Change a device (only while home_open is true)",
+          "ways": [
+            "lamp off"
+          ]
+        },
+        "dictation": {
+          "what": "Type words (only while dictation_open is true)",
+          "ways": [
+            "type this in"
+          ]
+        },
+        "thinking": {
+          "what": "Change how hard the assistant thinks",
+          "ways": [
+            "think harder"
+          ]
+        },
+        "ack": {
+          "what": "Acknowledge, with nothing to do",
+          "ways": [
+            "okay"
+          ]
+        },
+        "none": {
+          "what": "Anything else",
+          "ways": [
+            "tell me a story"
+          ]
+        }
+      }
+    },
+    "is_command": {
+      "type": "noul",
+      "instructions": {
+        "question": "Is `utterance` addressed to the assistant?",
+        "focus": "Speech in the room reaches the microphone whichever listener it is meant for."
+      },
+      "criteria": {
+        "true": {
+          "what": "Meant for the assistant",
+          "examples": [
+            "start the timer",
+            "what time is it",
+            "yes please"
+          ]
+        },
+        "false": {
+          "what": "Meant for someone else",
+          "examples": [
+            "I think we should leave",
+            "um so yeah"
+          ]
+        }
+      }
+    },
+    "complete": {
+      "type": "noul",
+      "instructions": {
+        "question": "Has the user finished saying the command in `utterance`?",
+        "focus": "A command is complete once its verb has every object it needs."
+      },
+      "criteria": {
+        "true": {
+          "what": "Complete, actionable",
+          "examples": [
+            "stop the music",
+            "switch off the lamp"
+          ]
+        },
+        "false": {
+          "what": "Cut off before the required object",
+          "examples": [
+            "switch on the",
+            "type this in"
+          ]
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "_note": "Empty: the synthetic pack was never scored."
+  }
+}

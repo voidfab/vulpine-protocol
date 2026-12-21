@@ -1,6 +1,5 @@
 # vulpine-protocol
 
-
 The wire of a Vulpine voice gateway: the messages a gateway and its clients exchange, the Rust client that speaks
 them, and the TypeScript twins of both. A frontend (a native window, a browser tab, a terminal, a phone) links the
 client and the types and needs nothing else from the gateway.
@@ -17,6 +16,19 @@ out of the box: the packages are the client side of the protocol, with the contr
 | `libs/gateway/gateway-client` | `vulpine-gateway-client` | `vulpine_client` | Rust | the shell-neutral client: one worker owns the WebSocket, binds an owner, reconnects with backoff, watches for silence and carries binary audio |
 | `libs/gateway/gateway-protocol-ts` | `@voidfab/vulpine-protocol` | the package name | TypeScript | bindings generated from the Rust types, so the two sides cannot drift |
 | `libs/gateway/gateway-client-ts` | `@voidfab/vulpine-voice-client` | the package name | TypeScript | the browser-clean client core: the same bind and session rules, the audio pipeline and the reach doors |
+
+Beside them, base crates of the gateway, published early. Only `decidectl` builds on the protocol crate; the others do
+not need it, and no client in this repository uses them yet:
+
+| folder | package | import as | what it is |
+|---|---|---|---|
+| `crates/decidectl` | `decidectl` | `decidectl` | the typed-decision (`decision.v1`) client: a cascade of decision servers behind a breaker, readiness and model identity, and the `decidectl` command |
+| `crates/stt_shim_wire` | `vulpine-stt-shim-wire` | `stt_shim_wire` | a speech-to-text shim's wire: the worker protocol, the loopback guard, the 24 to 16 kHz resampler and the WebSocket carrier (feature `carrier`, on by default) |
+| `crates/extension_pack` | `extension_pack` | `extension_pack` | the extension pack's manifest (`extension-pack.v1`), its one validator, contract ranges and the record a build writes |
+| `crates/helper_manifest` | `vulpine-helper-manifest` | `vulpine_helper_manifest` | how a runtime helper answers for its tool manifests, and the old-name note of a renamed helper |
+| `crates/vulpine_spans` | `vulpine_spans` | `vulpine_spans` | the span layer: fastrace spans, a JSONL reporter in the trace-row shape, sampling and a capture for tests |
+| `crates/update_guard` | `update_guard` | `update_guard` | the fail-closed checks a macOS app runs on a Sparkle 2 update before it installs |
+| `crates/vulpine_redact` | `vulpine_redact` | `vulpine_redact` | the secret redactor the span layer and the STT shim run on what they write |
 
 How they relate: the protocol crate is the source of truth. The TypeScript bindings and the JSON Schemas are generated
 from it, and a test fails when either is out of step. Each client depends on its language's protocol package only. The
@@ -91,6 +103,13 @@ release, from the repository root:
 cargo build --locked --workspace --all-targets --all-features
 cargo test --locked -p vulpine-protocol --all-features
 cargo test --locked -p vulpine-gateway-client --all-features
+cargo test --locked -p decidectl --all-features
+cargo test --locked -p vulpine-stt-shim-wire --all-features
+cargo test --locked -p extension_pack --all-features
+cargo test --locked -p vulpine-helper-manifest --all-features
+cargo test --locked -p vulpine_spans --all-features
+cargo test --locked -p update_guard --all-features
+cargo test --locked -p vulpine_redact --all-features
 cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
 cargo fmt --all --check
 
@@ -98,6 +117,22 @@ bun install --frozen-lockfile
 (cd libs/gateway/gateway-protocol-ts && bun test && bun run typecheck)
 (cd libs/gateway/gateway-client-ts && bun test && bun run typecheck)
 ```
+
+`cargo test --locked --workspace --all-features` runs the same tests in one go. One is marked `#[ignore]` with
+its reason: extension_pack's `the_repo_catalog_reads_as_bundled_ids` reads a tool catalog this repository does not
+carry. The update guard's real-tools test runs on macOS only.
+
+`cargo build` prints a few dozen `ts-rs failed to parse this attribute` warnings from the protocol crate: ts-rs
+skipping serde attributes it has no TypeScript form for. They are harmless; the generated bindings are checked by the
+drift tests.
+
+Some parts assume the source tree they come from, which is not public: helper_manifest's `catalog_tool!` macro embeds
+a tool manifest from a `catalog/` folder beside `crates/` (it compiles here, but only a crate in such a tree can
+expand it), and extension_pack's `bundled_ids_from_repo` reads that tree's catalog index. The pack manifests under
+`crates/extension_pack/tests/fixtures` describe packs that are not shipped here; they are examples for the
+validator. The decision servers decidectl's docs and fixtures name (kev.serve, jevmlx, openjev, systemone-ane, mlx-serve,
+vllm.cpp, paddock) are separate servers that speak `decision.v1`, none of them in this repository;
+`benchmarks/fixtures/decision.v1/third-party/README.md` says where each recorded reply comes from.
 
 After changing a Rust type, regenerate what is derived from it, then run the tests again:
 

@@ -1,7 +1,5 @@
 # utterance.v1 — one typed record per committed spoken utterance
 
-<!-- docs: class=contract; status=living; verified=2026-12-17; stale_after=60d; sources=libs/gateway/gateway-protocol/src/utterance.rs,the gateway,the gateway,the gateway's Admin crates
-
 - Status: **built, off by default** (`[utterance] rows`). The record, its switch and its Admin read. Nothing changes
   behavior on it yet. Adaptive endpointing (a shadow) shares its prosody estimator, not the record.
 - The types: `UtteranceRecord` and its blocks, `AdminUtterances` and `AdminUtteranceDevice`, in

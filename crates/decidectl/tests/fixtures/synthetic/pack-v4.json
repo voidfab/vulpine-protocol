@@ -1,0 +1,317 @@
+{
+  "_doc": "A synthetic question pack, invented for decidectl's own tests: the same shape as a real pack (a cascade, gates, a device stage, a question asked only when named) with a handful of made-up verbs and no real phrasing. Nothing here was measured.",
+  "_cascade": {
+    "root": "family",
+    "branches": {
+      "control": "control_verb",
+      "devices": "device_verb"
+    },
+    "leaves": {
+      "reading": "reading",
+      "dictation": "dictation"
+    },
+    "no_match": "none"
+  },
+  "_gates": {
+    "family": {
+      "reading": "reading_open",
+      "devices": "home_open",
+      "dictation": "dictation_open"
+    },
+    "device_verb": {
+      "undo": "home_undo_open"
+    }
+  },
+  "state_schema": {
+    "utterance": "string: the words said so far, partial or final",
+    "final": "boolean: the recognizer marked the utterance final",
+    "playback": "one of idle | speaking: whether the assistant is talking right now",
+    "pending_card": "one of none | approval | question: a card awaiting the user's answer",
+    "follow_up_open": "boolean: the follow-up window after the last reply is still open",
+    "reading_open": "boolean: a read is in progress",
+    "home_undo_open": "boolean: a change can still be undone",
+    "home_open": "boolean: device verbs are available on this station",
+    "dictation_open": "boolean: a text field is focused for dictation",
+    "devices": "list of strings: the devices in view, '<id>: <label>, in the <room> (<kind>, currently <state>)' (device stage only)",
+    "user_room": "string: the room the speaker is in, or unknown (device stage only)",
+    "assistant_last_said": "object {text, ended_ms_ago}: the line the assistant last said aloud and how long ago its speakers fell silent; absent when it said nothing recent",
+    "timing": "object {onset_gap_ms, speech_ms}, every member null when unknown at the ask: onset_gap_ms is the integer ms from the assistant's own audio falling silent to the start of this speech, rounded to 50; speech_ms is the integer ms of speech heard so far, rounded to 50",
+    "channel": "object {echo_rho, playback_share, level_db}, every member null when unknown at the ask: echo_rho in -1..1 in steps of 0.05; playback_share in 0..1 in steps of 0.05; level_db an integer dB over the quiet floor",
+    "recent": "object {room_speech_s, unanswered}, every member null when unknown at the ask: integer seconds of room speech in the last minute, at most 60; integer count of unanswered utterances"
+  },
+  "_state_limits": {
+    "assistant_last_said.text": 160
+  },
+  "model": "local",
+  "questions": {
+    "is_command": {
+      "type": "noul",
+      "instructions": {
+        "question": "Is `utterance` addressed to the assistant?",
+        "focus": "Speech in the room reaches the microphone whichever listener it is meant for."
+      },
+      "criteria": {
+        "true": {
+          "what": "Meant for the assistant",
+          "examples": [
+            "start the timer",
+            "what time is it",
+            "yes please"
+          ]
+        },
+        "false": {
+          "what": "Meant for someone else",
+          "examples": [
+            "I think we should leave",
+            "um so yeah"
+          ]
+        }
+      }
+    },
+    "complete": {
+      "type": "noul",
+      "instructions": {
+        "question": "Has the user finished saying the command in `utterance`?",
+        "focus": "A command is complete once its verb has every object it needs."
+      },
+      "criteria": {
+        "true": {
+          "what": "Complete, actionable",
+          "examples": [
+            "stop the music",
+            "switch off the lamp"
+          ]
+        },
+        "false": {
+          "what": "Cut off before the required object",
+          "examples": [
+            "switch on the",
+            "type this in"
+          ]
+        }
+      }
+    },
+    "family": {
+      "type": "choice",
+      "instructions": {
+        "question": "What kind of thing does the user ask for in `utterance`?",
+        "focus": "Judge the meaning of the words said so far. When nothing fits, prefer none."
+      },
+      "criteria": {
+        "control": {
+          "what": "Steer the session itself: sign off, start over, or ask for status",
+          "ways": [
+            "goodnight",
+            "start over",
+            "how is it going"
+          ]
+        },
+        "devices": {
+          "what": "Change a device: a lamp, a switch, a speaker (only while home_open is true)",
+          "ways": [
+            "lamp off",
+            "a little brighter"
+          ]
+        },
+        "reading": {
+          "what": "Drive the text being read aloud (only while reading_open is true)",
+          "ways": [
+            "hold the read",
+            "carry on"
+          ]
+        },
+        "dictation": {
+          "what": "Type words into the focused field (only while dictation_open is true)",
+          "ways": [
+            "type this in"
+          ]
+        },
+        "none": {
+          "what": "Anything else: a question, a lookup, talk",
+          "ways": [
+            "what is the tallest tree"
+          ]
+        }
+      }
+    },
+    "control_verb": {
+      "type": "choice",
+      "instructions": {
+        "question": "Which session control does `utterance` mean?",
+        "focus": "Pick none when the words commit to nothing."
+      },
+      "criteria": {
+        "hangup": {
+          "what": "End the session",
+          "ways": [
+            "that is all",
+            "goodnight now"
+          ]
+        },
+        "status": {
+          "what": "Ask how the assistant is doing",
+          "ways": [
+            "status please"
+          ]
+        },
+        "ack": {
+          "what": "Acknowledge, with nothing to do",
+          "ways": [
+            "okay",
+            "got it"
+          ]
+        },
+        "none": {
+          "what": "Anything else",
+          "ways": [
+            "tell me a story"
+          ]
+        }
+      }
+    },
+    "device_verb": {
+      "type": "choice",
+      "instructions": {
+        "question": "Which device verb does `utterance` mean?",
+        "focus": "Undo is offered only while a change can be undone."
+      },
+      "criteria": {
+        "set": {
+          "what": "Change a device",
+          "ways": [
+            "lamp off",
+            "fan on"
+          ]
+        },
+        "undo": {
+          "what": "Reverse the last change (only while home_undo_open is true)",
+          "ways": [
+            "undo that",
+            "put it back"
+          ]
+        },
+        "none": {
+          "what": "Anything else",
+          "ways": [
+            "is the fan loud"
+          ]
+        }
+      }
+    },
+    "text_span": {
+      "type": "choice",
+      "instructions": {
+        "question": "Which option is exactly the text the user wants typed in `utterance`?",
+        "focus": "Choose the payload only."
+      },
+      "criteria_from": "code-cut spans of `utterance` plus none, built per request.",
+      "criteria": {
+        "hello world": "Candidate span",
+        "none": "Nothing should be typed"
+      }
+    },
+    "device_pick": {
+      "type": "choice",
+      "stage": "devices",
+      "instructions": {
+        "question": "Which device in `devices` does `utterance` mean?",
+        "focus": "Match the words to a name and room; `user_room` is where the speaker is."
+      },
+      "criteria_from": "state.devices: one option per device id, described as '<label>, <room>', plus none, built per request.",
+      "criteria": {
+        "example/lamp": "Example lamp, studio",
+        "none": "Several fit equally, or the one named is missing"
+      }
+    },
+    "device_action": {
+      "type": "choice",
+      "stage": "devices",
+      "instructions": {
+        "question": "What does `utterance` ask the device to do?",
+        "focus": "Judge the meaning."
+      },
+      "criteria": {
+        "on": {
+          "what": "Switch on",
+          "ways": [
+            "get it going"
+          ]
+        },
+        "off": {
+          "what": "Switch off",
+          "ways": [
+            "lights out"
+          ]
+        },
+        "toggle": {
+          "what": "Flip to the opposite state",
+          "ways": [
+            "flip it"
+          ]
+        },
+        "no_action": {
+          "what": "Not a change",
+          "ways": [
+            "is it on"
+          ]
+        }
+      }
+    },
+    "device_unclear": {
+      "type": "noul",
+      "instructions": {
+        "question": "Is it unclear which device in `devices` `utterance` means?",
+        "focus": "Several devices fit equally."
+      },
+      "criteria": {
+        "true": {
+          "what": "Several devices fit equally",
+          "examples": [
+            "the plug in the hall"
+          ]
+        },
+        "false": {
+          "what": "One fits, or none is named",
+          "examples": [
+            "the studio lamp"
+          ]
+        }
+      }
+    },
+    "operator_tone": {
+      "type": "score",
+      "instructions": {
+        "question": "How does the speaker sound in `utterance`, judged from the words alone?",
+        "focus": "Read the manner of speaking; the topic carries no weight."
+      },
+      "criteria": [
+        "calm",
+        "impatient",
+        "frustrated"
+      ]
+    }
+  },
+  "thresholds": {
+    "_note": "Empty: the synthetic pack was never scored."
+  },
+  "_stages": {
+    "devices": {
+      "_doc": "The device stage: asked only when the state carries the devices in view and the speaker's room.",
+      "state": [
+        "devices",
+        "user_room"
+      ],
+      "questions": [
+        "device_pick",
+        "device_action",
+        "device_unclear"
+      ]
+    }
+  },
+  "_ask_when_named": {
+    "_doc": "Asked only when a caller names them; a whole-pack request leaves them out.",
+    "questions": [
+      "operator_tone"
+    ]
+  }
+}

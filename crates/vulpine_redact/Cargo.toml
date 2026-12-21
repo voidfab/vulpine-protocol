@@ -1,0 +1,17 @@
+[package]
+name = "vulpine_redact"
+version = "0.1.0"
+description = "Secret redaction for text a program writes: provider keys, tokens, private keys and credentials become [REDACTED:<rule>], placeholders stay"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "vulpine_redact"
+path = "src/lib.rs"
+
+[dependencies]
+regex = "1"
+
+[lints]
+workspace = true

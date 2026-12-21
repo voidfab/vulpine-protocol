@@ -1,6 +1,5 @@
 # capture.v1 — a capture: annotated keyframes, marks, narration and OCR, from a frontend to the brain
 
-
 - Status: **landed on protocol 5, additive**. Decided in
 .
 - Scope: show Vulpine, don't describe. A button on the conversation window lets the operator screenshot, annotate

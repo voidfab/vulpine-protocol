@@ -1,0 +1,274 @@
+{
+  "schema": "vulpine.parity.model-identity.v1",
+  "cases": [
+    {
+      "name": "empty_data_falls_through_to_models",
+      "model": "kev-latest",
+      "body": {
+        "data": [],
+        "models": [
+          {
+            "name": "kev-latest",
+            "release_date": "2026-10-02",
+            "backend": "mlx",
+            "dtype": "bfloat16",
+            "run": "/runs/jev-lora-aa8df969-20261002",
+            "base": "Qwen/Qwen3.5-0.8B-Base"
+          }
+        ]
+      },
+      "expected": {
+        "model": "kev-latest",
+        "revision": "2026-10-02",
+        "quant": "mlx/bfloat16",
+        "adapter": "jev-lora-aa8df969-20261002",
+        "tokenizer": "Qwen/Qwen3.5-0.8B-Base"
+      }
+    },
+    {
+      "name": "empty_models_uses_non_empty_data",
+      "model": "head-r9",
+      "body": {
+        "models": [],
+        "data": [
+          {
+            "id": "head-r9",
+            "quant": "4bit"
+          }
+        ]
+      },
+      "expected": {
+        "model": "head-r9",
+        "revision": null,
+        "quant": "4bit",
+        "adapter": null,
+        "tokenizer": null
+      }
+    },
+    {
+      "name": "trailing_slash_run_paths_match_as_one_run",
+      "model": "older-alias",
+      "body": {
+        "models": [
+          {
+            "name": "kev-latest",
+            "run": "/runs/run-1",
+            "backend": "mlx",
+            "dtype": "bfloat16"
+          },
+          {
+            "name": "jev-latest",
+            "run": "/runs/run-1/",
+            "backend": "mlx",
+            "dtype": "bfloat16"
+          }
+        ]
+      },
+      "expected": {
+        "model": "kev-latest",
+        "revision": null,
+        "quant": "mlx/bfloat16",
+        "adapter": "run-1",
+        "tokenizer": null
+      }
+    },
+    {
+      "name": "slash_only_run_paths_reject_multi_entry_fallback",
+      "model": "other",
+      "body": {
+        "models": [
+          { "name": "a", "run": "/" },
+          { "name": "b", "run": "/" }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "name": "slash_only_single_entry_has_null_adapter",
+      "model": "a",
+      "body": {
+        "models": [
+          { "name": "a", "run": "///" }
+        ]
+      },
+      "expected": {
+        "model": "a",
+        "revision": null,
+        "quant": null,
+        "adapter": null,
+        "tokenizer": null
+      }
+    },
+    {
+      "name": "multi_run_ambiguity_returns_null",
+      "model": "unlisted",
+      "body": {
+        "models": [
+          { "name": "a", "run": "/runs/run-a" },
+          { "name": "b", "run": "/runs/run-b" }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "name": "multi_run_named_match_picks_exact_entry",
+      "model": "b",
+      "body": {
+        "models": [
+          { "name": "a", "run": "/runs/run-a", "dtype": "float16" },
+          { "name": "b", "run": "/runs/run-b/", "dtype": "bfloat16" }
+        ]
+      },
+      "expected": {
+        "model": "b",
+        "revision": null,
+        "quant": "bfloat16",
+        "adapter": "run-b",
+        "tokenizer": null
+      }
+    },
+    {
+      "name": "explicit_quant_wins_over_backend_and_dtype",
+      "model": "kev-latest",
+      "body": {
+        "models": [
+          {
+            "name": "kev-latest",
+            "quant": "4bit",
+            "backend": "mlx",
+            "dtype": "bfloat16"
+          }
+        ]
+      },
+      "expected": {
+        "model": "kev-latest",
+        "revision": null,
+        "quant": "4bit",
+        "adapter": null,
+        "tokenizer": null
+      }
+    },
+    {
+      "name": "backend_alone_and_empty_dtype",
+      "model": "kev-latest",
+      "body": {
+        "models": [
+          {
+            "name": "kev-latest",
+            "backend": "mlx",
+            "dtype": "  "
+          }
+        ]
+      },
+      "expected": {
+        "model": "kev-latest",
+        "revision": null,
+        "quant": "mlx",
+        "adapter": null,
+        "tokenizer": null
+      }
+    },
+    {
+      "name": "dtype_alone_and_empty_backend",
+      "model": "kev-latest",
+      "body": {
+        "models": [
+          {
+            "name": "kev-latest",
+            "backend": "",
+            "dtype": "bfloat16"
+          }
+        ]
+      },
+      "expected": {
+        "model": "kev-latest",
+        "revision": null,
+        "quant": "bfloat16",
+        "adapter": null,
+        "tokenizer": null
+      }
+    },
+    {
+      "name": "nested_identity_object_fields_precede_kev",
+      "model": "alias",
+      "body": {
+        "models": [
+          {
+            "name": "alias",
+            "release_date": "2026-01-01",
+            "run": "/runs/fallback-adapter",
+            "identity": {
+              "model": "r16s0",
+              "revision": "rev-nested",
+              "adapter": "lora-r16"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "model": "r16s0",
+        "revision": "rev-nested",
+        "quant": null,
+        "adapter": "lora-r16",
+        "tokenizer": null
+      }
+    },
+    {
+      "name": "openai_multi_entry_mismatch_returns_null",
+      "model": "other",
+      "body": {
+        "data": [
+          { "id": "a" },
+          { "id": "b", "quant": "4bit" }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "name": "openai_single_entry_fallback",
+      "model": "anything",
+      "body": {
+        "data": [
+          { "id": "head_r9" }
+        ]
+      },
+      "expected": {
+        "model": "head_r9",
+        "revision": null,
+        "quant": null,
+        "adapter": null,
+        "tokenizer": null
+      }
+    },
+    {
+      "name": "degenerate_empty_models_list",
+      "model": "kev-latest",
+      "body": { "models": [] },
+      "expected": null
+    },
+    {
+      "name": "degenerate_null_entry",
+      "model": "kev-latest",
+      "body": { "models": [null] },
+      "expected": null
+    },
+    {
+      "name": "degenerate_whitespace_only_name",
+      "model": "kev-latest",
+      "body": { "models": [{ "name": "   " }] },
+      "expected": null
+    },
+    {
+      "name": "degenerate_models_not_array",
+      "model": "kev-latest",
+      "body": { "models": "kev-latest" },
+      "expected": null
+    },
+    {
+      "name": "unrelated_body_returns_null",
+      "model": "kev-latest",
+      "body": { "answers": {} },
+      "expected": null
+    }
+  ]
+}

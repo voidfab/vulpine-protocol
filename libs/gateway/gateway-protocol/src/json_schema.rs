@@ -115,7 +115,7 @@ pub fn admin() -> Value {
     )
 }
 
-/// Decision.v1: one HTTP POST body in, one typed answer out (`docs/contracts/decision.v1.md`).
+/// decision.v1: one HTTP POST body in, one typed answer out (`docs/contracts/decision.v1.md`).
 pub fn decision() -> Value {
     let mut generator = generator();
     let request = generator.subschema_for::<DecisionRequest>();

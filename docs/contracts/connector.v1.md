@@ -1,6 +1,5 @@
 # connector.v1 — a connector: an account linked on the gateway's host, walked in the app
 
-
 - Status: **landed, on by default**, version 1.0.
 - Scope: a **connector** is a third-party account linked on the gateway's host so a brain tool can work: WhatsApp
   paired with wacli, a Gmail sign-in, the Dot's worker, the feed list, the Apple Health export, the OBS connection

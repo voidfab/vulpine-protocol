@@ -1,7 +1,5 @@
 # hardpoint.v1 — a typed runtime slot, the implementation a user binds into it, and the qualification before ready
 
-<!-- docs: class=contract; status=living; verified=2026-12-17; stale_after=90d; sources=the gateway,the gateway,the gateway,the gateway,the gateway,the gateway,the gateway,libs/gateway/gateway-protocol/src/admin_hardpoints.rs,the gateway,the gateway,the gateway,the gateway,libs/gateway/gateway-protocol/src/lib.rs
-
 - Status: **accepted; 1.0 introduced STT and TTS.** The 1.1 worktree adds startup and session selections below. It implements
 . This file is the meta-contract; the
   slots' own contracts are hardpoint.stt.v1 and hardpoint.tts.v1.

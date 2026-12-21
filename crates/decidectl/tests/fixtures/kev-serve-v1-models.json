@@ -1,0 +1,56 @@
+{
+  "models": [
+    {
+      "name": "kev-latest",
+      "description": "Kev pointer head on Qwen/Qwen3.5-0.8B-Base, serving /runs/jev-lora-aa8df969-20261002 at temperature 2.37",
+      "release_date": "2026-10-02",
+      "run": "/runs/jev-lora-aa8df969-20261002",
+      "base": "Qwen/Qwen3.5-0.8B-Base",
+      "lora": 16,
+      "device": "mps",
+      "backend": "mlx",
+      "dtype": "bfloat16",
+      "temperature": 2.373,
+      "cuda_graphs": null,
+      "prefix_cache": {
+        "size": 4,
+        "min_state_tokens": 0,
+        "hits": 800,
+        "misses": 11000,
+        "cached_states": 4,
+        "oom_retries": 0
+      },
+      "batches": {
+        "count": 12000,
+        "requests": 12000,
+        "queued": 0
+      }
+    },
+    {
+      "name": "jev-latest",
+      "description": "Kev pointer head on Qwen/Qwen3.5-0.8B-Base, serving /runs/jev-lora-aa8df969-20261002 at temperature 2.37",
+      "release_date": "2026-10-02",
+      "run": "/runs/jev-lora-aa8df969-20261002",
+      "base": "Qwen/Qwen3.5-0.8B-Base",
+      "lora": 16,
+      "device": "mps",
+      "backend": "mlx",
+      "dtype": "bfloat16",
+      "temperature": 2.373,
+      "cuda_graphs": null,
+      "prefix_cache": {
+        "size": 4,
+        "min_state_tokens": 0,
+        "hits": 800,
+        "misses": 11000,
+        "cached_states": 4,
+        "oom_retries": 0
+      },
+      "batches": {
+        "count": 12000,
+        "requests": 12000,
+        "queued": 0
+      }
+    }
+  ]
+}

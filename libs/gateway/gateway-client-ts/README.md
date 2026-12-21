@@ -1,6 +1,5 @@
 # @voidfab/vulpine-voice-client
 
-
 The browser-clean client core of a Vulpine voice gateway. It binds an owner, runs the session, keeps the link healthy
 (the receive-silence watchdog, the close policy and the reconnect rules), carries the audio pipeline (capture, playback
 and echo handling) and speaks through the reach doors when the gateway is not on the local network.

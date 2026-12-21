@@ -48,9 +48,9 @@ export const RIG_SLEEP_AFTER_MS = 300_000
 export type RigInput = {
   /** The presentation phase (idle, listening, thinking, speaking, asleep, …). */
   phase: string
-  /** ToolActivity's reading: the activity while it is live, else null. */
+  /** toolActivity's reading: the activity while it is live, else null. */
   activity: ToolActivityKind | null
-  /** ToolActivity's tone: running, success, error, or null. */
+  /** toolActivity's tone: running, success, error, or null. */
   outcome: 'running' | 'success' | 'error' | null
 }
 

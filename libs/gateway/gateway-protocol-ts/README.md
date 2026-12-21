@@ -1,6 +1,5 @@
 # @voidfab/vulpine-protocol
 
-
 The wire types of a Vulpine voice gateway as TypeScript. The files in `src/generated` come from the Rust crate
 `vulpine-protocol` and are never edited by hand; `src/wire.ts` and `src/hardpoints.ts` add the guards and the
 vocabularies the types need.

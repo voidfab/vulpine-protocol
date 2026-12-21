@@ -24,7 +24,7 @@ pub const HOOK_KINDS: [&str; 2] = ["script", "webhook"];
 pub const HOOK_BOUNDARIES: [&str; 2] = ["session.start.after", "session.end.after"];
 /// A row's `admission`.
 pub const HOOK_ADMISSIONS: [&str; 2] = ["admitted", "refused"];
-/// Hooks.v1's closed refusal reasons a row may carry.
+/// hooks.v1's closed refusal reasons a row may carry.
 pub const HOOK_REASONS: [&str; 6] = [
     "unknown_consumer",
     "boundary_not_declared",
@@ -33,7 +33,7 @@ pub const HOOK_REASONS: [&str; 6] = [
     "manifest_invalid",
     "transport_not_allowed",
 ];
-/// Hooks.v1's closed delivery dispositions for a Catalog consumer.
+/// hooks.v1's closed delivery dispositions for a Catalog consumer.
 pub const HOOK_DISPOSITIONS: [&str; 6] = [
     "delivered",
     "dropped_busy",

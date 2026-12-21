@@ -23,7 +23,7 @@ import {
 
 export type DictationHoldState = 'pressed' | 'released';
 
-/** T2t's shape: the element that had focus when the key went down, so the
+/** t2t's shape: the element that had focus when the key went down, so the
  * insert can refuse a target that moved. pid + bundle id only (no AX grant
  * needed); the AX element identity is the screen agent's to add. */
 export type DictationFocusIdentity = {

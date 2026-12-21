@@ -1,4 +1,4 @@
-//! Vulpine-protocol — the wire types every Vulpine component shares: the frontend ↔ gateway frames, the Admin
+//! vulpine-protocol — the wire types every Vulpine component shares: the frontend ↔ gateway frames, the Admin
 //! requests and projections, and the decision.v1 types. TypeScript bindings are generated from these (`just
 //! protocol-generate`, ts-rs) into libs/gateway/gateway-protocol-ts, which the frontends import.
 

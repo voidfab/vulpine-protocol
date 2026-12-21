@@ -1,0 +1,44 @@
+schema = "vulpine.extension-pack.v1"
+id = "house-voice"
+version = "1.0.0"
+title = "House voice"
+summary = "The household's own consented voice for the Qwen3-TTS engine, synced from a client Mac over reach."
+category = "voice"
+publisher = "local"
+license = "LicenseRef-private"
+min_gateway = "0.1.0"
+targets = ["gateway"]
+requires = []
+
+[contracts]
+"voice-profile-manifest" = ">= 1.0, < 2"
+
+[permissions]
+capabilities = ["audio_out"]
+egress = []
+fetch_hosts = []
+approval = "free"
+memory_peak_mb = 0
+model_load = "ask"
+
+[[depends]]
+id = "qwentts-cpp"
+range = ">= 1.0, < 2"
+
+[steps]
+install = ["verify", "fetch_assets", "consent_check", "stage", "register_disabled"]
+enable = ["hardpoint_qualify"]
+remove = ["unbind_check", "drain", "retire"]
+
+[[component]]
+id = "house-voice-profile"
+kind = "voice"
+contract = "voice-profile-manifest >= 1.0, < 2"
+carrier = "asset"
+files = { "manifest.json" = "pending:owner", "reference.wav" = "pending:owner" }
+bytes = 0
+blake3 = "pending:owner"
+sources = ["reach:fleet"]
+license = "LicenseRef-private"
+consent = "required"
+local_only = true

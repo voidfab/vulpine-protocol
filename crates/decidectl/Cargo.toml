@@ -1,0 +1,30 @@
+[package]
+name = "decidectl"
+version = "0.1.0"
+description = "A client for local typed-decision (decision.v1) servers: a cascade of models behind one deadline, a breaker per model, shared in-flight calls, a typed reason for every skip, and the decidectl command"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# The client every vulpine caller of a local decision model uses —
+# a cascade over decision.v1 endpoints behind one deadline, a per-model
+# breaker, shared in-flight calls and a typed reason for every skip. The
+# binary is the adapter shape: JSON lines on stdin/stdout.
+
+[[bin]]
+name = "decidectl"
+path = "src/main.rs"
+
+[dependencies]
+vulpine-protocol = { path = "../../libs/gateway/gateway-protocol" }
+futures-util = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.40", features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1.40", features = ["process"] }
+
+# The root Cargo.toml's [workspace.lints].
+[lints]
+workspace = true

@@ -1,6 +1,5 @@
 # file.v1 — a file the gateway shows from its own disk: named on the render, fetched by its hash
 
-
 - Status: **landed on protocol 5, additive**. Decided in
 .
 - Scope: the visual response channel's file tier, beside [`panel-card.v1`](panel-card.v1.md) and

@@ -1,6 +1,5 @@
 # tool-pack.v1 — the unit a user downloads: one strict tar.gz, its pack.json, and the signed tools index
 
-
 - Status: **accepted** with, version 1.0. `vulpine tool pack` builds a pack
   and `vulpine tool verify` checks one (the vulpine CLI, `pack_verify.rs`, `pack_verbs.rs`,
   `ustar.rs`). The gateway's pack manager installs a pack's helper and engine archives, behind `[packs] enabled =

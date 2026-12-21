@@ -62,7 +62,7 @@ pub const HARDPOINT_TRANSPORTS: [&str; 6] = [
 pub const HARDPOINT_BIND_STATES: [&str; 3] = ["live", "degraded", "unavailable"];
 /// A Catalog implementation's `admission`: `admitted` (its manifest passed admission) or `refused` (with a reason).
 pub const HARDPOINT_ADMISSIONS: [&str; 2] = ["admitted", "refused"];
-/// Hardpoint.v1's closed reasons (a refusal's, or a degraded bind's).
+/// hardpoint.v1's closed reasons (a refusal's, or a degraded bind's).
 pub const HARDPOINT_REASONS: [&str; 12] = [
     "unknown_slot",
     "slot_not_open",

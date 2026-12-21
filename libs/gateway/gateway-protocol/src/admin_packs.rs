@@ -75,7 +75,7 @@ pub const PACK_COMPONENT_KINDS: [&str; 15] = [
     "pi_extension",
     "herdr_plugin",
 ];
-/// A pack row's `state` .
+/// A pack row's `state`.
 pub const PACK_STATES: [&str; 7] = [
     "available",
     "installed",
@@ -152,7 +152,7 @@ pub const PACK_REFUSALS: [&str; 17] = [
     "busy",
 ];
 
-/// Who publishes a pack . `built_in` is only ever synthesized by the gateway.
+/// Who publishes a pack. `built_in` is only ever synthesized by the gateway.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
@@ -163,7 +163,7 @@ pub enum AdminPackPublisher {
     Local,
 }
 
-/// What a plan is for . Install and enable never bind.
+/// What a plan is for. Install and enable never bind.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
@@ -388,7 +388,7 @@ pub struct AdminPackReceiptStep {
     pub ms: u32,
 }
 
-/// One operation's receipt line .
+/// One operation's receipt line.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[ts(export)]

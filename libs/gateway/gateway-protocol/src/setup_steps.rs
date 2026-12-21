@@ -44,7 +44,7 @@ pub enum SetupStepId {
 pub enum StepHands {
     /// The app does all of it.
     None,
-    /// MacOS asks the person (a Login Items switch, a privacy prompt).
+    /// macOS asks the person (a Login Items switch, a privacy prompt).
     MacOs,
     /// The person answers in the window first (a consent press).
     Consent,

@@ -2,8 +2,7 @@
 
 (2026-11-05). Request bodies and reply shapes for vllm.cpp, mlx-serve and paddock, written
 from their source, and the divergences decidectl's conformance check must name for each
-(a gateway crate, held by a gateway crate). The receipt with the
-per-server tables is.
+(`crates/decidectl/src/conformance.rs`, held by `crates/decidectl/tests/conformance.rs`).
 
 For the three third-party servers, no server was built or run and no model was loaded (the `d1-server-*` replies,
 added later, are the one measured exception; see the table). The zips were read with `unzip -l` and `unzip -p` only:
@@ -44,10 +43,13 @@ Paths inside a zip are written `<zip>:<path>`, leaving out the zip's top folder.
 | `vllm-cpp-ner.reply.json` | the NER path (GLiNER2.5) on `wide-25`: two-place rounding, so 25 probabilities sum to 1.04 | `systemone.cpp` `BuildSystemOneAnswer`, `R2` |
 | `mlx-serve-kev.reply.json` | Kev on vulpine's front door: the loaded id, the contract's keys, criteria order, four places | `server-a.zip:src/kev.zig` `Engine.predict`, `appendAnswers`, `roundProb`; `server-a.zip:src/gen.zig` `handleDecisions` |
 | `mlx-serve-laya.reply.json` | Laya: a `confidence` on every answer (a noul too) and `action.act_probability` | `server-a.zip:src/laya.zig` `writeAnswers` |
-| `paddock-diffusiongemma.reply.json` | the block-diffusion reader: `agreement`, `outside`, a score's `level`, a top-level `diagnostics`; f32 values widened to f64 | `server-b.zip:a gateway crate `decide`, `server-b.zip:a gateway crate `Folded::answer` |
-| `paddock-laya.reply.json` | Laya on paddock: `answer_confidence`, `action`, a top-level `routing` naming the checkpoint (`english`) under the bundle's `model` | `server-b.zip:a gateway crate `decide`, `Read::answer`, the router |
-| `d1-server-d1-2b-*.reply.json` | **measured, not written from source** (2026-11-05): LiquidAI d1-2B (bf16, MPS, revision `652f920e`) behind on a build host, answering the five requests above. Each reads one divergence, `extra_top_level_key` (the shim's `latency_ms`), which a gateway tolerates | |
+| `paddock-diffusiongemma.reply.json` | the block-diffusion reader: `agreement`, `outside`, a score's `level`, a top-level `diagnostics`; f32 values widened to f64 | `server-b.zip:crates/paddock-runner/src/systemone/mod.rs` `decide`, `server-b.zip:crates/paddock-runner/src/systemone/read.rs` `Folded::answer` |
+| `paddock-laya.reply.json` | Laya on paddock: `answer_confidence`, `action`, a top-level `routing` naming the checkpoint (`english`) under the bundle's `model` | `server-b.zip:crates/paddock-runner/src/systemone/laya/mod.rs` `decide`, `Read::answer`, the router |
+| `d1-server-d1-2b-*.reply.json` | **measured, not written from source** (2026-11-05): LiquidAI d1-2B (bf16, MPS, revision `652f920e`) behind a small decision.v1 shim on a laptop, answering the five requests above. Each reads one divergence, `extra_top_level_key` (the shim's `latency_ms`), which a gateway tolerates | |
 | `cases.json` | the cases: request, reply, served identity, server profile and the divergence kinds expected | this slice; the `d1-server` profile and its five cases|
+
+`crates/decidectl/tests/fixtures/kev-serve-v1-models.json` is measured too: one `/v1/models` reply of a running
+kev.serve server, with its run folders cut to `/runs/` and its counters rounded.
 
 Regenerate the requests from the repo root with
 .

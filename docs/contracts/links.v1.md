@@ -1,6 +1,5 @@
 # links.v1 — an operator-activated list of web links
 
-
 Status: built; `experimental` in a gateway contract, so it may change.
 
 | field | bound |

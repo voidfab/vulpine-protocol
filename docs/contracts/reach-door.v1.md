@@ -1,6 +1,5 @@
 # reach-door.v1 — the door hello: how a browser proves a paired key to a reach door
 
-
 - Status: **experimental; built on both sides and proven with a headless Chromium on one machine**. The door is
   off by default (the installed helper is built with it and serves none until `[reach] doors` lists one), and no
   skin uses the browser client yet. `experimental` is its

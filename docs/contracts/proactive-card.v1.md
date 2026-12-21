@@ -1,6 +1,5 @@
 # proactive-card.v1 — what Vulpine may say unprompted, and what the operator may answer
 
-
 - Status: **live.** The types, the goldens and the validator are in the protocol crate. The gateway wires the
   governor, the spoken card and the answer grammar. Two producers cut a card: a finished herdr agent's report cuts a
   `herdr_lifecycle` suggestion, `Read it` / `Dismiss` (`herdr_report_card` in `ws/reports.rs`), and the agent door

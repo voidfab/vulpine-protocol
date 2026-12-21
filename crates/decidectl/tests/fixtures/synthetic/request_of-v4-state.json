@@ -1,0 +1,600 @@
+[
+ {
+  "state_in": {
+   "utterance": "turn the lamp off",
+   "final": true,
+   "silent_ms": 1000,
+   "playback": "idle",
+   "pending_card": "none",
+   "follow_up_open": false,
+   "reading_open": false,
+   "home_undo_open": true,
+   "home_open": true,
+   "dictation_open": true
+  },
+  "request": {
+   "model": "local",
+   "state": {
+    "utterance": "turn the lamp off",
+    "final": true,
+    "playback": "idle",
+    "pending_card": "none",
+    "follow_up_open": false,
+    "reading_open": false,
+    "home_undo_open": true,
+    "home_open": true,
+    "dictation_open": true,
+    "timing": {
+     "onset_gap_ms": null,
+     "speech_ms": null
+    },
+    "channel": {
+     "echo_rho": null,
+     "playback_share": null,
+     "level_db": null
+    },
+    "recent": {
+     "room_speech_s": null,
+     "unanswered": null
+    }
+   },
+   "questions": {
+    "is_command": {
+     "type": "noul",
+     "instructions": {
+      "question": "Is `utterance` addressed to the assistant?",
+      "focus": "Speech in the room reaches the microphone whichever listener it is meant for."
+     },
+     "criteria": {
+      "true": {
+       "what": "Meant for the assistant",
+       "examples": [
+        "start the timer",
+        "what time is it",
+        "yes please"
+       ]
+      },
+      "false": {
+       "what": "Meant for someone else",
+       "examples": [
+        "I think we should leave",
+        "um so yeah"
+       ]
+      }
+     }
+    },
+    "complete": {
+     "type": "noul",
+     "instructions": {
+      "question": "Has the user finished saying the command in `utterance`?",
+      "focus": "A command is complete once its verb has every object it needs."
+     },
+     "criteria": {
+      "true": {
+       "what": "Complete, actionable",
+       "examples": [
+        "stop the music",
+        "switch off the lamp"
+       ]
+      },
+      "false": {
+       "what": "Cut off before the required object",
+       "examples": [
+        "switch on the",
+        "type this in"
+       ]
+      }
+     }
+    },
+    "family": {
+     "type": "choice",
+     "instructions": {
+      "question": "What kind of thing does the user ask for in `utterance`?",
+      "focus": "Judge the meaning of the words said so far. When nothing fits, prefer none."
+     },
+     "criteria": {
+      "control": {
+       "what": "Steer the session itself: sign off, start over, or ask for status",
+       "ways": [
+        "goodnight",
+        "start over",
+        "how is it going"
+       ]
+      },
+      "devices": {
+       "what": "Change a device: a lamp, a switch, a speaker (only while home_open is true)",
+       "ways": [
+        "lamp off",
+        "a little brighter"
+       ]
+      },
+      "dictation": {
+       "what": "Type words into the focused field (only while dictation_open is true)",
+       "ways": [
+        "type this in"
+       ]
+      },
+      "none": {
+       "what": "Anything else: a question, a lookup, talk",
+       "ways": [
+        "what is the tallest tree"
+       ]
+      }
+     }
+    },
+    "control_verb": {
+     "type": "choice",
+     "instructions": {
+      "question": "Which session control does `utterance` mean?",
+      "focus": "Pick none when the words commit to nothing."
+     },
+     "criteria": {
+      "hangup": {
+       "what": "End the session",
+       "ways": [
+        "that is all",
+        "goodnight now"
+       ]
+      },
+      "status": {
+       "what": "Ask how the assistant is doing",
+       "ways": [
+        "status please"
+       ]
+      },
+      "ack": {
+       "what": "Acknowledge, with nothing to do",
+       "ways": [
+        "okay",
+        "got it"
+       ]
+      },
+      "none": {
+       "what": "Anything else",
+       "ways": [
+        "tell me a story"
+       ]
+      }
+     }
+    },
+    "device_verb": {
+     "type": "choice",
+     "instructions": {
+      "question": "Which device verb does `utterance` mean?",
+      "focus": "Undo is offered only while a change can be undone."
+     },
+     "criteria": {
+      "set": {
+       "what": "Change a device",
+       "ways": [
+        "lamp off",
+        "fan on"
+       ]
+      },
+      "undo": {
+       "what": "Reverse the last change (only while home_undo_open is true)",
+       "ways": [
+        "undo that",
+        "put it back"
+       ]
+      },
+      "none": {
+       "what": "Anything else",
+       "ways": [
+        "is the fan loud"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "state_in": {
+   "utterance": "the tea one",
+   "final": false,
+   "silent_ms": 0,
+   "playback": "idle",
+   "pending_card": "none",
+   "follow_up_open": true,
+   "reading_open": false,
+   "home_undo_open": true,
+   "home_open": true,
+   "dictation_open": true,
+   "assistant_last_said": {
+    "text": "I found three timers, one on the first display and two on the second, the pasta one has four minutes left and the tea one is nearly done, so which one did you want me to cancel first, the pasta or the tea?",
+    "ended_ms_ago": 1400
+   },
+   "timing": {
+    "onset_gap_ms": 650,
+    "speech_ms": 750
+   },
+   "channel": {
+    "echo_rho": 0.05,
+    "playback_share": 0.0,
+    "level_db": 18
+   },
+   "recent": {
+    "room_speech_s": 3,
+    "unanswered": 1
+   }
+  },
+  "request": {
+   "model": "local",
+   "state": {
+    "utterance": "the tea one",
+    "final": false,
+    "playback": "idle",
+    "pending_card": "none",
+    "follow_up_open": true,
+    "reading_open": false,
+    "home_undo_open": true,
+    "home_open": true,
+    "dictation_open": true,
+    "assistant_last_said": {
+     "text": "and two on the second, the pasta one has four minutes left and the tea one is nearly done, so which one did you want me to cancel first, the pasta or the tea?",
+     "ended_ms_ago": 1400
+    },
+    "timing": {
+     "onset_gap_ms": 650,
+     "speech_ms": 750
+    },
+    "channel": {
+     "echo_rho": 0.05,
+     "playback_share": 0.0,
+     "level_db": 18
+    },
+    "recent": {
+     "room_speech_s": 3,
+     "unanswered": 1
+    }
+   },
+   "questions": {
+    "is_command": {
+     "type": "noul",
+     "instructions": {
+      "question": "Is `utterance` addressed to the assistant?",
+      "focus": "Speech in the room reaches the microphone whichever listener it is meant for."
+     },
+     "criteria": {
+      "true": {
+       "what": "Meant for the assistant",
+       "examples": [
+        "start the timer",
+        "what time is it",
+        "yes please"
+       ]
+      },
+      "false": {
+       "what": "Meant for someone else",
+       "examples": [
+        "I think we should leave",
+        "um so yeah"
+       ]
+      }
+     }
+    },
+    "complete": {
+     "type": "noul",
+     "instructions": {
+      "question": "Has the user finished saying the command in `utterance`?",
+      "focus": "A command is complete once its verb has every object it needs."
+     },
+     "criteria": {
+      "true": {
+       "what": "Complete, actionable",
+       "examples": [
+        "stop the music",
+        "switch off the lamp"
+       ]
+      },
+      "false": {
+       "what": "Cut off before the required object",
+       "examples": [
+        "switch on the",
+        "type this in"
+       ]
+      }
+     }
+    },
+    "family": {
+     "type": "choice",
+     "instructions": {
+      "question": "What kind of thing does the user ask for in `utterance`?",
+      "focus": "Judge the meaning of the words said so far. When nothing fits, prefer none."
+     },
+     "criteria": {
+      "control": {
+       "what": "Steer the session itself: sign off, start over, or ask for status",
+       "ways": [
+        "goodnight",
+        "start over",
+        "how is it going"
+       ]
+      },
+      "devices": {
+       "what": "Change a device: a lamp, a switch, a speaker (only while home_open is true)",
+       "ways": [
+        "lamp off",
+        "a little brighter"
+       ]
+      },
+      "dictation": {
+       "what": "Type words into the focused field (only while dictation_open is true)",
+       "ways": [
+        "type this in"
+       ]
+      },
+      "none": {
+       "what": "Anything else: a question, a lookup, talk",
+       "ways": [
+        "what is the tallest tree"
+       ]
+      }
+     }
+    },
+    "control_verb": {
+     "type": "choice",
+     "instructions": {
+      "question": "Which session control does `utterance` mean?",
+      "focus": "Pick none when the words commit to nothing."
+     },
+     "criteria": {
+      "hangup": {
+       "what": "End the session",
+       "ways": [
+        "that is all",
+        "goodnight now"
+       ]
+      },
+      "status": {
+       "what": "Ask how the assistant is doing",
+       "ways": [
+        "status please"
+       ]
+      },
+      "ack": {
+       "what": "Acknowledge, with nothing to do",
+       "ways": [
+        "okay",
+        "got it"
+       ]
+      },
+      "none": {
+       "what": "Anything else",
+       "ways": [
+        "tell me a story"
+       ]
+      }
+     }
+    },
+    "device_verb": {
+     "type": "choice",
+     "instructions": {
+      "question": "Which device verb does `utterance` mean?",
+      "focus": "Undo is offered only while a change can be undone."
+     },
+     "criteria": {
+      "set": {
+       "what": "Change a device",
+       "ways": [
+        "lamp off",
+        "fan on"
+       ]
+      },
+      "undo": {
+       "what": "Reverse the last change (only while home_undo_open is true)",
+       "ways": [
+        "undo that",
+        "put it back"
+       ]
+      },
+      "none": {
+       "what": "Anything else",
+       "ways": [
+        "is the fan loud"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "state_in": {
+   "utterance": "skip to the next paragraph",
+   "final": true,
+   "silent_ms": 1000,
+   "playback": "idle",
+   "pending_card": "none",
+   "follow_up_open": false,
+   "reading_open": true,
+   "home_undo_open": true,
+   "home_open": true,
+   "dictation_open": true
+  },
+  "request": {
+   "model": "local",
+   "state": {
+    "utterance": "skip to the next paragraph",
+    "final": true,
+    "playback": "idle",
+    "pending_card": "none",
+    "follow_up_open": false,
+    "reading_open": true,
+    "home_undo_open": true,
+    "home_open": true,
+    "dictation_open": true,
+    "timing": {
+     "onset_gap_ms": null,
+     "speech_ms": null
+    },
+    "channel": {
+     "echo_rho": null,
+     "playback_share": null,
+     "level_db": null
+    },
+    "recent": {
+     "room_speech_s": null,
+     "unanswered": null
+    }
+   },
+   "questions": {
+    "is_command": {
+     "type": "noul",
+     "instructions": {
+      "question": "Is `utterance` addressed to the assistant?",
+      "focus": "Speech in the room reaches the microphone whichever listener it is meant for."
+     },
+     "criteria": {
+      "true": {
+       "what": "Meant for the assistant",
+       "examples": [
+        "start the timer",
+        "what time is it",
+        "yes please"
+       ]
+      },
+      "false": {
+       "what": "Meant for someone else",
+       "examples": [
+        "I think we should leave",
+        "um so yeah"
+       ]
+      }
+     }
+    },
+    "complete": {
+     "type": "noul",
+     "instructions": {
+      "question": "Has the user finished saying the command in `utterance`?",
+      "focus": "A command is complete once its verb has every object it needs."
+     },
+     "criteria": {
+      "true": {
+       "what": "Complete, actionable",
+       "examples": [
+        "stop the music",
+        "switch off the lamp"
+       ]
+      },
+      "false": {
+       "what": "Cut off before the required object",
+       "examples": [
+        "switch on the",
+        "type this in"
+       ]
+      }
+     }
+    },
+    "family": {
+     "type": "choice",
+     "instructions": {
+      "question": "What kind of thing does the user ask for in `utterance`?",
+      "focus": "Judge the meaning of the words said so far. When nothing fits, prefer none."
+     },
+     "criteria": {
+      "control": {
+       "what": "Steer the session itself: sign off, start over, or ask for status",
+       "ways": [
+        "goodnight",
+        "start over",
+        "how is it going"
+       ]
+      },
+      "devices": {
+       "what": "Change a device: a lamp, a switch, a speaker (only while home_open is true)",
+       "ways": [
+        "lamp off",
+        "a little brighter"
+       ]
+      },
+      "reading": {
+       "what": "Drive the text being read aloud (only while reading_open is true)",
+       "ways": [
+        "hold the read",
+        "carry on"
+       ]
+      },
+      "dictation": {
+       "what": "Type words into the focused field (only while dictation_open is true)",
+       "ways": [
+        "type this in"
+       ]
+      },
+      "none": {
+       "what": "Anything else: a question, a lookup, talk",
+       "ways": [
+        "what is the tallest tree"
+       ]
+      }
+     }
+    },
+    "control_verb": {
+     "type": "choice",
+     "instructions": {
+      "question": "Which session control does `utterance` mean?",
+      "focus": "Pick none when the words commit to nothing."
+     },
+     "criteria": {
+      "hangup": {
+       "what": "End the session",
+       "ways": [
+        "that is all",
+        "goodnight now"
+       ]
+      },
+      "status": {
+       "what": "Ask how the assistant is doing",
+       "ways": [
+        "status please"
+       ]
+      },
+      "ack": {
+       "what": "Acknowledge, with nothing to do",
+       "ways": [
+        "okay",
+        "got it"
+       ]
+      },
+      "none": {
+       "what": "Anything else",
+       "ways": [
+        "tell me a story"
+       ]
+      }
+     }
+    },
+    "device_verb": {
+     "type": "choice",
+     "instructions": {
+      "question": "Which device verb does `utterance` mean?",
+      "focus": "Undo is offered only while a change can be undone."
+     },
+     "criteria": {
+      "set": {
+       "what": "Change a device",
+       "ways": [
+        "lamp off",
+        "fan on"
+       ]
+      },
+      "undo": {
+       "what": "Reverse the last change (only while home_undo_open is true)",
+       "ways": [
+        "undo that",
+        "put it back"
+       ]
+      },
+      "none": {
+       "what": "Anything else",
+       "ways": [
+        "is the fan loud"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+]

@@ -1,6 +1,5 @@
 # turn-budget.v1 — each turn leg's millisecond budget
 
-
 - Status: live. A feature that adds 50 ms to a turn names the 50 ms it saves elsewhere.
 - The table: `docs/contracts/turn-budget.v1.toml`. The gateway compiles it in (the gateway),
   so the Admin row and the contract cannot drift. reads the same file over traces.

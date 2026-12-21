@@ -1,6 +1,5 @@
 # answer-card.v1 — what the desktop app shows beside a spoken answer
 
-
 - Status: **draft, design only** for the four card types (`list`, `metric`, `camera_still`, `approval`): no type,
   frame or renderer exists for them. Live: the render frame, its kinds, the render receipt, the preview door and the
   brain's `pi_show_render` with card number grounding.

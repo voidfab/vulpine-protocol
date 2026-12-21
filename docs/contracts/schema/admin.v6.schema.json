@@ -6351,7 +6351,7 @@
               "type": "null"
             }
           ],
-          "description": "Herdr-core on that host, under the hc backend only (absent under herdr09)."
+          "description": "herdr-core on that host, under the hc backend only (absent under herdr09)."
         },
         "herdr_version": {
           "description": "The herdr version that answered on the route that did.",
@@ -9120,7 +9120,7 @@
       "type": "object"
     },
     "AdminPackAction": {
-      "description": "What a plan is for . Install and enable never bind.",
+      "description": "What a plan is for. Install and enable never bind.",
       "enum": [
         "install",
         "enable",
@@ -9395,7 +9395,7 @@
       "type": "object"
     },
     "AdminPackPublisher": {
-      "description": "Who publishes a pack . `built_in` is only ever synthesized by the gateway.",
+      "description": "Who publishes a pack. `built_in` is only ever synthesized by the gateway.",
       "enum": [
         "built_in",
         "first_party",
@@ -9404,7 +9404,7 @@
       "type": "string"
     },
     "AdminPackReceipt": {
-      "description": "One operation's receipt line .",
+      "description": "One operation's receipt line.",
       "properties": {
         "action": {
           "$ref": "#/definitions/AdminPackAction"
@@ -19325,7 +19325,7 @@
           "$ref": "#/definitions/AdminDecimalU64"
         },
         "avg": {
-          "description": "Micro_wake_word's sliding-average probability (what its cutoff is set on); absent for a request-only wake.",
+          "description": "micro_wake_word's sliding-average probability (what its cutoff is set on); absent for a request-only wake.",
           "format": "float",
           "type": [
             "number",

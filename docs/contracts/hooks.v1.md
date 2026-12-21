@@ -1,6 +1,5 @@
 # hooks.v1 — a lifecycle boundary's typed event, from the subsystem that commits it to a consumer the user supplies
 
-
 - Status: **accepted**, version 1.1. Live: all five `observe` boundaries
   (`session.start.after`, `session.end.after`, `invocation.arm.after`, `brain.turn.settled.after`,
   `readiness.changed.after`) and the first `gate` boundary (`session.start.before`, `script` only under Seatbelt

@@ -2,21 +2,20 @@
 //! (`~/.cache/vulpine` too, for the tools; the gateway keeps nothing there). For ONE release the gateway still reads
 //! an install that has only the old root: the vulpine root wins when it exists, else the first old root that exists
 //! (`foxline`, then the `fox9` state root opened), else the vulpine root (a new install). A fall-back is
-//! logged once per root. creates the vulpine roots and points the old names at them with a symlink
+//! logged once per root. The install creates the vulpine roots and points the old names at them with a symlink
 //! only where no old root exists, so a new install and an old one both resolve to one real directory; moving an
-//! existing operator root is docs/install.md's "Moving to the vulpine roots" (never done by the gateway).
+//! existing operator root is the install's job (never done by the gateway).
 //!
 //! Moved from voice_gateway's vulpine_roots.rs so an Admin shell resolves the Admin socket without
-//! the gateway; the gateway re-exports this module under its old path and keeps its tests there.
-//! moved it again, from admin_markers into the protocol crate (feature `roots`), so the client
+//! the gateway; the gateway re-exports this module under its old path and keeps its tests there. It
+//! moved again, from admin_markers into the protocol crate (feature `roots`), so the client
 //! resolves its owner store without the Admin crate; admin_markers re-exports it as `admin_markers::roots`, and the
 //! fall-back line keeps that log target.
 //!
-//! a gateway crate's `roots` is the same rule for the ctl crates (std only) and carries the
-//! explicit migration. This copy takes no dependency on it because every detached GPUI app pins admin_markers in its
-//! own Cargo.lock; the gateway's vulpine_roots tests hold the two to one answer and one fall-back line.
+//! The gateway's environment crate carries the same rule for its command-line tools, with the explicit migration;
+//! this copy takes no dependency on it, and the gateway's tests hold the two to one answer and one fall-back line.
 //!
-//! The signing identity's directory (`~/.config/fox9/codesign`, kept by) is not under an old config root.
+//! The signing identity's directory (`~/.config/fox9/codesign`) is not under an old config root.
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -25,8 +24,8 @@ use std::sync::Mutex;
 /// The root's directory name.
 pub const VULPINE: &str = "vulpine";
 
-/// The command a fall-back line names (`vulpine_env::roots::MIGRATE_COMMAND`).
-pub const MIGRATE_COMMAND: &str = "just setup::migrate-roots <host>";
+/// The step a fall-back line names.
+pub const MIGRATE_COMMAND: &str = "run the gateway install's root migration";
 
 /// One XDG root the gateway resolves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -77,7 +76,7 @@ impl Resolved {
     pub fn fallback_line(&self) -> Option<String> {
         let wanted = self.fell_back_from.as_ref()?;
         Some(format!(
-            "xdg {} root: {} does not exist; reading the old root {} for one release (move it: {MIGRATE_COMMAND}; docs/install.md, \"Moving to the vulpine roots\")",
+            "xdg {} root: {} does not exist; reading the old root {} for one release (move it: {MIGRATE_COMMAND})",
             self.root.word(),
             wanted.display(),
             self.path.display(),

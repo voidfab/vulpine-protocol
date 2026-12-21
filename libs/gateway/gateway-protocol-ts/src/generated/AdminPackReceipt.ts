@@ -5,7 +5,7 @@ import type { AdminPackHeld } from "./AdminPackHeld";
 import type { AdminPackReceiptStep } from "./AdminPackReceiptStep";
 
 /**
- * One operation's receipt line .
+ * One operation's receipt line.
  */
 export type AdminPackReceipt = { receipt_id: string, action: AdminPackAction, pack: string, from_version?: string, to_version?: string,
 /**

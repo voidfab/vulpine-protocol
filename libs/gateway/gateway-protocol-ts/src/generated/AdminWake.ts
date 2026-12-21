@@ -18,7 +18,7 @@ room?: string,
  */
 wake?: string,
 /**
- * Micro_wake_word's sliding-average probability (what its cutoff is set on); absent for a request-only wake.
+ * micro_wake_word's sliding-average probability (what its cutoff is set on); absent for a request-only wake.
  */
 avg?: number, max?: number,
 /**

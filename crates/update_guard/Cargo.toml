@@ -1,0 +1,19 @@
+[package]
+name = "update_guard"
+version = "0.1.0"
+description = "Fail-closed checks a macOS app runs on a Sparkle 2 update before Sparkle installs it: a signed feed expiry, the size and SHA-256 of the download, the bundle's versions against the appcast, codesign --verify --deep --strict and the same Team ID"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# Sparkle 2 (the macOS update framework) stays the installer; this crate is the policy around it, ported in shape
+# from gpui-updater's five ordered checks (https://github.com/AprilNEA/gpui-updater, its README "Verification and
+# trust", MIT/Apache; no code copied). The dependency rule: std only, no vulpine crate, no UI crate, so a macOS app
+# links it now and a GPUI app (on gpui-updater's Sparkle driver) can later. The macOS half shells out to the
+# system's own tools by absolute path (curl, shasum, hdiutil, plutil, codesign).
+
+[dependencies]
+
+# The root Cargo.toml's [workspace.lints].
+[lints]
+workspace = true

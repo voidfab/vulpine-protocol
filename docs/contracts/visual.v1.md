@@ -1,6 +1,5 @@
 # visual.v1 — a script visual: a sandboxed Luau program a frontend runs and draws
 
-
 - Status: live on protocol 5, additive, version 1.0
 . The kind `visual.v1` and its body
   `VisualSpec` are in the protocol crate. The brain sends a visual with `pi_show_visual`. The gateway dry-runs every

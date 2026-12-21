@@ -47,7 +47,7 @@ impl BackoffPolicy {
     }
 }
 
-/// Splitmix64: a small, seedable generator; the jitter needs spread, not
+/// splitmix64: a small, seedable generator; the jitter needs spread, not
 /// secrecy.
 #[derive(Debug, Clone)]
 struct SplitMix(u64);

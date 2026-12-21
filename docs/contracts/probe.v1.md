@@ -1,6 +1,5 @@
 # probe.v1 — the per-utterance probe record beside utterance.v1
 
-
 - Status: **built, on by default** (`[utterance] probe`, which needs `[utterance] rows`). The record and its switch.
   Nothing reads it as behavior; it is the training record (lens 1: every data point the audio gives is recorded, so
   fine-tunes, models and algorithms can be built from it later).

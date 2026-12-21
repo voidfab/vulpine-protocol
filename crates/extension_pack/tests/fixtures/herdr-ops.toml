@@ -1,0 +1,59 @@
+schema = "vulpine.extension-pack.v1"
+id = "herdr-ops"
+version = "1.0.0"
+title = "herdr ops tools"
+summary = "What a herdr pane agent needs to report, ask for approval and keep a todo list, plus the pick-up-work skill."
+category = "ops"
+publisher = "first_party"
+license = "MIT"
+min_gateway = "0.1.0"
+targets = ["gateway", "pane_hosts"]
+requires = []
+
+[contracts]
+"pi" = ">= 1.4, < 2"
+"skill" = ">= 1.0, < 2"
+
+[permissions]
+capabilities = ["agents", "write"]
+egress = []
+fetch_hosts = []
+approval = "confirm_before_write"
+memory_peak_mb = 0
+model_load = "ask"
+
+[steps]
+install = ["verify", "stage", "pi_load_test", "register_disabled"]
+enable = ["pi_load_test"]
+remove = ["drain", "retire"]
+
+[[component]]
+id = "vulpine-report"
+kind = "pi_extension"
+contract = "pi >= 1.4, < 2"
+carrier = "inline"
+target = "pane"
+files = { "index.ts" = "sha256:4c6cd218a67ff665c9c1b6d0c09a1b2cd8736a029a7166661a6b169349267783" }
+
+[[component]]
+id = "vulpine-approval"
+kind = "pi_extension"
+contract = "pi >= 1.4, < 2"
+carrier = "inline"
+target = "pane"
+files = { "index.ts" = "sha256:e7bad4fc2bc1dec9e5e3730a73dcb7f4223c02dff3c5e337348463f2d3befe40" }
+
+[[component]]
+id = "vulpine-todo-list"
+kind = "pi_extension"
+contract = "pi >= 1.4, < 2"
+carrier = "inline"
+target = "pane"
+files = { "index.ts" = "sha256:2e02c70ee3934bfd2a0bd88e303ae67902a817f9e67ec971537b4362e15ffb46" }
+
+[[component]]
+id = "pick-up-work"
+kind = "skill"
+contract = "skill >= 1.0, < 2"
+carrier = "inline"
+files = { "SKILL.md" = "sha256:9b4d2a7abbf1c4ffc491cd855556c1810035f8f579171d55ab89c10baf5704be" }

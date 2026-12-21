@@ -1,6 +1,5 @@
 # reach-wake-relay.v1 — a gateway asks a hosted relay to wake one phone: a signed, textless request
 
-
 - Status: **experimental; the wake request is built on both sides. The registration is built at the relay and a
   gateway carries it; no phone sends it yet, and the deployed relay keeps no registrations**. The relay is a gateway helper; its deployment is `deploy/fleet-control`. `experimental` is its label in the
   API catalog. Decided in

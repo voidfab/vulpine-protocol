@@ -1,9 +1,20 @@
-# The wire's workspace: the protocol crate and the Rust client, one lock. The folders keep their paths so the
-# tests' fixture and schema paths (docs/contracts/schema, benchmarks/fixtures) resolve unchanged. The fuzz crate keeps
-# a workspace of its own.
+# The wire's workspace: the protocol crate, the Rust client and the crates beside them (the decision.v1 client, the
+# STT shim's wire, the extension pack, the helper manifest, the span layer, the update guard
+# and the redactor), one lock. The folders keep their paths so the tests' fixture and schema paths
+# (docs/contracts/schema, benchmarks/fixtures) resolve unchanged. The fuzz crate keeps a workspace of its own.
 [workspace]
 resolver = "3"
-members = ["libs/gateway/gateway-protocol", "libs/gateway/gateway-client"]
+members = [
+  "libs/gateway/gateway-protocol",
+  "libs/gateway/gateway-client",
+  "crates/decidectl",
+  "crates/stt_shim_wire",
+  "crates/extension_pack",
+  "crates/helper_manifest",
+  "crates/vulpine_spans",
+  "crates/update_guard",
+  "crates/vulpine_redact",
+]
 exclude = ["libs/gateway/gateway-protocol/fuzz"]
 
 [workspace.package]

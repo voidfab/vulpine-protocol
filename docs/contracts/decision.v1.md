@@ -1,7 +1,5 @@
 # decision.v1 — the typed-decision wire the gateway asks a local scorer over
 
-<!-- docs: class=contract; status=living; verified=2026-12-17; stale_after=90d; sources=libs/gateway/gateway-protocol/src/lib.rs,a gateway crate,a gateway crate,a gateway crate,the gateway,a gateway crate,a gateway crate,a gateway crate,the gateway,the gateway,the gateway,the gateway,the gateway
-
 - Status: **live, off by default**, version 1.0. The contract, its types, its goldens and the `decidectl` client are built. The
   gateway speaks it only when the operator turns on the decision shadow (`[decision_shadow] enabled`), against the
   gateway host's ANE build beside the frozen-encoder head and a LoRA on kev.serve. One thing routes on the answers: the decision gate
@@ -52,7 +50,7 @@ state's keys: a model reads the body as text. A body sent in another order asks 
 receipt measured.
 
 - **The wire sends pack order.** `decidectl` writes each body in the pack file's key order (`Pack::wire_order`,
-  a gateway crate): `{model, state, questions}`; the state in `state_schema` order; the questions in
+  `crates/decidectl/src/wire.rs`): `{model, state, questions}`; the state in `state_schema` order; the questions in
   pack order, each as `{type, instructions, criteria}` with the options and their descriptions as the pack lists
   them; `home_device`'s options follow `state.devices`, then `none`. A key the pack does not name goes after the
   named ones, alphabetically. This is `questions_check.request_of`'s order. The `decidectl` adapter forwards each
@@ -181,7 +179,7 @@ A scorer that runs as a child process (laya-mlx, or jevmlx in-process) uses past
 
 ## Where Vulpine speaks it
 
-- a gateway crate: the client every caller goes through.
+- `crates/decidectl`: the client every caller goes through.
   - **The cascade.** `{name, url, model}` entries sit behind ONE deadline. The next model is asked only when this
     one is rejected: `404` or a `400` naming the model, transport, the per-model cap, `5xx` / `503` / `529`,
     `401` / `403`, `429` after one `Retry-After` wait, or `check_reply` refusing the reply. A `422` or other `4xx`

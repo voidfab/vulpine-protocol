@@ -1,0 +1,14 @@
+# clippy's configuration for every crate in this repository (clippy finds it by walking up from each manifest).
+
+# Tests panic on purpose: an unwrap, an expect or a print in a #[test] or a #[cfg(test)] module is fine.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true
+
+# The process environment is shared by every thread, and cargo's test harness runs tests on threads: a test that
+# writes it races every test that reads it. A binary's start-up write, before any thread exists, states itself with
+# #[expect(clippy::disallowed_methods, reason = "...")].
+disallowed-methods = [
+    { path = "std::env::set_var", reason = "process-wide and racy under threaded tests: hold the crate's env lock and restore the value with a guard, or #[expect] it with the reason no thread exists yet" },
+    { path = "std::env::remove_var", reason = "process-wide and racy under threaded tests: hold the crate's env lock and restore the value with a guard, or #[expect] it with the reason no thread exists yet" },
+]

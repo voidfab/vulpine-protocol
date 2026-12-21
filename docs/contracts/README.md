@@ -1,6 +1,5 @@
 # contracts
 
-
 The versioned wire and file shapes: one file per contract. A breaking change is a new file.
 
 A file is named `<name>.v<N>.md` and titled `# <name>.v<N> — <what crosses the boundary>`; the docs site shows
@@ -10,7 +9,7 @@ the code that speaks it.
 ## Versioning and compatibility
 
 Each extension contract carries `<major>.<minor>` (`version 1.0`) in its status header; the gateway advertises the
-contracts it speaks (`THIS_BUILD_SPEAKS` in a gateway crate) on `ServerEvent::Hello`
+contracts it speaks (`THIS_BUILD_SPEAKS` in `crates/extension_pack/src/range.rs`) on `ServerEvent::Hello`
 (`extension_contracts`) and enforces declared compatibility ranges at pack install/bind. Stability labels live in
 `api-surfaces.toml` (`public`, `owner`, `internal`, `experimental`).
 

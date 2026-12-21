@@ -1,0 +1,20 @@
+[package]
+name = "vulpine-helper-manifest"
+version = "0.1.0"
+description = "A runtime helper's conventions: the old-name note of a renamed helper and the `--vulpine-manifest` answer: the catalog's tool.v1 manifests embedded at build time, and the stream format `vulpine tool adopt` and `vulpine tool check --helper` read"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# A helper that backs a tool (brainctl, roomctl, herdrctl) prints the tool.v1
+# manifests of the tools it backs on `--vulpine-manifest`. The bytes are the catalog's own files, embedded with
+# include_str! (`catalog_tool!`), so there is no second hand-written copy, and the vulpine CLI parses the stream with
+# this crate's `parse`, so writer and reader share one format. No dependencies: every helper links it.
+
+[lib]
+name = "vulpine_helper_manifest"
+path = "src/lib.rs"
+
+# The root Cargo.toml's [workspace.lints].
+[lints]
+workspace = true

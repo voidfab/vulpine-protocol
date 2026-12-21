@@ -179,7 +179,7 @@ fn panel_card_invalid_cards_refuse_with_reason_and_path() {
     }
 }
 
-/// Serde's internally tagged enum keeps each block's
+/// serde's internally tagged enum keeps each block's
 /// `deny_unknown_fields`: the tag is consumed, any other stray key refuses.
 #[test]
 fn panel_card_block_refuses_an_unknown_field_and_an_unknown_type() {

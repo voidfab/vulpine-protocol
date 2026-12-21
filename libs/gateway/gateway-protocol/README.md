@@ -1,6 +1,5 @@
 # vulpine-protocol
 
-
 The wire types of a Vulpine voice gateway, as Rust: the frames a frontend and the gateway exchange, the Admin requests
 and projections, and the typed-decision contract (one request of typed questions in, typed answers with probabilities
 out).

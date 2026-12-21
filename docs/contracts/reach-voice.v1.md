@@ -1,6 +1,5 @@
 # reach-voice.v1 — one protocol 5 session over reach as a control stream and Opus datagrams
 
-
 - Status: **accepted; public, built**. `public` is its label in the API catalog.
 - Scope: the bytes between a paired client and the gateway host's helper on ALPN `vulpine/voice/1`. The gateway behind
   the helper sees an ordinary protocol 5 WebSocket client with 24 kHz PCM16 audio. The helper's bridging and pacing

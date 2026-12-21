@@ -50,7 +50,7 @@ pub struct AdminWake {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub wake: Option<String>,
-    /// Micro_wake_word's sliding-average probability (what its cutoff is set on); absent for a request-only wake.
+    /// micro_wake_word's sliding-average probability (what its cutoff is set on); absent for a request-only wake.
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",

@@ -1,7 +1,5 @@
 # admin.v6 — the Admin owner socket: one request, one answer, every request and projection
 
-<!-- docs: class=contract; status=living; verified=2026-12-17; stale_after=90d; sources=libs/gateway/gateway-protocol/src/lib.rs,docs/contracts/schema/admin.v6.schema.json,the gateway's Admin crates,the gateway's Admin crates,the gateway's Admin crates,the gateway's Admin crates,the gateway,the gateway's Admin crates
-
 - Status: **accepted (2026-11-08)**. The wire it describes is live as Admin protocol 6 (`ADMIN_PROTOCOL_VERSION`).
 - Stability: **`owner`** (a gateway contract, surface `admin`). This is the operator's own control
   plane and may change in any release, with no promise to a third party. A third party uses

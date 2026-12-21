@@ -1,6 +1,5 @@
 # page.v1 — a named web page from the gateway's registry, shown in the render panel
 
-
 - Status: **landed on protocol 5, additive**.
 - Scope: the visual response channel's web tier, beside [`panel-card.v1`](panel-card.v1.md),
   [`visual.v1`](visual.v1.md) and [`file.v1`](file.v1.md): a live page someone else made (The Weather Channel's

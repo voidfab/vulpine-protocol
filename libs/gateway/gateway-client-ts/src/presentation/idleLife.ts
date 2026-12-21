@@ -82,7 +82,7 @@ const MOOD_OUT_MS = 750
 const SPRING_K = 40
 const SPRING_C = 2 * Math.sqrt(SPRING_K)
 
-/** Mulberry32: a small seeded generator, so a face's life replays exactly. */
+/** mulberry32: a small seeded generator, so a face's life replays exactly. */
 export function seededRng(seed: number): () => number {
   let a = seed >>> 0
   return () => {

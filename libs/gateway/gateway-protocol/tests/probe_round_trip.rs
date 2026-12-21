@@ -1,4 +1,4 @@
-//! Probe.v1 round-trips through JSON, spells its closed words, and stays readable when a later
+//! probe.v1 round-trips through JSON, spells its closed words, and stays readable when a later
 //! minor appends a field.
 
 use serde_json::json;

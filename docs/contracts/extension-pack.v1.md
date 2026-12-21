@@ -1,9 +1,7 @@
 # extension-pack.v1 — one installable unit over the existing carriers: the manifest, its record and the one validator
 
-
-- Status: **accepted** with,
-  version 1.0. Built:
-  - the types, the validator, contract ranges and the record writer, in a gateway crate;
+- Status: **accepted**, version 1.0. Built:
+  - the types, the validator, contract ranges and the record writer, in `crates/extension_pack`;
   - `vulpine pack check` and `vulpine pack build`, in the vulpine CLI, and the gateway-backed
     verbs (`list`, `plan`, `install`, `enable`, `disable`, `update`, `rollback`, `remove`, `receipts`), in
     the vulpine CLI;

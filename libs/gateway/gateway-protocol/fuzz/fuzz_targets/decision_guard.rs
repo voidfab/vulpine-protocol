@@ -8,7 +8,7 @@ use vulpine_protocol::{
     choice_sum_tolerance, DecisionAnswer, DecisionAnswerValue, DecisionRequest,
 };
 
-/// Decision.v1's tolerance floor.
+/// decision.v1's tolerance floor.
 const FLOOR: f64 = 0.02;
 
 fuzz_target!(|data: &[u8]| {

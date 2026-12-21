@@ -1,0 +1,55 @@
+schema = "vulpine.extension-pack.v1"
+id = "byo-stt-mynah"
+version = "1.0.0"
+title = "Nemotron streaming STT (mynah)"
+summary = "Nemotron 3.5 streaming ASR through mynah-asr as an stt hardpoint, with Parakeet kept as the fallback."
+category = "speech"
+publisher = "first_party"
+license = "MIT AND LicenseRef-OpenMDW-1.1"
+min_gateway = "0.1.0"
+targets = ["gateway"]
+requires = []
+
+[contracts]
+"hardpoint.stt" = ">= 1.0, < 2"
+"tool-pack" = ">= 1.0, < 2"
+
+[permissions]
+capabilities = ["audio_in"]
+egress = []
+fetch_hosts = ["huggingface.co"]
+approval = "free"
+memory_peak_mb = 900
+model_load = "ask"
+
+[steps]
+install = ["verify", "fetch_assets", "stage", "register_disabled"]
+enable = ["helper_start", "hardpoint_qualify"]
+remove = ["unbind_check", "helper_stop", "drain", "retire"]
+
+[[component]]
+id = "mynah-nemotron"
+kind = "hardpoint"
+contract = "hardpoint.stt >= 1.0, < 2"
+carrier = "inline"
+files = { "hardpoint.toml" = "sha256:a7072ef6559b4ede3b5b35de681a06cfb689a79047ff96cdfdfdd8ec5933b834" }
+local_only = true
+
+[[component]]
+id = "vulpine-mynah-stt"
+kind = "helper"
+contract = "tool-pack >= 1.0, < 2"
+carrier = "tool-pack"
+archive = "vulpine-mynah-stt-1.0.0-darwin-arm64.tar.gz"
+sha256 = "pending:ci"
+local_only = true
+
+[[component]]
+id = "nemotron-3.5-asr-streaming-int8"
+kind = "model"
+contract = "none"
+carrier = "asset"
+files = { "nemotron-int8.mynah" = "pending:ci" }
+bytes = 0
+sources = ["https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b", "hf-cache"]
+license = "LicenseRef-OpenMDW-1.1"

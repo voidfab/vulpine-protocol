@@ -1,0 +1,34 @@
+[package]
+name = "vulpine_spans"
+version = "0.1.0"
+description = "The span layer for Vulpine's Rust components: fastrace spans, a JSONL reporter in the trace-row shape, sampling, a capture for tests"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# fastrace is compiled in and ON here (its `enable` feature), so every crate that links
+# this one (the gateway) records spans; a library crate depends on fastrace WITHOUT `enable` and its
+# spans are free unless an application like this one turns them on. The switch that turns the reporting off is the
+# gateway's `[spans] enabled`. The dependency rule: no gateway crate, no UI crate, so any Vulpine binary can install it.
+
+[dependencies]
+anyhow = "1"
+# Pinned exactly (MSRV 1.91.0, the workspace pin).
+fastrace = { version = "=0.7.19", features = ["enable"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+time = { version = "0.3", features = ["formatting", "macros"] }
+vulpine_redact = { path = "../vulpine_redact" }
+
+[dev-dependencies]
+# The enabled-cost bench (benches/spans.rs).
+divan = "=0.1.21"
+tempfile = "3.12"
+
+[[bench]]
+name = "spans"
+harness = false
+
+# The root Cargo.toml's [workspace.lints].
+[lints]
+workspace = true

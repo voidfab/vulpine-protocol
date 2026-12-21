@@ -135,7 +135,7 @@ export type LogTurn = {
   user: LogUser | null
   reply: string
   replyDone: boolean
-  /** Turn_started's persona or character, for the skin's own display name. */
+  /** turn_started's persona or character, for the skin's own display name. */
   speaker: string | null
   readout: LogReadout | null
   actions: LogAction[]

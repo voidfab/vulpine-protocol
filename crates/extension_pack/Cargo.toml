@@ -1,0 +1,25 @@
+[package]
+name = "extension_pack"
+version = "0.1.0"
+description = "vulpine.extension-pack.v1: the extension pack's manifest types, its one validator, contract-range parsing and the record writer `vulpine pack build` uses"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# The contract: docs/contracts/extension-pack.v1.md.
+# The validator the CLI (`vulpine pack check|build`) and, later, the gateway's pack manager both call, so
+# blocking std I/O only and no gateway crate. Its dependencies:
+# serde, serde_json, sha2 0.10 and toml 1.1 with preserve_order.
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+toml = { version = "1.1", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3.12"
+
+[lints]
+workspace = true

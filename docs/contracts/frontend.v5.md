@@ -1,7 +1,5 @@
 # frontend.v5 — the frontend WebSocket: the hello, owner admission, features as the minor, and every frame
 
-<!-- docs: class=contract; status=living; verified=2026-12-17; stale_after=90d; sources=libs/gateway/gateway-protocol/src/lib.rs,libs/gateway/gateway-protocol/src/version_floor.rs,the gateway,docs/contracts/schema/frontend.v5.schema.json,the gateway,the gateway,the gateway,the gateway,the gateway,the gateway,the gateway,the gateway
-
 - Status: **accepted**. The wire it describes is live as protocol 5.
 - Stability: **`public`** (a gateway contract, surface `frontend`). A third party may build a
   frontend on it. A breaking change is protocol 6 and a new file, `frontend.v6.md`.

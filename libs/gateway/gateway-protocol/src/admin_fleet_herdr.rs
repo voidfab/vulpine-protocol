@@ -94,13 +94,13 @@ pub struct AdminHerdrHost {
     pub herdr_version: Option<String>,
     /// Each route tried, in order.
     pub hops: Vec<AdminHerdrHop>,
-    /// Herdr-core on that host, under the hc backend only (absent under herdr09).
+    /// herdr-core on that host, under the hc backend only (absent under herdr09).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub hc: Option<AdminHerdrCoreState>,
 }
 
-/// Herdr-core's states on a host ([`HERDR_CORE_STATES`]): `ok` (the pinned version), `too_old`, `newer`, `saved`
+/// herdr-core's states on a host ([`HERDR_CORE_STATES`]): `ok` (the pinned version), `too_old`, `newer`, `saved`
 /// (no pin to judge by), `missing` (the last add said hc_missing), `not_saved` (no hc machine yet, no evidence).
 pub const HERDR_CORE_STATES: [&str; 6] =
     ["ok", "too_old", "newer", "saved", "missing", "not_saved"];

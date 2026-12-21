@@ -1,6 +1,5 @@
 # avatar-action.v1 — the five avatar verbs, their closed arguments and the rig's vocabulary
 
-
 - Status: **live**. The producers are the tool-receipt reactor (always on), the local lexicon (on by default), the
   decision model's `motion_plan` question once the decision model is set up (`[decision_shadow] enabled`, off by
   default), and the operator's `vulpine-glyphctl avatar <json>`
