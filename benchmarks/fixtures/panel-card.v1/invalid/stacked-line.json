@@ -1,0 +1,46 @@
+{
+ "refusal": "shape_mismatch",
+ "at": "blocks.0.stacked",
+ "card": {
+  "title": "Fleet right now",
+  "summary": "Two hosts are up and one is not answering.",
+  "blocks": [
+   {
+    "type": "chart.v1",
+    "mark": "line",
+    "x": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu",
+     "Fri"
+    ],
+    "series": [
+     {
+      "label": "high",
+      "values": [
+       18,
+       21,
+       19,
+       15,
+       16
+      ]
+     },
+     {
+      "label": "low",
+      "values": [
+       7,
+       9,
+       8,
+       5,
+       6
+      ]
+     }
+    ],
+    "unit": "°C",
+    "forecast_from": 1,
+    "stacked": true
+   }
+  ]
+ }
+}

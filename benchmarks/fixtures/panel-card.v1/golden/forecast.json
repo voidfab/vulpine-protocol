@@ -1,0 +1,57 @@
+{
+ "title": "Week ahead",
+ "subtitle": "five days",
+ "summary": "Mild and dry until Thursday, then rain on Friday.",
+ "flag": {
+  "text": "rain Fri",
+  "state": "warn"
+ },
+ "headline": {
+  "value": 18,
+  "unit": "°C",
+  "delta": 3,
+  "better": "up",
+  "caption": "high today, warmer than yesterday"
+ },
+ "blocks": [
+  {
+   "type": "forecast.v1",
+   "unit": "°C",
+   "days": [
+    {
+     "label": "Mon",
+     "sky": "clear",
+     "high": 18,
+     "low": 7
+    },
+    {
+     "label": "Tue",
+     "sky": "partly",
+     "high": 21,
+     "low": 9
+    },
+    {
+     "label": "Wed",
+     "sky": "cloudy",
+     "high": 19,
+     "low": 8
+    },
+    {
+     "label": "Thu",
+     "sky": "drizzle",
+     "high": 15,
+     "low": 5,
+     "precip_pct": 40
+    },
+    {
+     "label": "Fri",
+     "sky": "rain",
+     "high": 16,
+     "low": 6,
+     "precip_pct": 80
+    }
+   ]
+  }
+ ],
+ "note": "forecast · updated 06:00"
+}

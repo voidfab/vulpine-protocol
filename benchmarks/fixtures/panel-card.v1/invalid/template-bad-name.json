@@ -1,0 +1,16 @@
+{
+  "refusal": "shape_mismatch",
+  "at": "blocks.0.template",
+  "card": {
+    "title": "Next 5 days",
+    "summary": "Mild and dry until Thursday, then rain on Friday.",
+    "blocks": [
+      {
+        "type": "template.v1",
+        "template": "../forecast",
+        "text": "Mild and dry until Thursday, then rain on Friday.",
+        "data": { "unit": "°C", "days": [{ "label": "Mon", "sky": "clear", "high": 18, "low": 7 }] }
+      }
+    ]
+  }
+}

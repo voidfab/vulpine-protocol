@@ -1,0 +1,74 @@
+{
+  "client": "vulpine-vigil-ui",
+  "capabilities": {
+    "protocol_version": 5,
+    "audio": {
+      "input_pcm": true,
+      "output_pcm": true,
+      "sample_rates_hz": [
+        24000
+      ],
+      "reference_channel": false,
+      "playback_ack": false
+    },
+    "tools": [
+      "vigil.display",
+      "vigil.avatar"
+    ],
+    "avatar_actions": [
+      "set_expression",
+      "set_state",
+      "play_animation",
+      "clear"
+    ],
+    "avatar_vocabulary": {
+      "set_expression": [],
+      "play_animation": [
+        "idle",
+        "thinking",
+        "roam",
+        "working",
+        "sleeping",
+        "attention",
+        "notification",
+        "error",
+        "juggling",
+        "affection"
+      ],
+      "presence_draws_tools": true
+    },
+    "render_kinds": [
+      "bar.v1",
+      "sparkline.v1",
+      "table.v1",
+      "line.v1",
+      "card.v1",
+      "page.v1",
+      "text.v1",
+      "stats.v1",
+      "list.v1",
+      "chart.v1",
+      "timeline.v1",
+      "progress.v1",
+      "status.v1",
+      "compare.v1",
+      "breakdown.v1",
+      "forecast.v1"
+    ],
+    "confirmation_actions": [
+      "herdr.pane.focus",
+      "herdr.pane.command"
+    ],
+    "features": [
+      "presence",
+      "procedure",
+      "mood",
+      "chips",
+      "get_state",
+      "session_lifecycle",
+      "readiness"
+    ],
+    "kind": "overlay",
+    "role": "full"
+  }
+}

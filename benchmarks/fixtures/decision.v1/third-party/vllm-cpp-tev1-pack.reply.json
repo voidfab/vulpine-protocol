@@ -1,0 +1,7 @@
+{
+ "error": {
+  "code": 400,
+  "message": "question 'is_command': criteria.true must be a string",
+  "type": "BadRequestError"
+ }
+}

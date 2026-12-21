@@ -1,0 +1,255 @@
+{
+  "schema": "vulpine.parity.panel-svg.v1",
+  "cases": [
+    {
+      "name": "valid_basic_svg",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 40\"><rect width=\"120\" height=\"40\"/></svg>",
+      "expected": true
+    },
+    {
+      "name": "valid_self_closing_svg",
+      "svg": "<svg/>",
+      "expected": true
+    },
+    {
+      "name": "valid_xml_prolog_and_internal_refs",
+      "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 120\"><defs><linearGradient id=\"g1\"/></defs><rect fill=\"url(#g1)\"/><use xlink:href=\"#g1\"/><use href='#g1'/></svg>",
+      "expected": true
+    },
+    {
+      "name": "valid_uppercase_and_quoted_internal_url",
+      "svg": "  <SVG viewBox=\"0 0 10 10\"><rect fill=\"url('#grad')\" stroke=\"url( #grad )\"/></SVG>",
+      "expected": true
+    },
+    {
+      "name": "valid_safe_attributes_containing_on",
+      "svg": "<svg version=\"1.1\" data-on=\"yes\" icon=\"ok\"><polygon points=\"0,0 10,10\" caption=\"one\"/></svg>",
+      "expected": true
+    },
+    {
+      "name": "valid_tabs_and_newlines",
+      "svg": "<svg\tviewBox=\"0 0 10 10\">\r\n\t<circle r=\"4\"/>\n</svg>",
+      "expected": true
+    },
+    {
+      "name": "reject_empty",
+      "svg": "",
+      "expected": false
+    },
+    {
+      "name": "reject_non_svg_html",
+      "svg": "<html><body>not svg</body></html>",
+      "expected": false
+    },
+    {
+      "name": "reject_svg_prefix_lookalike",
+      "svg": "<svgx></svgx>",
+      "expected": false
+    },
+    {
+      "name": "reject_xml_prolog_followed_by_html_wrapping_svg",
+      "svg": "<?xml version=\"1.0\"?><html><body><svg></svg></body></html>",
+      "expected": false
+    },
+    {
+      "name": "reject_unclosed_xml_prolog",
+      "svg": "<?xml version=\"1.0\"<svg></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_control_char_nul",
+      "svg": "<svg>\u0000</svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_control_char_del",
+      "svg": "<svg>\u007f</svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_slash_onload_bypass",
+      "svg": "<svg/onload=alert(1)></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_quote_adjacent_onload",
+      "svg": "<svg id=\"x\"onload=alert(1)></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_single_quote_adjacent_onerror",
+      "svg": "<svg id='x'onerror=alert(1)></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_spaced_event_handler",
+      "svg": "<svg onload = \"alert(1)\"></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_tabbed_event_handler",
+      "svg": "<svg><g\tonclick\t=\t\"go()\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_script_tag",
+      "svg": "<svg><script>alert(1)</script></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_foreign_object",
+      "svg": "<svg><foreignObject><div>x</div></foreignObject></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_spaced_external_href",
+      "svg": "<svg><a href = \"https://evil.invalid/x\">x</a></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_tabbed_external_xlink_href",
+      "svg": "<svg><a xlink:href\t=\t'https://evil.invalid/x'>x</a></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_href_with_leading_space_inside_quotes",
+      "svg": "<svg><use href=\" #g1\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_javascript_scheme",
+      "svg": "<svg><a href=\"javascript:alert(1)\">x</a></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_vbscript_scheme",
+      "svg": "<svg><a href=\"vbscript:msgbox(1)\">x</a></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_data_uri",
+      "svg": "<svg><use href=\"data:image/svg+xml,<svg/>\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_iframe",
+      "svg": "<svg><iframe src=\"https://evil.invalid\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_image",
+      "svg": "<svg><image href=\"#g1\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_feimage",
+      "svg": "<svg><feImage href=\"#g1\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_object",
+      "svg": "<svg><object data=\"x\"></object></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_embed",
+      "svg": "<svg><embed src=\"x\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_applet",
+      "svg": "<svg><applet code=\"x\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_meta",
+      "svg": "<svg><meta http-equiv=\"refresh\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_base",
+      "svg": "<svg><base href=\"#g1\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_link",
+      "svg": "<svg><link rel=\"stylesheet\" href=\"#g1\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_handler",
+      "svg": "<svg><handler>x</handler></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_listener",
+      "svg": "<svg><listener/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_tref",
+      "svg": "<svg><tref xlink:href=\"#g1\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_animate",
+      "svg": "<svg><animate attributeName=\"x\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_set",
+      "svg": "<svg><set attributeName=\"href\" to=\"#g1\"/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_audio",
+      "svg": "<svg><audio/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_video",
+      "svg": "<svg><video/></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_doctype_xxe",
+      "svg": "<!DOCTYPE svg [<!ENTITY x \"y\">]><svg></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_xml_stylesheet",
+      "svg": "<?xml-stylesheet type=\"text/css\" href=\"#g1\"?><svg></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_at_import",
+      "svg": "<svg><style>@import url(#g1);</style></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_srcdoc",
+      "svg": "<svg srcdoc=\"x\"></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_formaction",
+      "svg": "<svg formaction=\"#g1\"></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_external_url_http",
+      "svg": "<svg style=\"background:url(http://evil.invalid/x)\"></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_spaced_quoted_external_url",
+      "svg": "<svg style=\"background:url ( 'https://evil.invalid/x' )\"></svg>",
+      "expected": false
+    },
+    {
+      "name": "reject_relative_url",
+      "svg": "<svg style=\"background:url(tracker.png)\"></svg>",
+      "expected": false
+    }
+  ]
+}

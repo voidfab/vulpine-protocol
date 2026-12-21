@@ -1,0 +1,14 @@
+{
+ "refusal": "bad_text",
+ "at": "summary",
+ "card": {
+  "title": "Build",
+  "summary": "The build at 4f9c2ab1 finished.",
+  "blocks": [
+   {
+    "type": "text.v1",
+    "text": "Latency is flat almost everywhere; two windows stand above the limit at the same hours each day."
+   }
+  ]
+ }
+}

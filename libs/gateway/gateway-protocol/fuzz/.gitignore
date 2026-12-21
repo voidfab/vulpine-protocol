@@ -1,0 +1,6 @@
+# what cargo-fuzz and leave here (the lock is seeded from the shipped one each run).
+target/
+corpus/
+artifacts/
+coverage/
+Cargo.lock

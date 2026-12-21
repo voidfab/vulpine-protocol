@@ -1,0 +1,32 @@
+{
+  "title": "Reminders",
+  "subtitle": "3 open reminders",
+  "summary": "Three reminders, one overdue: Renew the library card (overdue, due yesterday), Water the ferns today at 6:00 PM, Order air filters.",
+  "flag": {
+    "text": "1 overdue",
+    "state": "warn"
+  },
+  "blocks": [
+    {
+      "type": "list.v1",
+      "rows": [
+        {
+          "label": "Renew the library card",
+          "detail": "overdue, due yesterday",
+          "value": "Errands",
+          "state": "warn"
+        },
+        {
+          "label": "Water the ferns",
+          "detail": "due today at 6:00 PM",
+          "value": "Home"
+        },
+        {
+          "label": "Order air filters",
+          "value": "Home"
+        }
+      ]
+    }
+  ],
+  "note": "reminders · read only"
+}

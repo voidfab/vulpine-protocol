@@ -1,0 +1,22 @@
+{
+  "title": "Fleet right now",
+  "subtitle": "5 agents on 3 hosts",
+  "summary": "1 agent waiting on you, 2 busy, 2 finished unseen, 1 CI run failed.",
+  "flag": { "text": "CI failed", "state": "bad" },
+  "blocks": [
+    {
+      "type": "template.v1",
+      "template": "fleet-status",
+      "text": "1 waiting on you, 2 busy, 2 finished unseen, no errors; host two failed CI.",
+      "data": {
+        "counts": { "waiting": 1, "busy": 2, "finished_unseen": 2, "errors": 0 },
+        "hosts": [
+          { "label": "host two", "state": "bad", "value": "1 agent", "detail": "CI failed" },
+          { "label": "host one", "state": "warn", "value": "2 agents", "detail": "1 waiting, 1 busy" },
+          { "label": "host three", "state": "active", "value": "2 agents", "detail": "1 busy, 1 finished" }
+        ]
+      }
+    }
+  ],
+  "note": "fleet presence"
+}

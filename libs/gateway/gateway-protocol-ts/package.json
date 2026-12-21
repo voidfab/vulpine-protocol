@@ -1,0 +1,26 @@
+{
+  "name": "@voidfab/vulpine-protocol",
+  "version": "0.1.0",
+  "description": "The wire types of a voice gateway as TypeScript bindings, generated from the Rust protocol crate, with the hello and capability helpers that guard them.",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voidfab/vulpine-protocol.git"
+  },
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "generate": "cd ../../../ && TS_RS_EXPORT_DIR=../gateway-protocol-ts/src/generated cargo test -p vulpine-protocol --lib export_bindings_ -- --nocapture && bun libs/gateway/gateway-protocol-ts/normalize-generated.ts",
+    "typecheck": "bun check -p tsconfig.json",
+    "typecheck:tsc": "tsc --noEmit -p tsconfig.json"
+  }
+}

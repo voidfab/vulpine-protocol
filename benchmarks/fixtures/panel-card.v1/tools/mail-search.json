@@ -1,0 +1,35 @@
+{
+  "title": "Mail",
+  "subtitle": "3 of 6 messages · this week",
+  "summary": "About 6 messages this week, 2 unread, the latest 14 minutes ago.",
+  "flag": {
+    "text": "2 unread",
+    "state": "active"
+  },
+  "blocks": [
+    {
+      "type": "list.v1",
+      "rows": [
+        {
+          "label": "Quarterly build notes",
+          "detail": "Ada Example",
+          "value": "14 minutes ago",
+          "state": "active"
+        },
+        {
+          "label": "Saturday hike route update",
+          "detail": "Park Trail Club",
+          "value": "3 hours ago",
+          "state": "active"
+        },
+        {
+          "label": "Hold ready for pickup",
+          "detail": "Local Library",
+          "value": "2 days ago"
+        }
+      ],
+      "more": 3
+    }
+  ],
+  "note": "senders and subjects in others' words"
+}

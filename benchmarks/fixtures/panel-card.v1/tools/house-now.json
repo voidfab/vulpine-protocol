@@ -1,0 +1,76 @@
+{
+  "title": "House now",
+  "subtitle": "You're in the office",
+  "summary": "1 of 2 people home, 3 things on; last camera event: dog at the camera 1, a minute ago.",
+  "flag": {
+    "text": "1 camera stalled",
+    "state": "warn"
+  },
+  "blocks": [
+    {
+      "type": "stats.v1",
+      "tiles": [
+        {
+          "label": "people home",
+          "value": 1
+        },
+        {
+          "label": "occupied rooms",
+          "value": 1
+        },
+        {
+          "label": "things on",
+          "value": 3
+        },
+        {
+          "label": "camera events",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "type": "status.v1",
+      "items": [
+        {
+          "label": "office",
+          "state": "active",
+          "value": "you're here",
+          "detail": "1 light on"
+        },
+        {
+          "label": "kitchen",
+          "state": "active",
+          "value": "occupied",
+          "detail": "1 light on, 1 playing"
+        },
+        {
+          "label": "den",
+          "state": "idle",
+          "value": "clear"
+        }
+      ]
+    },
+    {
+      "type": "timeline.v1",
+      "items": [
+        {
+          "at": "20 min ago",
+          "label": "car",
+          "detail": "front gate"
+        },
+        {
+          "at": "4 min ago",
+          "label": "person",
+          "detail": "backyard"
+        },
+        {
+          "at": "1 min ago",
+          "label": "dog",
+          "detail": "camera-1"
+        }
+      ],
+      "now_after": 2
+    }
+  ],
+  "note": "house now · presence, home bridge, cameras · 1 indoor camera event not listed"
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Unread in your feeds",
+  "subtitle": "the newest 5 of 9 unread",
+  "summary": "9 unread; here are 5.",
+  "blocks": [
+    {
+      "type": "list.v1",
+      "rows": [
+        {
+          "label": "A new bridge opens downtown",
+          "detail": "Example News",
+          "value": "8 min"
+        },
+        {
+          "label": "Notes on b>markup /b> in titles and a second line",
+          "detail": "Atom Blog",
+          "value": "3 h"
+        },
+        {
+          "label": "Planting garlic before the first frost",
+          "detail": "Garden Weekly",
+          "value": "3 d"
+        },
+        {
+          "label": "Untitled"
+        },
+        {
+          "label": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA…",
+          "detail": "Example News",
+          "value": "19 d"
+        }
+      ],
+      "more": 4
+    }
+  ],
+  "note": "titles in the sites' own words"
+}

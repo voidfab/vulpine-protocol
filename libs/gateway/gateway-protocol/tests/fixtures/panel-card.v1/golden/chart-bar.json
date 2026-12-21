@@ -1,0 +1,45 @@
+{
+ "title": "Steps this week",
+ "summary": "Saturday was the best day, at about twelve thousand steps.",
+ "headline": {
+  "value": 53700,
+  "unit": "steps",
+  "delta": 4200,
+  "caption": "this week"
+ },
+ "blocks": [
+  {
+   "type": "chart.v1",
+   "mark": "bar",
+   "x": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "series": [
+    {
+     "label": "steps",
+     "values": [
+      6100,
+      7400,
+      5200,
+      9800,
+      8800,
+      12100,
+      4300
+     ]
+    }
+   ],
+   "unit": "steps",
+   "threshold": {
+    "value": 8000,
+    "label": "goal"
+   },
+   "highlight": 5
+  }
+ ]
+}

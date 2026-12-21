@@ -1,0 +1,64 @@
+# the wire's decoders: the frames a gateway and a client read off the WebSocket, the Admin's owner-socket
+# frames, peer messages and the decision.v1 reply guard.
+# cargo-fuzz's layout: a workspace of its own, so no workspace cargo command builds it, and a Cargo.lock that is not
+# committed (seeds it from the shipped workspace's lock). Build and run through that tool on a
+# build host (nightly), never on a client Mac.
+[package]
+name = "vulpine-protocol-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde = "1.0"
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+vulpine-protocol = { path = ".." }
+
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "client_frame"
+path = "fuzz_targets/client_frame.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "server_frame"
+path = "fuzz_targets/server_frame.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "peer_message"
+path = "fuzz_targets/peer_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "admin_frame"
+path = "fuzz_targets/admin_frame.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decision_guard"
+path = "fuzz_targets/decision_guard.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "client_control_structured"
+path = "fuzz_targets/client_control_structured.rs"
+test = false
+doc = false
+bench = false

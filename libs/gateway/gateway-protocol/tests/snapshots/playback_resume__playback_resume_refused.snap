@@ -1,0 +1,9 @@
+---
+source: a gateway crate
+expression: refused
+---
+{
+  "type": "playback_resume_refused",
+  "turn_id": "turn-1",
+  "reason": "cursor_outside_ring"
+}

@@ -1,0 +1,30 @@
+{
+ "model": "kev-4b-mlx",
+ "answers": {
+  "is_command": {
+   "type": "noul",
+   "noul": 0.9688
+  },
+  "complete": {
+   "type": "noul",
+   "noul": 0.8411
+  },
+  "family": {
+   "type": "choice",
+   "choice": "home",
+   "confidence": 0.9173,
+   "probabilities": {
+    "control": 0.0213,
+    "replay": 0.0102,
+    "home": 0.9311,
+    "dictation": 0.0087,
+    "thinking": 0.0049,
+    "none": 0.0238
+   }
+  }
+ },
+ "usage": {
+  "input_tokens": 391,
+  "output_tokens": 0
+ }
+}

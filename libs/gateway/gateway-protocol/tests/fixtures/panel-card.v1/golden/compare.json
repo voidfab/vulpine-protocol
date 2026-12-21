@@ -1,0 +1,25 @@
+{
+ "title": "This week against last",
+ "summary": "Sleep went up and focus time went down.",
+ "blocks": [
+  {
+   "type": "compare.v1",
+   "a_label": "last week",
+   "b_label": "this week",
+   "unit": "h",
+   "better": "up",
+   "rows": [
+    {
+     "label": "sleep",
+     "a": 6.8,
+     "b": 7.3
+    },
+    {
+     "label": "focus",
+     "a": 18,
+     "b": 15
+    }
+   ]
+  }
+ ]
+}

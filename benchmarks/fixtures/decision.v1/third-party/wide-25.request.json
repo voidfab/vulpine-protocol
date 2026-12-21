@@ -1,0 +1,37 @@
+{
+ "model": "local",
+ "state": "A synthetic state for the option cap.",
+ "questions": {
+  "pick": {
+   "type": "choice",
+   "instructions": "Which option fits?",
+   "criteria": {
+    "option_01": "Option number 1",
+    "option_02": "Option number 2",
+    "option_03": "Option number 3",
+    "option_04": "Option number 4",
+    "option_05": "Option number 5",
+    "option_06": "Option number 6",
+    "option_07": "Option number 7",
+    "option_08": "Option number 8",
+    "option_09": "Option number 9",
+    "option_10": "Option number 10",
+    "option_11": "Option number 11",
+    "option_12": "Option number 12",
+    "option_13": "Option number 13",
+    "option_14": "Option number 14",
+    "option_15": "Option number 15",
+    "option_16": "Option number 16",
+    "option_17": "Option number 17",
+    "option_18": "Option number 18",
+    "option_19": "Option number 19",
+    "option_20": "Option number 20",
+    "option_21": "Option number 21",
+    "option_22": "Option number 22",
+    "option_23": "Option number 23",
+    "option_24": "Option number 24",
+    "option_25": "Option number 25"
+   }
+  }
+ }
+}

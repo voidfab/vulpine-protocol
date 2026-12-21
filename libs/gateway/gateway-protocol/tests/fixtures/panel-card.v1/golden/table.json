@@ -1,0 +1,23 @@
+{
+ "title": "Worktrees",
+ "summary": "One worktree has two uncommitted changes.",
+ "blocks": [
+  {
+   "type": "table.v1",
+   "columns": [
+    "worktree",
+    "state"
+   ],
+   "rows": [
+    [
+     "main",
+     "clean"
+    ],
+    [
+     "lane-a",
+     "2 uncommitted"
+    ]
+   ]
+  }
+ ]
+}

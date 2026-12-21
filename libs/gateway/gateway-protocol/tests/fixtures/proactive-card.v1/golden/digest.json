@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "card-digest-0001",
+  "revision": 0,
+  "kind": "digest",
+  "source": "background_work",
+  "title": "Two background jobs settled while you were talking",
+  "spoken_form": "Two background jobs settled: the corpus render finished, and the wake replay failed.",
+  "body_md": "- corpus render: completed\n- wake replay: failed (exit 1)",
+  "actions": [
+    { "verb": "reading_control", "label": "Read the failure", "arg": "next" },
+    { "verb": "home_undo", "label": "Undo the last home action" },
+    { "verb": "dismiss", "label": "Done" }
+  ],
+  "created_at_ms": 1789000000000,
+  "ttl_ms": 3600000
+}

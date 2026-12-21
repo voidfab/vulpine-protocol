@@ -1,0 +1,22 @@
+{
+  "title": "Fleet right now",
+  "subtitle": "three hosts",
+  "summary": "Two hosts are up and one is not answering.",
+  "flag": { "text": "1 down", "state": "bad" },
+  "blocks": [
+    {
+      "type": "template.v1",
+      "template": "fleet-status",
+      "text": "1 waiting on you, 2 busy, nothing finished, no errors; host three is not answering.",
+      "data": {
+        "counts": { "waiting": 1, "busy": 2, "finished_unseen": 0, "errors": 0 },
+        "hosts": [
+          { "label": "host three", "state": "bad", "detail": "not answering" },
+          { "label": "host one", "state": "ok", "value": "load 2.4" },
+          { "label": "host two", "state": "ok", "value": "load 3.1" }
+        ]
+      }
+    }
+  ],
+  "note": "synthetic"
+}

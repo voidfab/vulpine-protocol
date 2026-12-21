@@ -1,0 +1,39 @@
+{
+  "title": "Calendar today",
+  "subtitle": "4 events",
+  "summary": "Four things today: Design review at 9:00 AM, Vendor call at 9:45 AM, Lunch with Ines at 12:30 PM. And one more. Two of them overlap.",
+  "flag": {
+    "text": "overlap",
+    "state": "warn"
+  },
+  "blocks": [
+    {
+      "type": "list.v1",
+      "rows": [
+        {
+          "label": "Design review",
+          "detail": "Work",
+          "value": "9:00 AM",
+          "state": "warn"
+        },
+        {
+          "label": "Vendor call",
+          "detail": "Work",
+          "value": "9:45 AM",
+          "state": "warn"
+        },
+        {
+          "label": "Lunch with Ines",
+          "detail": "Home",
+          "value": "12:30 PM"
+        },
+        {
+          "label": "Pick up the bike",
+          "detail": "Home",
+          "value": "5:15 PM"
+        }
+      ]
+    }
+  ],
+  "note": "calendar · read only"
+}

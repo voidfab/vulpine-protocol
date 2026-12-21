@@ -1,0 +1,7 @@
+{
+ "error": {
+  "code": 400,
+  "message": "question 'pick': 25 choices; Tev1 is trained on 2-24 options labelled A-X (togethercomputer/tev1 examples/decide.py), so this engine refuses a wider question instead of extrapolating to Y and Z",
+  "type": "BadRequestError"
+ }
+}

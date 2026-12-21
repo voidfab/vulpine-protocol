@@ -1,0 +1,32 @@
+{
+ "title": "Today",
+ "subtitle": "four items",
+ "summary": "Next is the review at two.",
+ "blocks": [
+  {
+   "type": "timeline.v1",
+   "items": [
+    {
+     "at": "09:00",
+     "label": "Planning",
+     "state": "done"
+    },
+    {
+     "at": "11:30",
+     "label": "Walk",
+     "state": "active"
+    },
+    {
+     "at": "14:00",
+     "label": "Review",
+     "detail": "45 min"
+    },
+    {
+     "at": "17:30",
+     "label": "Dinner"
+    }
+   ],
+   "now_after": 1
+  }
+ ]
+}

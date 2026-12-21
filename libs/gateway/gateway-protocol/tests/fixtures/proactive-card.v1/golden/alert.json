@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "card-alert-0001",
+  "revision": 2,
+  "kind": "alert",
+  "source": "camera_event",
+  "title": "Someone at the back gate",
+  "spoken_form": "Someone is at the back gate.",
+  "body_md": "Backyard camera: person, 82 percent, 3 seconds ago.",
+  "actions": [
+    { "verb": "sitrep", "label": "What else is going on" },
+    { "verb": "snooze", "label": "Quiet for ten minutes", "arg": "600000" }
+  ],
+  "created_at_ms": 1789000000000,
+  "ttl_ms": 120000
+}

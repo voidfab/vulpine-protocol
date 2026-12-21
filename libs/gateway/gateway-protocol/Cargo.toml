@@ -1,0 +1,47 @@
+[package]
+name = "vulpine-protocol"
+version = "0.1.0"
+description = "The wire types a voice gateway and its clients share: the frontend frames, the Admin requests and projections, and the typed-decision contract. TypeScript bindings and JSON Schemas are generated from these types."
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/voidfab/vulpine-protocol"
+
+[dependencies]
+sha2 = { version = "0.10", optional = true }
+serde = { version = "1.0", features = ["derive"] }
+# `float_roundtrip`, so a probability the scorer wrote is the f64 the gateway reads (the default
+# parser can land one ulp off a 17-digit number: 0.022267884569847858 read back as ...855, tests/wire_properties.rs).
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+ts-rs = { version = "12.0.1", features = ["serde-compat", "serde-json-impl"] }
+# the JSON Schema emitter beside ts-rs, behind `json-schema` so the detached apps' locks and builds
+# never see it. 0.8 is the line the gateway's config schema already uses: zero crates added to the workspace lock.
+schemars = { version = "0.8.22", optional = true }
+# the XDG roots (src/roots.rs, feature `roots`), moved here from admin_markers so the wire
+# stands alone; the same two crates and versions admin_markers used.
+dirs = { version = "5.0", optional = true }
+tracing = { version = "0.1", optional = true }
+
+[features]
+# Private window-paint correlation for the two native Mac peers.
+reply-paint = ["dep:sha2"]
+# docs/contracts/schema/*.schema.json, generated from these types (src/json_schema.rs, tests/schema_in_sync.rs).
+json-schema = ["dep:schemars"]
+# The vulpine XDG roots (`~/.local/state/vulpine`, `~/.config/vulpine` and their one-release fall-backs).
+roots = ["dep:dirs", "dep:tracing"]
+
+[dev-dependencies]
+# the crate's own tests always build with `json-schema`, so `cargo test -p vulpine-protocol` runs
+# the schema drift test without a feature flag.
+vulpine-protocol = { path = ".", features = ["json-schema"] }
+# the hello fixture's canonical digest.
+sha2 = "0.10"
+# table tests as named rstest cases (tests/decision_guard.rs) and wire shapes as insta JSON snapshots
+# (tests/playback_resume.rs, tests/snapshots/; the review rule: docs/verification.md, "Snapshot tests").
+rstest = { version = "0.27", default-features = false }
+insta = { version = "1.49", default-features = false, features = ["json"] }
+# the wire's property tests (tests/wire_properties.rs); the version the gateway already locks.
+proptest = "1.12"
+
+# the root Cargo.toml's [workspace.lints].
+[lints]
+workspace = true

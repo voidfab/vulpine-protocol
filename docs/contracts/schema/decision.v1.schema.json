@@ -1,0 +1,239 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "$ref": "#/definitions/DecisionRequest"
+    },
+    {
+      "$ref": "#/definitions/DecisionAnswer"
+    }
+  ],
+  "definitions": {
+    "DecisionAnswer": {
+      "properties": {
+        "answers": {
+          "additionalProperties": {
+            "$ref": "#/definitions/DecisionAnswerValue"
+          },
+          "type": "object"
+        },
+        "model": {
+          "type": "string"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DecisionUsage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "answers",
+        "model"
+      ],
+      "type": "object"
+    },
+    "DecisionAnswerValue": {
+      "description": "One answer, tagged by the question's type. `confidence` is the reply's own top probability where the server sends one; vulpine's acceptance reads the MARGIN (top − second) from `probabilities` instead — see the contract.",
+      "oneOf": [
+        {
+          "properties": {
+            "noul": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "enum": [
+                "noul"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "noul",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "choice": {
+              "type": "string"
+            },
+            "confidence": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "probabilities": {
+              "additionalProperties": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "choice"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "probabilities",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "confidence": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "legend": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "probabilities": {
+              "additionalProperties": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "score": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "enum": [
+                "score"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "legend",
+            "probabilities",
+            "score",
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "DecisionQuestion": {
+      "properties": {
+        "criteria": {
+          "description": "`choice`: a map of option → description (a description may be null); `score`: the ordered legend as an array of strings; `noul`: absent."
+        },
+        "instructions": {
+          "description": "A sentence, or an object (`{question, focus}` in vulpine's pack); optional — the fixture `systemone-optional-instructions` has none."
+        },
+        "type": {
+          "$ref": "#/definitions/DecisionQuestionType"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "DecisionQuestionType": {
+      "description": "`noul` (a 0..1 read of one proposition), `choice` (one of the criteria keys), `score` (a position on an ordered legend).",
+      "enum": [
+        "noul",
+        "choice",
+        "score"
+      ],
+      "type": "string"
+    },
+    "DecisionRequest": {
+      "description": "The System One decision wire, `docs/contracts/decision.v1.md`. One request carries the `state` the questions are about (a string or an object — vulpine's verb pack sends the utterance plus the open gates) and a map of typed questions; the answer names the model and one typed value per question. The shapes are the typesafe-ai contract fixtures, copied to `benchmarks/fixtures/decision.v1/golden/`, which `cargo test -p vulpine-protocol decision` round-trips.",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "questions": {
+          "additionalProperties": {
+            "$ref": "#/definitions/DecisionQuestion"
+          },
+          "type": "object"
+        },
+        "state": {
+          "description": "A string, or an object of named fields the instructions may cite."
+        }
+      },
+      "required": [
+        "model",
+        "questions",
+        "state"
+      ],
+      "type": "object"
+    },
+    "DecisionUsage": {
+      "properties": {
+        "input_tokens": {
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "output_tokens": {
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "queue_wait_ms": {
+          "description": "How long the request waited in the server's admission queue (jevmlx).",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "server_ms": {
+          "description": "The server's own time for the request, in milliseconds, where it says. Optional and additive: a reply without it stays valid.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "input_tokens",
+        "output_tokens"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "The typed-decision wire: a DecisionRequest POSTed to a decision model, and the DecisionAnswer it returns. The contract is docs/contracts/decision.v1.md.",
+  "title": "vulpine decision.v1",
+  "x-vulpine": {
+    "frames": {
+      "request": "#/definitions/DecisionRequest",
+      "response": "#/definitions/DecisionAnswer"
+    },
+    "generated_by": "VULPINE_BLESS_SCHEMA=1 cargo test -p vulpine-protocol schema_in_sync; never hand-edited",
+    "protocol_version": 1,
+    "reading": "The schema validates what a writer of this build sends. A reader stays lenient where the Rust types are: members it does not know are ignored (no object here forbids extra members unless its Rust type denies unknown fields), and an enum whose Rust type keeps a catch-all word accepts words it does not know.",
+    "stability": "public",
+    "transport": "HTTP POST, a JSON body each way",
+    "wire": "decision"
+  }
+}

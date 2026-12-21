@@ -1,0 +1,24 @@
+# The wire's workspace: the protocol crate and the Rust client, one lock. The folders keep their paths so the
+# tests' fixture and schema paths (docs/contracts/schema, benchmarks/fixtures) resolve unchanged. The fuzz crate keeps
+# a workspace of its own.
+[workspace]
+resolver = "3"
+members = ["libs/gateway/gateway-protocol", "libs/gateway/gateway-client"]
+exclude = ["libs/gateway/gateway-protocol/fuzz"]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.91"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/voidfab/vulpine-protocol"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+try_err = "warn"
+unimplemented = "warn"
+unnecessary_safety_comment = "warn"
+unnecessary_safety_doc = "warn"

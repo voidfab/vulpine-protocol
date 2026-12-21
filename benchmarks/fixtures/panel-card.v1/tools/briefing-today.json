@@ -1,0 +1,97 @@
+{
+  "title": "Today",
+  "subtitle": "Monday, November 16",
+  "summary": "It's 42 degrees and partly cloudy, with a high of 58 and a low of 37. Four things on your calendar, starting with Design review at 9:00 AM. Two of them overlap.",
+  "flag": {
+    "text": "overlap",
+    "state": "warn"
+  },
+  "blocks": [
+    {
+      "type": "stats.v1",
+      "tiles": [
+        {
+          "label": "now",
+          "value": 42,
+          "unit": "°F"
+        },
+        {
+          "label": "high",
+          "value": 58,
+          "unit": "°F"
+        },
+        {
+          "label": "low",
+          "value": 37,
+          "unit": "°F"
+        },
+        {
+          "label": "rain",
+          "value": 70,
+          "unit": "%",
+          "state": "warn"
+        }
+      ]
+    },
+    {
+      "type": "timeline.v1",
+      "items": [
+        {
+          "at": "9:00 AM",
+          "label": "Design review",
+          "detail": "Work",
+          "state": "warn"
+        },
+        {
+          "at": "9:45 AM",
+          "label": "Vendor call",
+          "detail": "Work",
+          "state": "warn"
+        },
+        {
+          "at": "12:30 PM",
+          "label": "Lunch with Ines",
+          "detail": "Home"
+        },
+        {
+          "at": "5:15 PM",
+          "label": "Pick up the bike",
+          "detail": "Home"
+        }
+      ]
+    },
+    {
+      "type": "list.v1",
+      "rows": [
+        {
+          "label": "Renew the library card",
+          "detail": "overdue, due yesterday",
+          "state": "warn"
+        },
+        {
+          "label": "Water the ferns",
+          "detail": "due today at 6:00 PM"
+        }
+      ]
+    },
+    {
+      "type": "list.v1",
+      "rows": [
+        {
+          "label": "A new bridge opens downtown",
+          "detail": "Example News"
+        },
+        {
+          "label": "Notes on b markup /b in titles and a second line",
+          "detail": "Atom Blog"
+        },
+        {
+          "label": "Planting garlic before the first frost",
+          "detail": "Garden Weekly"
+        }
+      ],
+      "more": 9
+    }
+  ],
+  "note": "weather · calendar · reminders · feeds"
+}

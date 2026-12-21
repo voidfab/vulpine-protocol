@@ -1,0 +1,34 @@
+{
+  "title": "WhatsApp unread",
+  "subtitle": "3 chats · 5 messages",
+  "summary": "Three unread WhatsApp chats: Robin Example (2), Crag Crew (2), Garden Co-op.",
+  "flag": {
+    "text": "5 unread",
+    "state": "active"
+  },
+  "blocks": [
+    {
+      "type": "list.v1",
+      "rows": [
+        {
+          "label": "Robin Example",
+          "value": "2 unread",
+          "state": "active"
+        },
+        {
+          "label": "Crag Crew",
+          "detail": "group",
+          "value": "2 unread",
+          "state": "active"
+        },
+        {
+          "label": "Garden Co-op",
+          "detail": "group · muted",
+          "value": "1 unread",
+          "state": "idle"
+        }
+      ]
+    }
+  ],
+  "note": "chat names in others' words · read only"
+}

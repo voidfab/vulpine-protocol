@@ -1,0 +1,451 @@
+{
+  "schema": "vulpine.parity.hardpoint-transition.v1",
+  "enums": {
+    "slots": ["stt", "tts", "brain", "decision", "wake", "vision"],
+    "slot_labels": {
+      "stt": "Speech-to-Text",
+      "tts": "Text-to-Speech",
+      "brain": "Brain",
+      "decision": "Decision Router",
+      "wake": "Wake Detector",
+      "vision": "Vision"
+    },
+    "restart_slots": ["decision", "wake"],
+    "pin_statuses": ["pinned", "unpinned", "digest_mismatch"],
+    "pin_labels": {
+      "pinned": "pinned",
+      "unpinned": "unpinned",
+      "digest_mismatch": "digest mismatch"
+    },
+    "risks": ["standard", "elevated"],
+    "takes_effect_next_session": "next session; live sessions keep theirs",
+    "takes_effect_restart": "after the gateway restarts"
+  },
+  "preview_cases": [
+    {
+      "name": "stt_pinned_standard_switch",
+      "mode": "switch",
+      "slot": "stt",
+      "target_model_id": "parakeet-v3-coreml",
+      "allow_unpinned": false,
+      "options": [
+        {
+          "model_id": "parakeet-v2-coreml",
+          "provider": "built-in",
+          "runtime": "coreml",
+          "pinned_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "pin_status": "pinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "420 MB · 110 ms p90",
+          "latency_p90_ms": 110,
+          "memory_peak_mb": 420,
+          "is_attached": true
+        },
+        {
+          "model_id": "parakeet-v3-coreml",
+          "provider": "built-in",
+          "runtime": "coreml",
+          "pinned_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "pin_status": "pinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "480 MB · 95 ms p90",
+          "latency_p90_ms": 95,
+          "memory_peak_mb": 480,
+          "is_attached": false
+        }
+      ],
+      "expected": {
+        "slot": "stt",
+        "current_model_id": "parakeet-v2-coreml",
+        "target_model_id": "parakeet-v3-coreml",
+        "target_provider": "built-in",
+        "target_runtime": "coreml",
+        "pin_status": "pinned",
+        "pinned_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "pin_check_passed": true,
+        "risk": "standard",
+        "risk_badge_label": "standard",
+        "confirm_phrase": "switch stt to parakeet-v3-coreml",
+        "rollback_target_model_id": "parakeet-v2-coreml",
+        "requires_restart": false,
+        "takes_effect": "next session; live sessions keep theirs",
+        "warnings": [],
+        "core_diff_lines": [
+          "slot: stt",
+          "model: parakeet-v2-coreml -> parakeet-v3-coreml",
+          "provider/runtime: built-in / coreml",
+          "pin status: pinned",
+          "footprint: 480 MB · 95 ms p90",
+          "rollback target: parakeet-v2-coreml",
+          "takes effect: next session; live sessions keep theirs"
+        ],
+        "diff_lines": [
+          "slot: stt",
+          "model: parakeet-v2-coreml -> parakeet-v3-coreml",
+          "provider/runtime: built-in / coreml",
+          "pin status: pinned",
+          "footprint: 480 MB · 95 ms p90",
+          "rollback target: parakeet-v2-coreml",
+          "takes effect: next session; live sessions keep theirs",
+          "digest: sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        ]
+      }
+    },
+    {
+      "name": "tts_unpinned_elevated_switch",
+      "mode": "switch",
+      "slot": "tts",
+      "target_model_id": "kokoro-user-v2",
+      "allow_unpinned": true,
+      "options": [
+        {
+          "model_id": "qwen3-tts-0.6b",
+          "provider": "built-in",
+          "runtime": "mlx",
+          "pinned_digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+          "pin_status": "pinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "1200 MB · 180 ms p90",
+          "latency_p90_ms": 180,
+          "memory_peak_mb": 1200,
+          "is_attached": true
+        },
+        {
+          "model_id": "kokoro-user-v2",
+          "provider": "user",
+          "runtime": "onnx",
+          "pinned_digest": null,
+          "pin_status": "unpinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "350 MB · 90 ms p90",
+          "latency_p90_ms": 90,
+          "memory_peak_mb": 350,
+          "is_attached": false
+        }
+      ],
+      "expected": {
+        "slot": "tts",
+        "current_model_id": "qwen3-tts-0.6b",
+        "target_model_id": "kokoro-user-v2",
+        "target_provider": "user",
+        "target_runtime": "onnx",
+        "pin_status": "unpinned",
+        "pinned_digest": null,
+        "pin_check_passed": false,
+        "risk": "elevated",
+        "risk_badge_label": "elevated",
+        "confirm_phrase": "switch tts to kokoro-user-v2",
+        "rollback_target_model_id": "qwen3-tts-0.6b",
+        "requires_restart": false,
+        "takes_effect": "next session; live sessions keep theirs",
+        "warnings": [
+          "Target model digest is unpinned; verify provenance before applying."
+        ],
+        "core_diff_lines": [
+          "slot: tts",
+          "model: qwen3-tts-0.6b -> kokoro-user-v2",
+          "provider/runtime: user / onnx",
+          "pin status: unpinned",
+          "footprint: 350 MB · 90 ms p90",
+          "rollback target: qwen3-tts-0.6b",
+          "takes effect: next session; live sessions keep theirs"
+        ],
+        "diff_lines": [
+          "slot: tts",
+          "model: qwen3-tts-0.6b -> kokoro-user-v2",
+          "provider/runtime: user / onnx",
+          "pin status: unpinned",
+          "footprint: 350 MB · 90 ms p90",
+          "rollback target: qwen3-tts-0.6b",
+          "takes effect: next session; live sessions keep theirs"
+        ]
+      }
+    },
+    {
+      "name": "decision_restart_required_pinned_switch",
+      "mode": "switch",
+      "slot": "decision",
+      "target_model_id": "command-kit-r16",
+      "allow_unpinned": false,
+      "options": [
+        {
+          "model_id": "command-kit-r15",
+          "provider": "built-in",
+          "runtime": "mlx",
+          "pinned_digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+          "pin_status": "pinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "900 MB · 75 ms p90",
+          "latency_p90_ms": 75,
+          "memory_peak_mb": 900,
+          "is_attached": true
+        },
+        {
+          "model_id": "command-kit-r16",
+          "provider": "pack",
+          "runtime": "ane",
+          "pinned_digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+          "pin_status": "pinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "820 MB · 42 ms p90",
+          "latency_p90_ms": 42,
+          "memory_peak_mb": 820,
+          "is_attached": false
+        }
+      ],
+      "expected": {
+        "slot": "decision",
+        "current_model_id": "command-kit-r15",
+        "target_model_id": "command-kit-r16",
+        "target_provider": "pack",
+        "target_runtime": "ane",
+        "pin_status": "pinned",
+        "pinned_digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "pin_check_passed": true,
+        "risk": "elevated",
+        "risk_badge_label": "elevated",
+        "confirm_phrase": "switch decision to command-kit-r16",
+        "rollback_target_model_id": "command-kit-r15",
+        "requires_restart": true,
+        "takes_effect": "after the gateway restarts",
+        "warnings": [
+          "Applying this slot requires a gateway restart."
+        ],
+        "core_diff_lines": [
+          "slot: decision",
+          "model: command-kit-r15 -> command-kit-r16",
+          "provider/runtime: pack / ane",
+          "pin status: pinned",
+          "footprint: 820 MB · 42 ms p90",
+          "rollback target: command-kit-r15",
+          "takes effect: after the gateway restarts"
+        ],
+        "diff_lines": [
+          "slot: decision",
+          "model: command-kit-r15 -> command-kit-r16",
+          "provider/runtime: pack / ane",
+          "pin status: pinned",
+          "footprint: 820 MB · 42 ms p90",
+          "rollback target: command-kit-r15",
+          "takes effect: after the gateway restarts",
+          "digest: sha256:5555555555555555555555555555555555555555555555555555555555555555"
+        ]
+      }
+    },
+    {
+      "name": "wake_unpinned_and_restart_both_warnings",
+      "mode": "switch",
+      "slot": "wake",
+      "target_model_id": "wake-custom-v2",
+      "allow_unpinned": true,
+      "options": [
+        {
+          "model_id": "wake-openwakeword-v1",
+          "provider": "built-in",
+          "runtime": "in_process",
+          "pinned_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+          "pin_status": "pinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "48 MB · 12 ms p90",
+          "latency_p90_ms": 12,
+          "memory_peak_mb": 48,
+          "is_attached": true
+        },
+        {
+          "model_id": "wake-custom-v2",
+          "provider": "user",
+          "runtime": "onnx",
+          "pinned_digest": null,
+          "pin_status": "unpinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "64 MB · 14 ms p90",
+          "latency_p90_ms": 14,
+          "memory_peak_mb": 64,
+          "is_attached": false
+        }
+      ],
+      "expected": {
+        "slot": "wake",
+        "current_model_id": "wake-openwakeword-v1",
+        "target_model_id": "wake-custom-v2",
+        "target_provider": "user",
+        "target_runtime": "onnx",
+        "pin_status": "unpinned",
+        "pinned_digest": null,
+        "pin_check_passed": false,
+        "risk": "elevated",
+        "risk_badge_label": "elevated",
+        "confirm_phrase": "switch wake to wake-custom-v2",
+        "rollback_target_model_id": "wake-openwakeword-v1",
+        "requires_restart": true,
+        "takes_effect": "after the gateway restarts",
+        "warnings": [
+          "Target model digest is unpinned; verify provenance before applying.",
+          "Applying this slot requires a gateway restart."
+        ],
+        "core_diff_lines": [
+          "slot: wake",
+          "model: wake-openwakeword-v1 -> wake-custom-v2",
+          "provider/runtime: user / onnx",
+          "pin status: unpinned",
+          "footprint: 64 MB · 14 ms p90",
+          "rollback target: wake-openwakeword-v1",
+          "takes effect: after the gateway restarts"
+        ],
+        "diff_lines": [
+          "slot: wake",
+          "model: wake-openwakeword-v1 -> wake-custom-v2",
+          "provider/runtime: user / onnx",
+          "pin status: unpinned",
+          "footprint: 64 MB · 14 ms p90",
+          "rollback target: wake-openwakeword-v1",
+          "takes effect: after the gateway restarts"
+        ]
+      }
+    },
+    {
+      "name": "brain_rollback_after_commit",
+      "mode": "rollback_after_commit",
+      "slot": "brain",
+      "commit_target_model_id": "brain-v2",
+      "target_model_id": "brain-v1",
+      "options": [
+        {
+          "model_id": "brain-v1",
+          "provider": "built-in",
+          "runtime": "stdio",
+          "pinned_digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+          "pin_status": "pinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "256 MB · 210 ms p90",
+          "latency_p90_ms": 210,
+          "memory_peak_mb": 256,
+          "is_attached": true
+        },
+        {
+          "model_id": "brain-v2",
+          "provider": "pack",
+          "runtime": "stdio",
+          "pinned_digest": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
+          "pin_status": "pinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "312 MB · 190 ms p90",
+          "latency_p90_ms": 190,
+          "memory_peak_mb": 312,
+          "is_attached": false
+        }
+      ],
+      "expected": {
+        "slot": "brain",
+        "current_model_id": "brain-v2",
+        "target_model_id": "brain-v1",
+        "target_provider": "built-in",
+        "target_runtime": "stdio",
+        "pin_status": "pinned",
+        "pinned_digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+        "pin_check_passed": true,
+        "risk": "standard",
+        "risk_badge_label": "standard",
+        "confirm_phrase": "rollback brain to brain-v1",
+        "rollback_target_model_id": "brain-v2",
+        "requires_restart": false,
+        "takes_effect": "next session; live sessions keep theirs",
+        "warnings": [],
+        "core_diff_lines": [
+          "slot: brain",
+          "model: brain-v2 -> brain-v1",
+          "provider/runtime: built-in / stdio",
+          "pin status: pinned",
+          "footprint: 256 MB · 210 ms p90",
+          "rollback target: brain-v2",
+          "takes effect: next session; live sessions keep theirs"
+        ],
+        "diff_lines": [
+          "slot: brain",
+          "model: brain-v2 -> brain-v1",
+          "provider/runtime: built-in / stdio",
+          "pin status: pinned",
+          "footprint: 256 MB · 210 ms p90",
+          "rollback target: brain-v2",
+          "takes effect: next session; live sessions keep theirs",
+          "digest: sha256:7777777777777777777777777777777777777777777777777777777777777777"
+        ]
+      }
+    }
+  ],
+  "blocked_candidates": [
+    {
+      "name": "same_model_noop",
+      "slot": "vision",
+      "target_model_id": "vision-v1",
+      "expected_error": "same_model_no_op",
+      "options": [
+        {
+          "model_id": "vision-v1",
+          "provider": "built-in",
+          "runtime": "metal",
+          "pinned_digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+          "pin_status": "pinned",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "512 MB · 55 ms p90",
+          "latency_p90_ms": 55,
+          "memory_peak_mb": 512,
+          "is_attached": true
+        }
+      ]
+    },
+    {
+      "name": "digest_mismatch_blocked",
+      "slot": "vision",
+      "target_model_id": "vision-corrupt",
+      "expected_error": "digest_mismatch",
+      "options": [
+        {
+          "model_id": "vision-corrupt",
+          "provider": "user",
+          "runtime": "metal",
+          "pinned_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "pin_status": "digest_mismatch",
+          "compatible": true,
+          "incompatibility_reason": null,
+          "footprint_summary": "512 MB · 55 ms p90",
+          "latency_p90_ms": 55,
+          "memory_peak_mb": 512,
+          "is_attached": false
+        }
+      ]
+    },
+    {
+      "name": "incompatible_model_blocked",
+      "slot": "vision",
+      "target_model_id": "vision-cuda-only",
+      "expected_error": "incompatible_model",
+      "options": [
+        {
+          "model_id": "vision-cuda-only",
+          "provider": "user",
+          "runtime": "cuda",
+          "pinned_digest": null,
+          "pin_status": "unpinned",
+          "compatible": false,
+          "incompatibility_reason": "requires cuda",
+          "footprint_summary": "footprint unknown",
+          "latency_p90_ms": null,
+          "memory_peak_mb": null,
+          "is_attached": false
+        }
+      ]
+    }
+  ]
+}

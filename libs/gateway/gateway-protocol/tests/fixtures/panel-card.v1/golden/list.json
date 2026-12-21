@@ -1,0 +1,30 @@
+{
+ "title": "Reminders",
+ "summary": "Three reminders are due, one of them overdue.",
+ "flag": {
+  "text": "1 overdue",
+  "state": "bad"
+ },
+ "blocks": [
+  {
+   "type": "list.v1",
+   "rows": [
+    {
+     "label": "Water the plants",
+     "detail": "due today",
+     "state": "warn"
+    },
+    {
+     "label": "Return the library book",
+     "detail": "due Friday"
+    },
+    {
+     "label": "Order filters",
+     "detail": "overdue 2 days",
+     "state": "bad"
+    }
+   ],
+   "more": 4
+  }
+ ]
+}

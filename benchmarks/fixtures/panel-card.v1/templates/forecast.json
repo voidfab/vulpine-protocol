@@ -1,0 +1,25 @@
+{
+  "title": "Next 5 days",
+  "subtitle": "Testville",
+  "summary": "52°F and partly cloudy now. Highs 58 to 71°F over the next 5 days, rain most likely on Thursday (80%).",
+  "flag": { "text": "rain Thu", "state": "warn" },
+  "headline": { "value": 52, "unit": "°F", "caption": "partly cloudy now" },
+  "blocks": [
+    {
+      "type": "template.v1",
+      "template": "forecast",
+      "text": "Highs 58 to 71°F over 5 days; rain most likely on Thursday (80%).",
+      "data": {
+        "unit": "°F",
+        "days": [
+          { "label": "Today", "sky": "clear", "high": 61, "low": 41, "precip_pct": 0 },
+          { "label": "Tue", "sky": "partly", "high": 66, "low": 45, "precip_pct": 10 },
+          { "label": "Wed", "sky": "cloudy", "high": 71, "low": 49, "precip_pct": 20 },
+          { "label": "Thu", "sky": "rain", "high": 64, "low": 50, "precip_pct": 80 },
+          { "label": "Fri", "sky": "rain", "high": 58, "low": 44, "precip_pct": 55 }
+        ]
+      }
+    }
+  ],
+  "note": "forecast · open-meteo"
+}

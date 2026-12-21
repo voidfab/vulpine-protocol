@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vulpine.reach-voice.v1",
+  "title": "reach-voice.v1",
+  "description": "The voice layer's own JSON frames on the vulpine/voice/1 control stream (docs/contracts/reach-voice.v1.md): the client's hello, the helper's accept or refusal, media_mode and mic_mark. Every later frame with a top-level \"type\" is protocol 5 (docs/contracts/schema/frontend.v5.schema.json). Hand-written; libs/reach/reach-iroh/tests/contract_schemas.rs holds it to the Rust types. Readers ignore unknown members.",
+  "x-vulpine": {
+    "alpn": "vulpine/voice/1",
+    "stability": "public",
+    "control_framing": "len32: a big-endian u32 length, then that many bytes of UTF-8 JSON",
+    "max_control_frame": 1048576,
+    "order": ["hello (client, first frame)", "accept or refuse (helper, one frame)", "then protocol 5 frames and media_mode, both ways, and mic_mark from the client"],
+    "frame_rule": "a frame with a top-level \"type\" is protocol 5; otherwise one with a top-level \"voice\" is the voice layer's own; otherwise protocol 5",
+    "datagram": {
+      "header_len": 12,
+      "max_packet": 1275,
+      "kinds": {"mic": 1, "reference": 2, "reply": 3},
+      "flags": {"last": 1, "fec": 2, "dtx": 4},
+      "media_stream_prefix": "a big-endian u16 length before each header and packet"
+    },
+    "audio": {"codec_name": "opus", "rate_hz": 24000, "channels": 1, "frame_ms": 20, "uplink_kbps": 24, "reply_kbps": 32, "lookahead_samples": 156},
+    "close_codes": {"0": "done", "1": "refused", "2": "unpaired", "3": "revoked", "4": "role", "5": "attest"}
+  },
+  "anyOf": [
+    {"$ref": "#/$defs/hello"},
+    {"$ref": "#/$defs/accept"},
+    {"$ref": "#/$defs/refuse"},
+    {"$ref": "#/$defs/media_mode"},
+    {"$ref": "#/$defs/mic_mark"},
+    {"$ref": "#/$defs/session_frame"}
+  ],
+  "$defs": {
+    "hello": {
+      "description": "The client's first control frame. The helper refuses `version` for any v but 1, `audio-codec` without opus at 24000 Hz mono, `frame` when frame_ms lacks 20.",
+      "type": "object",
+      "required": ["v", "codecs", "frame_ms", "rate_hz", "channels", "reference_channel", "max_datagram"],
+      "properties": {
+        "v": {"const": 1},
+        "codecs": {"type": "array", "items": {"type": "string"}},
+        "frame_ms": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 4294967295}},
+        "rate_hz": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "channels": {"type": "integer", "minimum": 0, "maximum": 255},
+        "reference_channel": {"type": "boolean"},
+        "max_datagram": {"type": "integer", "minimum": 0, "maximum": 4294967295, "description": "The client's datagram limit on this connection; 0 when it has none. Informational: the helper reads the connection's own limit."}
+      }
+    },
+    "accept": {
+      "description": "The helper's accept: Opus, 20 ms, the two bitrates, FEC on, the reply epoch the session starts at, and whether media starts on datagrams or on the media streams.",
+      "type": "object",
+      "required": ["v", "codec", "frame_ms", "uplink_kbps", "reply_kbps", "fec", "epoch", "media"],
+      "properties": {
+        "v": {"const": 1},
+        "codec": {"type": "string"},
+        "frame_ms": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "uplink_kbps": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "reply_kbps": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "fec": {"type": "boolean"},
+        "epoch": {"type": "integer", "minimum": 0, "maximum": 65535},
+        "media": {"$ref": "#/$defs/media"}
+      }
+    },
+    "refuse": {
+      "description": "The helper's refusal. `grant` is reserved: the as-built helper refuses a missing grant at the handshake (close code 4). A client falls back to vulpine/ws/1 on any word, a new one included.",
+      "type": "object",
+      "required": ["v", "refuse"],
+      "properties": {
+        "v": {"const": 1},
+        "refuse": {"enum": ["hello", "version", "audio-codec", "frame", "gateway", "grant"]}
+      }
+    },
+    "media_mode": {
+      "description": "Ask the sender of `dir` to move it onto its media stream from `seq`, the first frame the receiver lacks, up to but not including `until` when that is present (the first frame the receiver already holds past the hole; absent: everything the sender holds from `seq`). A sender that does not know `until` ignores it and resends from `seq`. Never carries a top-level \"type\".",
+      "type": "object",
+      "required": ["voice", "dir", "to", "seq"],
+      "properties": {
+        "voice": {"const": "media_mode"},
+        "dir": {"enum": ["up", "down"]},
+        "to": {"$ref": "#/$defs/media"},
+        "seq": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "until": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+      },
+      "not": {"required": ["type"]}
+    },
+    "mic_mark": {
+      "description": "Client to helper: every microphone frame before `seq` was sent before the protocol 5 frames that follow this one; the helper passes those on after them. Never carries a top-level \"type\".",
+      "type": "object",
+      "required": ["voice", "seq"],
+      "properties": {
+        "voice": {"const": "mic_mark"},
+        "seq": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+      },
+      "not": {"required": ["type"]}
+    },
+    "media": {"enum": ["datagram", "stream"]},
+    "session_frame": {
+      "description": "A protocol 5 frame, carried byte for byte (frontend.v5.schema.json validates it). A top-level \"voice\" beside \"type\" (start_session's TTS voice) does not make it a voice-layer frame.",
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"type": "string"}
+      }
+    }
+  }
+}

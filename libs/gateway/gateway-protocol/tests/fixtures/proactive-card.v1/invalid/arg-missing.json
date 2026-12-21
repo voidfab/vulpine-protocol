@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "card-bad-0003",
+  "kind": "suggestion",
+  "source": "herdr_lifecycle",
+  "title": "Report ready",
+  "spoken_form": "A report is ready.",
+  "body_md": "",
+  "actions": [ { "verb": "herdr_agent_report", "label": "Read it" } ],
+  "created_at_ms": 1789000000000,
+  "ttl_ms": 60000
+}

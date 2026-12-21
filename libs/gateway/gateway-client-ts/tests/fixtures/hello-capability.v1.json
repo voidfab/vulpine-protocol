@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "client_hello": {
+    "type": "hello",
+    "client": "hello-capability-fixture",
+    "owner": {
+      "mode": "resume",
+      "owner_id": "11111111-1111-4111-8111-111111111111",
+      "resume_token": "0101010101010101010101010101010101010101010101010101010101010101"
+    },
+    "capabilities": {
+      "protocol_version": 5,
+      "audio": {
+        "input_pcm": true,
+        "output_pcm": true,
+        "sample_rates_hz": [
+          24000,
+          48000
+        ],
+        "frame_ms": 20,
+        "reference_channel": true,
+        "playback_ack": true
+      },
+      "tools": [
+        "open_url",
+        "show_image"
+      ],
+      "avatar_actions": [
+        "set_expression",
+        "play_animation"
+      ],
+      "avatar_vocabulary": {
+        "set_expression": [
+          "smile"
+        ],
+        "play_animation": [
+          "idle",
+          "thinking",
+          "roam",
+          "working",
+          "sleeping",
+          "attention",
+          "notification",
+          "error",
+          "juggling",
+          "affection"
+        ]
+      },
+      "confirmation_actions": [
+        "herdr_pane_focus",
+        "herdr_command"
+      ],
+      "kind": "satellite",
+      "role": "full",
+      "room": "office",
+      "speech": {
+        "wake": "device",
+        "aec": "device",
+        "stt": "gateway",
+        "tts": "gateway"
+      },
+      "features": [
+        "presence",
+        "procedure",
+        "mood",
+        "chips",
+        "get_state",
+        "receipts",
+        "attention",
+        "session_lifecycle",
+        "readiness"
+      ],
+      "client_version": {
+        "product": "glyph",
+        "version": "0.1.4",
+        "min_gateway": "0.1.0",
+        "update_via": "sparkle"
+      }
+    },
+    "debug_traces": true
+  },
+  "server_hello": {
+    "type": "hello",
+    "protocol_version": 5,
+    "binary_audio": true,
+    "gateway_version": "0.1.0",
+    "min_client": {
+      "glyph": "0.1.0",
+      "phone": "0.1.0"
+    },
+    "features": [
+      "presence",
+      "procedure",
+      "mood",
+      "chips",
+      "get_state",
+      "session_lifecycle",
+      "readiness",
+      "dictation_insert_refused",
+      "rig_report",
+      "render_receipt",
+      "avatar_action",
+      "observe_session",
+      "footprint_report",
+      "avatar_receipt",
+      "avatar_redeclare",
+      "rig_decode_under_pass",
+      "rig_face",
+      "observed_answer",
+      "list_sessions",
+      "list_sessions_request_id",
+      "sidecar_report",
+      "media_route_report",
+      "resume_playback",
+      "wake_token",
+      "playback_received",
+      "announce_link",
+      "tts_segment_started",
+      "screen_context_report",
+      "motion_plan_switch",
+      "capture_attachment",
+      "file_fetch",
+      "presence_observation",
+      "playback_pause",
+      "direct_verbs",
+      "brain_context",
+      "chip_tap",
+      "orb_style",
+      "orb_style_labs",
+      "announce_cue",
+      "laughter",
+      "panel_control",
+      "reply_guide",
+      "needs_you",
+      "needs_you_alert",
+      "web_push",
+      "wake_relay",
+      "ephemeral_owner",
+      "device_audio_report",
+      "talk_hold",
+      "peer_messages",
+      "client_speech_slots",
+      "steer_queue"
+    ],
+    "extension_contracts": {
+      "hardpoint.brain": "1.0",
+      "hardpoint.decision": "1.0",
+      "hardpoint.stt": "1.0",
+      "hardpoint.tts": "1.0",
+      "hardpoint.wake": "1.0",
+      "hooks": "1.0",
+      "panel-card": "1.0",
+      "pi": "1.4",
+      "skill": "1.0",
+      "tool": "1.0",
+      "tool-pack": "1.0"
+    }
+  },
+  "expected_accepted": {
+    "type": "capabilities_accepted",
+    "owner": {
+      "owner_id": "11111111-1111-4111-8111-111111111111",
+      "resume_token": "0101010101010101010101010101010101010101010101010101010101010101",
+      "lease_generation": 2
+    },
+    "input_sample_rate_hz": 24000,
+    "input_channels": 1,
+    "binary_audio": true,
+    "features": [
+      "presence",
+      "procedure",
+      "mood",
+      "chips",
+      "get_state",
+      "session_lifecycle",
+      "readiness"
+    ]
+  },
+  "digest": "19b8d510ecd8d52d7fa8a11088408d0cfba804691f5317c34286280d9c63dd9f",
+  "senders": {
+    "voice_client": {
+      "source": "libs/gateway/gateway-client-ts/src/index.ts",
+      "builder": "VoiceGatewayClient (the `hello` arm of handleMessageInOrder)",
+      "used_by": [
+        "apps/mac",
+        "apps/web"
+      ],
+      "cannot_express": [
+        "capabilities.audio.frame_ms \u2014 never sent (the overlay streams as it likes)",
+        "capabilities.audio.reference_channel \u2014 hardcoded false",
+        "capabilities.audio.playback_ack \u2014 hardcoded false",
+        "capabilities.speech \u2014 never sent (gateway owns every stage)",
+        "capabilities.features \u2014 always CLIENT_FEATURES, so the two names the gateway does not offer (receipts, attention) are never declared",
+        "owner \u2014 sends {\"mode\": \"fresh\"} with an empty owner store; a saved Gateway receipt produces the maximal resume shape"
+      ],
+      "hello": {
+        "type": "hello",
+        "owner": {
+          "mode": "fresh"
+        },
+        "client": "hello-capability-fixture",
+        "capabilities": {
+          "protocol_version": 5,
+          "audio": {
+            "input_pcm": true,
+            "output_pcm": true,
+            "sample_rates_hz": [
+              24000,
+              48000
+            ],
+            "reference_channel": false,
+            "playback_ack": false
+          },
+          "tools": [
+            "open_url",
+            "show_image"
+          ],
+          "avatar_actions": [
+            "set_expression",
+            "play_animation"
+          ],
+          "avatar_vocabulary": {
+            "set_expression": [
+              "smile"
+            ],
+            "play_animation": [
+              "idle",
+              "thinking",
+              "roam",
+              "working",
+              "sleeping",
+              "attention",
+              "notification",
+              "error",
+              "juggling",
+              "affection"
+            ]
+          },
+          "confirmation_actions": [
+            "herdr_pane_focus",
+            "herdr_command"
+          ],
+          "features": [
+            "presence",
+            "procedure",
+            "mood",
+            "chips",
+            "get_state",
+            "session_lifecycle",
+            "readiness"
+          ],
+          "kind": "overlay",
+          "role": "full",
+          "room": "office"
+        },
+        "debug_traces": true
+      },
+      "digest": "505d5c796a9267415867bf836f5d039f00ad6f8079f485a874054e8725a0c57c"
+    },
+    "satellite_esphome": {
+      "source": "apps/satellite-esphome/src/gateway-link.ts",
+      "builder": "satelliteCapabilities() + GatewayLink.connect()",
+      "used_by": [
+        "Home Assistant Voice PE puck bridge"
+      ],
+      "cannot_express": [
+        "capabilities.audio.sample_rates_hz \u2014 hardcoded [24000]",
+        "capabilities.audio.reference_channel \u2014 hardcoded false",
+        "capabilities.tools / avatar_actions / confirmation_actions \u2014 always empty for the puck (no screen); avatar_vocabulary is never sent (a face satellite declares both: satellite_esphome_face)",
+        "capabilities.features \u2014 always [\"presence\", \"resume_playback\"]",
+        "debug_traces \u2014 hardcoded false",
+        "owner \u2014 sends {\"mode\": \"fresh\"} until the gateway mints a receipt; the fixture records the fuller resume shape the bridge sends once it holds one"
+      ],
+      "hello": {
+        "type": "hello",
+        "owner": {
+          "mode": "fresh"
+        },
+        "client": "hello-capability-fixture",
+        "capabilities": {
+          "protocol_version": 5,
+          "audio": {
+            "input_pcm": true,
+            "output_pcm": true,
+            "sample_rates_hz": [
+              24000
+            ],
+            "frame_ms": 20,
+            "reference_channel": false,
+            "playback_ack": true
+          },
+          "tools": [],
+          "avatar_actions": [],
+          "confirmation_actions": [],
+          "kind": "satellite",
+          "role": "full",
+          "room": "office",
+          "speech": {
+            "wake": "device",
+            "aec": "device",
+            "stt": "gateway",
+            "tts": "gateway"
+          },
+          "features": [
+            "presence",
+            "resume_playback"
+          ]
+        },
+        "debug_traces": false
+      },
+      "digest": "c8e5af51851b34343dee769f65891a66cd1af19f8cc7a89ba407b33d246f3ba9"
+    },
+    "satellite_esphome_face": {
+      "source": "apps/satellite-esphome/src/gateway-link.ts",
+      "builder": "satelliteCapabilities(room, frameMs, { face: true }) + GatewayLink.connect() with face: true",
+      "used_by": [
+        "the face fixture satellite (apps/satellite-esphome/src/face-rig.ts); a Stack-chan bridge once one exists"
+      ],
+      "cannot_express": [
+        "capabilities.audio.sample_rates_hz \u2014 hardcoded [24000]",
+        "capabilities.audio.reference_channel \u2014 hardcoded false",
+        "capabilities.tools / confirmation_actions \u2014 always empty",
+        "capabilities.avatar_actions / avatar_vocabulary \u2014 the face's five verbs, its eight emotions and its three hand animations only",
+        "capabilities.features \u2014 always [\"presence\", \"mood\", \"resume_playback\"]",
+        "debug_traces \u2014 hardcoded false",
+        "owner \u2014 sends {\"mode\": \"fresh\"} until the gateway mints a receipt"
+      ],
+      "hello": {
+        "type": "hello",
+        "owner": {
+          "mode": "fresh"
+        },
+        "client": "hello-capability-fixture",
+        "capabilities": {
+          "protocol_version": 5,
+          "audio": {
+            "input_pcm": true,
+            "output_pcm": true,
+            "sample_rates_hz": [
+              24000
+            ],
+            "frame_ms": 20,
+            "reference_channel": false,
+            "playback_ack": true
+          },
+          "tools": [],
+          "avatar_actions": [
+            "set_expression",
+            "play_animation",
+            "set_state",
+            "focus",
+            "clear"
+          ],
+          "confirmation_actions": [],
+          "kind": "satellite",
+          "role": "full",
+          "room": "office",
+          "speech": {
+            "wake": "device",
+            "aec": "device",
+            "stt": "gateway",
+            "tts": "gateway"
+          },
+          "features": [
+            "presence",
+            "mood",
+            "resume_playback"
+          ],
+          "avatar_vocabulary": {
+            "set_expression": [
+              "neutral",
+              "angry",
+              "sad",
+              "happy",
+              "sleepy",
+              "doubtful",
+              "cold",
+              "hot"
+            ],
+            "play_animation": [
+              "clap",
+              "thinking",
+              "rock-paper-scissors"
+            ]
+          }
+        },
+        "debug_traces": false
+      },
+      "digest": "afe1d97d5444d65188264373fc5549f34f91b8e960a89ddf7422821fe84f508b"
+    },
+    "tui": {
+      "source": "apps/tui/src/app.ts",
+      "builder": "VoiceGatewayClient (the `hello` arm of handleMessageInOrder) with TuiApp's options: kind vigil, role ui, audio null",
+      "used_by": [
+        "apps/tui"
+      ],
+      "cannot_express": [
+        "capabilities.audio \u2014 null: a text-only skin (no microphone, no playback; the gateway binds it binary_audio false)",
+        "capabilities.tools \u2014 empty (the TUI runs no frontend tools)",
+        "capabilities.avatar_actions \u2014 empty (the TUI's avatar slot is local, never routed)",
+        "capabilities.avatar_vocabulary \u2014 never sent",
+        "capabilities.confirmation_actions \u2014 empty",
+        "capabilities.room \u2014 never sent (the TUI stands in no room)",
+        "capabilities.speech \u2014 never sent (no speech stage at all)",
+        "capabilities.features \u2014 always CLIENT_FEATURES, so the two names the gateway does not offer (receipts, attention) are never declared",
+        "owner \u2014 sends {\"mode\": \"fresh\"} at each start (the TUI keeps its owner receipt in memory, for a reconnect only)"
+      ],
+      "hello": {
+        "type": "hello",
+        "client": "vulpine-tui",
+        "owner": {
+          "mode": "fresh"
+        },
+        "debug_traces": false,
+        "capabilities": {
+          "protocol_version": 5,
+          "audio": null,
+          "tools": [],
+          "avatar_actions": [],
+          "confirmation_actions": [],
+          "features": [
+            "presence",
+            "procedure",
+            "mood",
+            "chips",
+            "get_state",
+            "session_lifecycle",
+            "readiness"
+          ],
+          "kind": "vigil",
+          "role": "ui"
+        }
+      },
+      "digest": "013f58da447c21b563506cce96b999a7fa4f29a6753e2dc00fdd4a853499e5e8"
+    },
+    "convo_gpui_fox": {
+      "source": "crates/convo_feed/src/observe.rs",
+      "builder": "convo_feed::observe::observer_config_declaring(url, \"convo-gpui\", Some(fox_gpui::stage::declaration())): vulpine_client::ClientConfig::ui with the 3D fox's rig (apps/fox-gpui/src/stage.rs), as the conversation window binds with stage directions on",
+      "used_by": [
+        "apps/convo-gpui (the Fox window's 3D fox, the Glyph's sidecar)"
+      ],
+      "cannot_express": [
+        "capabilities.audio \u2014 null: an observer (role ui) never takes the microphone or plays the reply",
+        "capabilities.tools / confirmation_actions \u2014 always empty",
+        "capabilities.avatar_actions / avatar_vocabulary \u2014 the 3D fox's five verbs and its names only (nine expressions, eight animations); absent with --stage-directions off, which declares none",
+        "capabilities.features \u2014 CLIENT_FEATURES, then tts_segment_started (: the followed session's segment starts, for the fox's segment onsets) when the rig is declared",
+        "capabilities.room / speech / render_kinds \u2014 never sent",
+        "debug_traces \u2014 never set (null)",
+        "owner \u2014 sends {\"mode\": \"fresh\"} at each bind (an observer keeps no owner receipt)"
+      ],
+      "hello": {
+        "type": "hello",
+        "owner": {
+          "mode": "fresh"
+        },
+        "client": "convo-gpui",
+        "capabilities": {
+          "protocol_version": 5,
+          "audio": null,
+          "tools": [],
+          "avatar_actions": [
+            "set_expression",
+            "play_animation",
+            "set_state",
+            "focus",
+            "clear"
+          ],
+          "confirmation_actions": [],
+          "kind": "vigil",
+          "role": "ui",
+          "features": [
+            "presence",
+            "procedure",
+            "mood",
+            "chips",
+            "get_state",
+            "session_lifecycle",
+            "readiness",
+            "steer_queue",
+            "tts_segment_started"
+          ],
+          "avatar_vocabulary": {
+            "set_expression": [
+              "neutral",
+              "happy",
+              "sad",
+              "concerned",
+              "surprised",
+              "curious",
+              "thinking",
+              "sleepy",
+              "alert"
+            ],
+            "play_animation": [
+              "attention",
+              "notification",
+              "error",
+              "working",
+              "thinking",
+              "sleeping",
+              "waking",
+              "affection"
+            ]
+          }
+        },
+        "debug_traces": null
+      },
+      "digest": "0dffd8fd4ba280c9f6908d3edc5987587b5b183b13292d1ed2de2c513ca3a424"
+    }
+  }
+}

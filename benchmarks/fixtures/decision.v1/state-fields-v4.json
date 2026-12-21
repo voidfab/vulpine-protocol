@@ -1,0 +1,394 @@
+[
+ {
+  "case": "nothing known",
+  "raw": {
+   "ended_ms_ago": null,
+   "speech_ms": null,
+   "last_said": false,
+   "echo_rho": null,
+   "playback_share": null,
+   "level_over_floor_db": null,
+   "room_speech_ms": null,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": null,
+    "speech_ms": null
+   },
+   "channel": {
+    "echo_rho": null,
+    "playback_share": null,
+    "level_db": null
+   },
+   "recent": {
+    "room_speech_s": null,
+    "unanswered": null
+   }
+  }
+ },
+ {
+  "case": "an answer 600 ms after fox9's question",
+  "raw": {
+   "ended_ms_ago": 1430,
+   "speech_ms": 830,
+   "last_said": true,
+   "echo_rho": 0.12,
+   "playback_share": 0.0,
+   "level_over_floor_db": 17.6,
+   "room_speech_ms": 4200,
+   "unanswered": 0
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": 600,
+    "speech_ms": 850
+   },
+   "channel": {
+    "echo_rho": 0.1,
+    "playback_share": 0.0,
+    "level_db": 18
+   },
+   "recent": {
+    "room_speech_s": 4,
+    "unanswered": 0
+   }
+  }
+ },
+ {
+  "case": "speech that began while fox9 was audible",
+  "raw": {
+   "ended_ms_ago": 0,
+   "speech_ms": 1240,
+   "last_said": true,
+   "echo_rho": 0.8312,
+   "playback_share": 0.875,
+   "level_over_floor_db": 6.4,
+   "room_speech_ms": null,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": -1250,
+    "speech_ms": 1250
+   },
+   "channel": {
+    "echo_rho": 0.85,
+    "playback_share": 0.9,
+    "level_db": 6
+   },
+   "recent": {
+    "room_speech_s": null,
+    "unanswered": null
+   }
+  }
+ },
+ {
+  "case": "fox9 silent but no recent line: no gap",
+  "raw": {
+   "ended_ms_ago": 9000,
+   "speech_ms": 700,
+   "last_said": false,
+   "echo_rho": null,
+   "playback_share": null,
+   "level_over_floor_db": null,
+   "room_speech_ms": null,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": null,
+    "speech_ms": 700
+   },
+   "channel": {
+    "echo_rho": null,
+    "playback_share": null,
+    "level_db": null
+   },
+   "recent": {
+    "room_speech_s": null,
+    "unanswered": null
+   }
+  }
+ },
+ {
+  "case": "fox9 never spoke: no gap",
+  "raw": {
+   "ended_ms_ago": null,
+   "speech_ms": 500,
+   "last_said": true,
+   "echo_rho": null,
+   "playback_share": null,
+   "level_over_floor_db": null,
+   "room_speech_ms": null,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": null,
+    "speech_ms": 500
+   },
+   "channel": {
+    "echo_rho": null,
+    "playback_share": null,
+    "level_db": null
+   },
+   "recent": {
+    "room_speech_s": null,
+    "unanswered": null
+   }
+  }
+ },
+ {
+  "case": "no span start: no timing",
+  "raw": {
+   "ended_ms_ago": 4000,
+   "speech_ms": null,
+   "last_said": true,
+   "echo_rho": null,
+   "playback_share": null,
+   "level_over_floor_db": null,
+   "room_speech_ms": null,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": null,
+    "speech_ms": null
+   },
+   "channel": {
+    "echo_rho": null,
+    "playback_share": null,
+    "level_db": null
+   },
+   "recent": {
+    "room_speech_s": null,
+    "unanswered": null
+   }
+  }
+ },
+ {
+  "case": "half steps round away from zero",
+  "raw": {
+   "ended_ms_ago": 1025,
+   "speech_ms": 1000,
+   "last_said": true,
+   "echo_rho": 0.025,
+   "playback_share": 0.125,
+   "level_over_floor_db": 12.5,
+   "room_speech_ms": 500,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": 50,
+    "speech_ms": 1000
+   },
+   "channel": {
+    "echo_rho": 0.05,
+    "playback_share": 0.15,
+    "level_db": 13
+   },
+   "recent": {
+    "room_speech_s": 1,
+    "unanswered": null
+   }
+  }
+ },
+ {
+  "case": "negative half steps round away from zero",
+  "raw": {
+   "ended_ms_ago": 975,
+   "speech_ms": 1000,
+   "last_said": true,
+   "echo_rho": -0.125,
+   "playback_share": null,
+   "level_over_floor_db": -0.5,
+   "room_speech_ms": 499,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": -50,
+    "speech_ms": 1000
+   },
+   "channel": {
+    "echo_rho": -0.15,
+    "playback_share": null,
+    "level_db": -1
+   },
+   "recent": {
+    "room_speech_s": 0,
+    "unanswered": null
+   }
+  }
+ },
+ {
+  "case": "a tiny negative rho is 0.0, not -0.0",
+  "raw": {
+   "ended_ms_ago": null,
+   "speech_ms": null,
+   "last_said": false,
+   "echo_rho": -0.01,
+   "playback_share": null,
+   "level_over_floor_db": null,
+   "room_speech_ms": null,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": null,
+    "speech_ms": null
+   },
+   "channel": {
+    "echo_rho": 0.0,
+    "playback_share": null,
+    "level_db": null
+   },
+   "recent": {
+    "room_speech_s": null,
+    "unanswered": null
+   }
+  }
+ },
+ {
+  "case": "clamps: the gap's floor, rho, share, the window, the count",
+  "raw": {
+   "ended_ms_ago": 0,
+   "speech_ms": 7300,
+   "last_said": true,
+   "echo_rho": 1.7,
+   "playback_share": 1.2,
+   "level_over_floor_db": null,
+   "room_speech_ms": 75000,
+   "unanswered": 55
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": -5000,
+    "speech_ms": 7300
+   },
+   "channel": {
+    "echo_rho": 1.0,
+    "playback_share": 1.0,
+    "level_db": null
+   },
+   "recent": {
+    "room_speech_s": 60,
+    "unanswered": 40
+   }
+  }
+ },
+ {
+  "case": "clamps: the gap's ceiling",
+  "raw": {
+   "ended_ms_ago": 95000,
+   "speech_ms": 300,
+   "last_said": true,
+   "echo_rho": -3.0,
+   "playback_share": -0.2,
+   "level_over_floor_db": null,
+   "room_speech_ms": null,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": 30000,
+    "speech_ms": 300
+   },
+   "channel": {
+    "echo_rho": -1.0,
+    "playback_share": 0.0,
+    "level_db": null
+   },
+   "recent": {
+    "room_speech_s": null,
+    "unanswered": null
+   }
+  }
+ },
+ {
+  "case": "a TV line in a busy room",
+  "raw": {
+   "ended_ms_ago": 41000,
+   "speech_ms": 2150,
+   "last_said": true,
+   "echo_rho": 0.04,
+   "playback_share": 0.0,
+   "level_over_floor_db": 3.0,
+   "room_speech_ms": 48700,
+   "unanswered": 6
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": 30000,
+    "speech_ms": 2150
+   },
+   "channel": {
+    "echo_rho": 0.05,
+    "playback_share": 0.0,
+    "level_db": 3
+   },
+   "recent": {
+    "room_speech_s": 49,
+    "unanswered": 6
+   }
+  }
+ },
+ {
+  "case": "a television minute: 23 unanswered finals are 23, past the old cap of 9",
+  "raw": {
+   "ended_ms_ago": 52000,
+   "speech_ms": 1800,
+   "last_said": true,
+   "echo_rho": null,
+   "playback_share": 0.0,
+   "level_over_floor_db": 4.0,
+   "room_speech_ms": 51200,
+   "unanswered": 23
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": 30000,
+    "speech_ms": 1800
+   },
+   "channel": {
+    "echo_rho": null,
+    "playback_share": 0.0,
+    "level_db": 4
+   },
+   "recent": {
+    "room_speech_s": 51,
+    "unanswered": 23
+   }
+  }
+ },
+ {
+  "case": "thirds and sevenths",
+  "raw": {
+   "ended_ms_ago": null,
+   "speech_ms": null,
+   "last_said": false,
+   "echo_rho": 0.3333333333333333,
+   "playback_share": 0.2857142857142857,
+   "level_over_floor_db": -12.49,
+   "room_speech_ms": null,
+   "unanswered": null
+  },
+  "fields": {
+   "timing": {
+    "onset_gap_ms": null,
+    "speech_ms": null
+   },
+   "channel": {
+    "echo_rho": 0.35,
+    "playback_share": 0.3,
+    "level_db": -12
+   },
+   "recent": {
+    "room_speech_s": null,
+    "unanswered": null
+   }
+  }
+ }
+]

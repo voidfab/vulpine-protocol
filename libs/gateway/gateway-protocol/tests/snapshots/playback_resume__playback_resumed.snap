@@ -1,0 +1,11 @@
+---
+source: a gateway crate
+expression: resumed
+---
+{
+  "type": "playback_resumed",
+  "turn_id": "turn-1",
+  "next_seq": 3,
+  "through_seq": 5,
+  "replayed": 3
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Weather now",
+  "subtitle": "Testville",
+  "summary": "52°F and partly cloudy now, wind 8 mph.",
+  "headline": {
+    "value": 52,
+    "unit": "°F",
+    "caption": "partly cloudy now"
+  },
+  "blocks": [
+    {
+      "type": "stats.v1",
+      "tiles": [
+        {
+          "label": "wind",
+          "value": 8,
+          "unit": "mph"
+        }
+      ]
+    }
+  ],
+  "note": "open-meteo"
+}

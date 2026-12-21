@@ -1,0 +1,9 @@
+{
+  "name": "vulpine-wire",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "libs/gateway/gateway-protocol-ts",
+    "libs/gateway/gateway-client-ts"
+  ]
+}

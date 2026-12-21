@@ -1,0 +1,99 @@
+{
+ "title": "Morning check",
+ "subtitle": "system · reminders · steps",
+ "summary": "The machine is healthy, three reminders are due and steps are up.",
+ "flag": {
+  "text": "all good",
+  "state": "ok"
+ },
+ "headline": {
+  "value": 61,
+  "unit": "%",
+  "delta": -4,
+  "better": "down",
+  "caption": "memory in use"
+ },
+ "blocks": [
+  {
+   "type": "stats.v1",
+   "tiles": [
+    {
+     "label": "memory",
+     "value": 61,
+     "unit": "%",
+     "of": 100,
+     "state": "ok"
+    },
+    {
+     "label": "disk free",
+     "value": 212,
+     "unit": "GB",
+     "delta": -14,
+     "better": "up"
+    },
+    {
+     "label": "uptime",
+     "value": "6d 4h"
+    }
+   ]
+  },
+  {
+   "type": "chart.v1",
+   "mark": "bar",
+   "x": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "series": [
+    {
+     "label": "steps",
+     "values": [
+      6100,
+      7400,
+      5200,
+      9800,
+      8800,
+      12100,
+      4300
+     ]
+    }
+   ],
+   "unit": "steps",
+   "threshold": {
+    "value": 8000,
+    "label": "goal"
+   },
+   "highlight": 5
+  },
+  {
+   "type": "list.v1",
+   "rows": [
+    {
+     "label": "Water the plants",
+     "detail": "due today",
+     "state": "warn"
+    },
+    {
+     "label": "Return the library book",
+     "detail": "due Friday"
+    },
+    {
+     "label": "Order filters",
+     "detail": "overdue 2 days",
+     "state": "bad"
+    }
+   ],
+   "more": 4
+  },
+  {
+   "type": "text.v1",
+   "text": "Latency is flat almost everywhere; two windows stand above the limit at the same hours each day."
+  }
+ ],
+ "note": "synthetic sample"
+}

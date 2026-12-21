@@ -1,0 +1,71 @@
+{
+ "model": "laya-bundle",
+ "answers": {
+  "is_command": {
+   "type": "noul",
+   "noul": 0.9525741338729858,
+   "confidence": 0.9051482677459717,
+   "answer_confidence": 0.9525741338729858,
+   "action": {
+    "act_probability": 0.4099999964237213
+   }
+  },
+  "complete": {
+   "type": "noul",
+   "noul": 0.8698915243148804,
+   "confidence": 0.7397830486297607,
+   "answer_confidence": 0.8698915243148804,
+   "action": {
+    "act_probability": 0.3799999952316284
+   }
+  },
+  "family": {
+   "type": "choice",
+   "choice": "home",
+   "probabilities": {
+    "control": 0.028860008344054222,
+    "replay": 0.009606662206351757,
+    "home": 0.8647641539573669,
+    "dictation": 0.019345441833138466,
+    "thinking": 0.006439538206905127,
+    "none": 0.07098416984081268
+   },
+   "confidence": 0.8377169966697693,
+   "answer_confidence": 0.8647641539573669,
+   "action": {
+    "act_probability": 0.4399999976158142
+   }
+  }
+ },
+ "usage": {
+  "input_tokens": 512,
+  "output_tokens": 0
+ },
+ "routing": {
+  "model": "english",
+  "reason": "placeholder: lang::route_text's reason",
+  "detection": null
+ },
+ "diagnostics": {
+  "backend": "laya",
+  "checkpoint": "english",
+  "reads": 1,
+  "state_tokens": 64,
+  "windowed": false,
+  "stages": [
+   [
+    "is_command",
+    "complete",
+    "family"
+   ]
+  ],
+  "skipped": {},
+  "conditioning": null,
+  "questions": [],
+  "timing": {
+   "total_ms": 9.8,
+   "gpu_ms": 4.1,
+   "passes": 1
+  }
+ }
+}

@@ -1,0 +1,206 @@
+# turn-budget.v1: each turn leg's millisecond budget (docs/contracts/turn-budget.v1.md).
+#
+# The gateway compiles this file in (the gateway) and the Admin's Turn budget row shows
+# each leg's p50/p90 over its last `window_turns` samples against these numbers; reads
+# the same file over traces. A change that adds X ms to a leg names the leg that gives X ms back, and a budget moves
+# only in the commit that carries the receipt measuring it.
+#
+# basis = "measured": the newest real p50/p90 (nearest rank) rounded up to the next
+# 50 ms; `measured` is that read (the gateway host, 110 commits 2026-10-28 04:22Z .. 2026-10-30 18:00Z).
+# basis = "design": fewer than 30 measured samples; the budget is a design bound until a read has 30.
+
+schema = "vulpine.turn-budget/v1"
+as_of = "2026-10-31"
+window_turns = 100
+receipt = ""
+
+[[legs]]
+leg = "speech_end_to_commit"
+title = "speech end to commit"
+p50_ms = 1000
+p90_ms = 1200
+basis = "measured"
+measured = { n = 110, p50_ms = 968, p90_ms = 1165 }
+
+[[legs]]
+leg = "commit_to_first_text"
+title = "commit to the brain's first text"
+p50_ms = 1300
+p90_ms = 5500
+basis = "measured"
+measured = { n = 104, p50_ms = 1287, p90_ms = 5490 }
+
+[[legs]]
+leg = "first_text_to_first_audio"
+title = "first text to the first audio chunk"
+p50_ms = 400
+p90_ms = 850
+basis = "measured"
+measured = { n = 104, p50_ms = 380, p90_ms = 810 }
+
+[[legs]]
+leg = "first_audio_to_audible"
+title = "first audio chunk to audible"
+p50_ms = 350
+p90_ms = 350
+basis = "measured"
+measured = { n = 101, p50_ms = 302, p90_ms = 346 }
+
+[[legs]]
+leg = "tool_round"
+title = "a tool round"
+p50_ms = 50
+p90_ms = 3300
+basis = "measured"
+measured = { n = 42, p50_ms = 28, p90_ms = 3263 }
+
+[[legs]]
+leg = "visual_paint"
+title = "render sent to drawn"
+p50_ms = 50
+p90_ms = 100
+basis = "design"
+measured = { n = 5, p50_ms = 8, p90_ms = 18 }
+
+[[legs]]
+leg = "barge_stop"
+title = "barge-in to audio reset"
+p50_ms = 50
+p90_ms = 150
+basis = "design"
+measured = { n = 0 }
+
+# Reach legs (voice addendum; Reach). A remote turn over `vulpine/voice/1` carries two
+# legs the gateway cannot see: its clock starts when the helper's PCM arrives, and it never sees the client's buffer.
+# They are measured at the reach edges, not by the gateway, so they sit in their own table: the gateway's compiled leg
+# list and the Admin's Turn budget row read `legs` only. `reach_jitter` is part of `first_audio_to_audible` and is
+# reported, never added a second time. Both are design budgets until reads 30 turns off the LAN.
+[[reach_legs]]
+leg = "reach_uplink"
+title = "capture to the helper's PCM out (one-way estimate)"
+p50_ms = 80
+p90_ms = 150
+basis = "design"
+measured = { n = 0 }
+traced_by = "not yet: it needs ping/pong clock-offset estimate"
+
+[[reach_legs]]
+leg = "reach_jitter"
+title = "the downlink jitter buffer's depth when a reply's first slot is due"
+p50_ms = 60
+p90_ms = 120
+basis = "design"
+measured = { n = 0 }
+traced_by = "voice_media first_depth_ms (the client relay's row, the reach library)"
+
+# Client legs (the design's open question 3, the operator's default 2026-11-16). The
+# continuous session in the phone app measures two savings the gateway's legs cannot see: a capture frame's wait
+# before it reaches the wire, and the speaker going quiet after `audio_reset` (barge_stop ends at the reset itself).
+# Measured on the client, so they sit in their own table like the reach legs: the gateway's compiled leg list and the
+# Admin's Turn budget row read `legs` only. Design budgets until an A/B measurement reads them live.
+[[client_legs]]
+leg = "capture_to_wire"
+title = "a capture frame's capture time to its hand-off to the wire worker"
+p50_ms = 15
+p90_ms = 25
+basis = "design"
+measured = { n = 0 }
+traced_by = "the continuous session's stats (the phone app), through the `session_measures` line each turn writes to ~/Library/Logs/Glyph/glyph-native-session.log (client)"
+
+[[client_legs]]
+leg = "reset_to_silent"
+title = "audio_reset received to the backend's stop returning (silent within one output buffer)"
+p50_ms = 10
+p90_ms = 20
+basis = "design"
+measured = { n = 0 }
+traced_by = "the continuous session's stats (the phone app), through the `session_measures` line each turn writes to ~/Library/Logs/Glyph/glyph-native-session.log (client)"
+
+# Chain legs (epic): the turn chain's legs from the wake to the task done that the seven
+# legs above do not cover, read over traces by (and copied off a host with
+# `trace_rows.py copy --profile chain`). They sit in their own table like the reach and client legs: the gateway's
+# compiled leg list and the Admin's Turn budget row read `legs` only. A budget is set only from a measured read of at
+# least 30 samples (basis = "measured", p50/p90 nearest rank rounded up to the next 50 ms); every other leg is
+# `budget = "unset"` with a note, never an invented number. Receipt: (the
+# mini, 62 commits 2026-12-13 04:44Z .. 18:28Z).
+[[chain_legs]]
+leg = "wake_to_speech_start"
+title = "the wake detector's row to the speech start, when the operator spoke after the wake"
+budget = "unset"
+note = "5 samples on 2026-12-13: most wakes open the utterance (speech_start_to_wake)"
+measured = { n = 5, p50_ms = 7659, p90_ms = 21378 }
+traced_by = "invocation_detected (else presence request_armed) and utterance_window's speech start (turn_chain.py)"
+
+[[chain_legs]]
+leg = "speech_start_to_wake"
+title = "the speech start to the wake detector's row, when the wake word opened the utterance (the detector's lag)"
+budget = "unset"
+note = "27 samples on 2026-12-13 (p50 1019, p90 11355): under 30, and a wake word said mid-utterance lands late"
+measured = { n = 27, p50_ms = 1019, p90_ms = 11355 }
+traced_by = "invocation_detected and utterance_window's speech start (turn_chain.py)"
+
+[[chain_legs]]
+leg = "speech_start_to_speech_end"
+title = "the operator's speech, start to end (stream ms)"
+budget = "unset"
+note = "the operator talking, not a wait: printed in the chain, never budgeted or ranked slow"
+measured = { n = 53, p50_ms = 4576, p90_ms = 15000 }
+traced_by = "utterance_window speech_start_ms, speech_end_ms (turn_chain.py)"
+
+[[chain_legs]]
+leg = "decision_elapsed"
+title = "the decision model's own elapsed on the turn's last cascade ask (decision.v1)"
+p50_ms = 600
+p90_ms = 1050
+basis = "measured"
+measured = { n = 56, p50_ms = 551, p90_ms = 1026 }
+traced_by = "decision_shadow elapsed_ms (not a mirror row; turn_chain.py)"
+
+[[chain_legs]]
+leg = "commit_to_brain_request"
+title = "the commit to the brain's request (negative: a speculative dispatch before the commit)"
+p50_ms = 50
+p90_ms = 150
+basis = "measured"
+measured = { n = 61, p50_ms = 33, p90_ms = 130 }
+traced_by = "brain_request_start, else the speculation_brain_dispatch that produced the first text (turn_chain.py)"
+
+[[chain_legs]]
+leg = "brain_request_to_first_thinking"
+title = "the brain's request to its first thinking frame"
+budget = "unset"
+note = "no samples yet: brain_first_token.thinking_ms lands with gateway"
+measured = { n = 0 }
+traced_by = "brain_first_token thinking_ms (the gateway's first BrainFrame::Thinking of the operation)"
+
+[[chain_legs]]
+leg = "thinking_to_first_text"
+title = "the brain's first thinking frame to its first text"
+budget = "unset"
+note = "no samples yet (the gateway); thinking tokens come from brain_usage.reasoning, 0 on all 55 turns of 2026-12-13"
+measured = { n = 0 }
+traced_by = "brain_first_token thinking_ms"
+
+[[chain_legs]]
+leg = "tool_call"
+title = "one tool call, the brain's call to its result, by tool name"
+budget = "unset"
+note = "2026-12-13's rows name no tool (96 unnamed rounds, p50 109, p90 645); per-call names land with gateway"
+measured = { n = 0 }
+traced_by = "tool_round tools [{tool, ms}] (the gateway Marks)"
+
+[[chain_legs]]
+leg = "commit_to_task_done"
+title = "the commit to the task done: brain_done, then the reply's playback retired"
+budget = "unset"
+note = "55 samples on 2026-12-13 (p50 19206, p90 36408): the reply's spoken length dominates, so it is no wait budget"
+measured = { n = 55, p50_ms = 19206, p90_ms = 36408 }
+traced_by = "brain_done, turn_audio_completed, frontend_audio_play_finished {active_playback_retired} (turn_chain.py)"
+
+[[chain_legs]]
+leg = "commit_to_answer"
+title = "the commit to the first spoken text that carries the facts asked for (Full-Duplex-Bench v3's answer latency)"
+budget = "unset"
+note = "needs the eval's expected facts; live traces carry none (no words), so the eval measures it, not the trace"
+measured = { n = 0 }
+traced_by = "not yet: eval_script.ts answer_ms (the brain's catalog, the lead)"

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "card-bad-0002",
+  "kind": "alert",
+  "source": "camera_event",
+  "title": "Front door",
+  "spoken_form": "Someone is at the front door.",
+  "body_md": "",
+  "actions": [ { "verb": "unlock_front_door", "label": "Let them in" } ],
+  "created_at_ms": 1789000000000,
+  "ttl_ms": 60000
+}

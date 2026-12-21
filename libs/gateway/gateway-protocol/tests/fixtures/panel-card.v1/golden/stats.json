@@ -1,0 +1,30 @@
+{
+ "title": "This machine",
+ "summary": "Memory is at 61 percent and disk has 212 gigabytes free.",
+ "blocks": [
+  {
+   "type": "stats.v1",
+   "tiles": [
+    {
+     "label": "memory",
+     "value": 61,
+     "unit": "%",
+     "of": 100,
+     "state": "ok"
+    },
+    {
+     "label": "disk free",
+     "value": 212,
+     "unit": "GB",
+     "delta": -14,
+     "better": "up"
+    },
+    {
+     "label": "uptime",
+     "value": "6d 4h"
+    }
+   ]
+  }
+ ],
+ "note": "system status"
+}

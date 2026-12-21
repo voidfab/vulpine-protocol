@@ -1,0 +1,28 @@
+{
+ "title": "Agents",
+ "summary": "Seven agents are busy and three are waiting on you.",
+ "headline": {
+  "value": 12,
+  "unit": "agents"
+ },
+ "blocks": [
+  {
+   "type": "breakdown.v1",
+   "unit": "agents",
+   "parts": [
+    {
+     "label": "busy",
+     "value": 7
+    },
+    {
+     "label": "awaiting input",
+     "value": 3
+    },
+    {
+     "label": "done, unseen",
+     "value": 2
+    }
+   ]
+  }
+ ]
+}

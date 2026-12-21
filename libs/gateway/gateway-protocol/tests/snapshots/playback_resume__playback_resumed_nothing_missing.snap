@@ -1,0 +1,10 @@
+---
+source: a gateway crate
+expression: nothing
+---
+{
+  "type": "playback_resumed",
+  "turn_id": "turn-1",
+  "next_seq": 6,
+  "replayed": 0
+}

@@ -1,0 +1,28 @@
+{
+ "title": "Pipeline",
+ "summary": "The build is done and the review is running.",
+ "flag": {
+  "text": "running",
+  "state": "active"
+ },
+ "blocks": [
+  {
+   "type": "progress.v1",
+   "steps": [
+    {
+     "label": "build",
+     "state": "done",
+     "detail": "4 min"
+    },
+    {
+     "label": "review",
+     "state": "active"
+    },
+    {
+     "label": "test",
+     "state": "pending"
+    }
+   ]
+  }
+ ]
+}

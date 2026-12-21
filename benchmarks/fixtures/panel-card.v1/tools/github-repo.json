@@ -1,0 +1,90 @@
+{
+  "title": "daedalus",
+  "subtitle": "octo-lab · Rust · starred 2 days ago",
+  "summary": "Daedalus: 35 files, mostly Rust, starred 2 days ago.",
+  "blocks": [
+    {
+      "type": "stats.v1",
+      "tiles": [
+        {
+          "label": "files",
+          "value": 35
+        },
+        {
+          "label": "folders",
+          "value": 6
+        },
+        {
+          "label": "stars",
+          "value": 1234
+        },
+        {
+          "label": "README words",
+          "value": 66
+        }
+      ]
+    },
+    {
+      "type": "list.v1",
+      "rows": [
+        {
+          "label": "src",
+          "value": 16,
+          "unit": "files",
+          "share": 0.46
+        },
+        {
+          "label": "docs",
+          "value": 5,
+          "unit": "files",
+          "share": 0.14
+        },
+        {
+          "label": "tests",
+          "value": 4,
+          "unit": "files",
+          "share": 0.11
+        },
+        {
+          "label": "examples",
+          "value": 3,
+          "unit": "files",
+          "share": 0.09
+        },
+        {
+          "label": "scripts",
+          "value": 2,
+          "unit": "files",
+          "share": 0.06
+        }
+      ]
+    },
+    {
+      "type": "breakdown.v1",
+      "parts": [
+        {
+          "label": "Rust",
+          "value": 23
+        },
+        {
+          "label": "Markdown",
+          "value": 6
+        },
+        {
+          "label": "Python",
+          "value": 1
+        },
+        {
+          "label": "Shell",
+          "value": 1
+        }
+      ],
+      "unit": "files"
+    },
+    {
+      "type": "text.v1",
+      "text": "A labyrinth of agent patterns: typed tool contracts, a plugin registry, see"
+    }
+  ],
+  "note": "builds with Cargo.toml"
+}

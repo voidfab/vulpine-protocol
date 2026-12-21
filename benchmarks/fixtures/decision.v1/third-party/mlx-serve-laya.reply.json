@@ -1,0 +1,48 @@
+{
+ "model": "laya-mlx",
+ "answers": {
+  "is_urgent": {
+   "type": "noul",
+   "confidence": 0.92,
+   "action": {
+    "act_probability": 0.88
+   },
+   "noul": 0.92
+  },
+  "department": {
+   "type": "choice",
+   "confidence": 0.5209,
+   "action": {
+    "act_probability": 0.8
+   },
+   "choice": "technical",
+   "probabilities": {
+    "billing": 0.08,
+    "technical": 0.85,
+    "sales": 0.07
+   }
+  },
+  "frustration": {
+   "type": "score",
+   "confidence": 0.3743,
+   "action": {
+    "act_probability": 0.6
+   },
+   "score": 1.7,
+   "legend": {
+    "0": "Calm",
+    "1": "Frustrated",
+    "2": "Very angry"
+   },
+   "probabilities": {
+    "0": 0.05,
+    "1": 0.2,
+    "2": 0.75
+   }
+  }
+ },
+ "usage": {
+  "input_tokens": 142,
+  "output_tokens": 0
+ }
+}

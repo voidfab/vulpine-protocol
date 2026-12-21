@@ -1,0 +1,76 @@
+{
+ "model": "diffusiongemma",
+ "answers": {
+  "is_urgent": {
+   "type": "noul",
+   "noul": 0.9241418242454529,
+   "confidence": 0.8482836484909058,
+   "agreement": 1.0,
+   "outside": 0.029999971389770508
+  },
+  "department": {
+   "type": "choice",
+   "choice": "technical",
+   "probabilities": {
+    "billing": 0.045816171914339066,
+    "technical": 0.9202423691749573,
+    "sales": 0.03394145518541336
+   },
+   "confidence": 0.8803635835647583,
+   "agreement": 1.0,
+   "outside": 0.06000000238418579
+  },
+  "frustration": {
+   "type": "score",
+   "score": 1.5298447608947754,
+   "level": "Very angry",
+   "legend": {
+    "0": "Calm",
+    "1": "Frustrated",
+    "2": "Very angry"
+   },
+   "probabilities": {
+    "0": 0.0829300656914711,
+    "1": 0.30429500341415405,
+    "2": 0.6127749085426331
+   },
+   "confidence": 0.4191623628139496,
+   "agreement": 1.0,
+   "outside": 0.0899999737739563
+  }
+ },
+ "usage": {
+  "input_tokens": 311,
+  "output_tokens": 0
+ },
+ "diagnostics": {
+  "reads": 1,
+  "canvas": 32,
+  "steps": 1,
+  "format": "lines",
+  "images": 0,
+  "stages": [
+   [
+    "is_urgent",
+    "department",
+    "frustration"
+   ]
+  ],
+  "chunks": [
+   [
+    "is_urgent",
+    "department",
+    "frustration"
+   ]
+  ],
+  "skipped": {},
+  "conditioning": null,
+  "samples": [],
+  "thought": null,
+  "questions": [],
+  "timing": {
+   "total_ms": 54.2,
+   "reads": 1
+  }
+ }
+}

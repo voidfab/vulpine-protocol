@@ -1,0 +1,40 @@
+[package]
+name = "vulpine-gateway-client"
+version = "0.1.0"
+description = "The shell-neutral Rust client of the Voice Gateway: the WebSocket worker, the owner bind, backoff, the receive-silence watchdog, binary PCM and the pending-request map"
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/voidfab/vulpine-protocol"
+
+# The dependency rule: this crate depends on libs/gateway/gateway-protocol and the async transport only. No
+# UI crate, no gateway crate: a GPUI shell, a TUI and an iOS FFI link it and cannot reach gateway-owned
+# code through it. The spec is the TypeScript Client Core (libs/gateway/gateway-client-ts/src/index.ts).
+# the XDG state root the owner receipt is kept under is the protocol crate's
+# `roots` feature (moved from admin_markers): the wire's crates depend on each other only.
+
+[lib]
+# The package is vulpine-gateway-client; the library is imported as `vulpine_client`.
+name = "vulpine_client"
+
+[features]
+default = []
+# dial `wss://` straight to the gateway instead of through the relay hop: rustls
+# with the ring provider and the webpki roots (no platform TLS library).
+rustls-tls = ["dep:tokio-rustls", "dep:webpki-roots"]
+
+[dependencies]
+vulpine-protocol = { path = "../gateway-protocol", features = ["roots"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"], optional = true }
+webpki-roots = { version = "1", optional = true }
+futures-util = "0.3"
+serde = "1"
+serde_json = "1"
+tokio = { version = "1.40", features = ["io-std", "io-util", "macros", "net", "rt", "rt-multi-thread", "sync", "time"] }
+tokio-tungstenite = "0.23"
+
+[dev-dependencies]
+tokio = { version = "1.40", features = ["io-std", "io-util", "macros", "net", "rt", "rt-multi-thread", "sync", "test-util", "time"] }
+
+# the root Cargo.toml's [workspace.lints].
+[lints]
+workspace = true

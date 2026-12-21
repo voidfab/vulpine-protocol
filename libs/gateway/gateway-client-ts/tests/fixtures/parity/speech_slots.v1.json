@@ -1,0 +1,289 @@
+{
+  "schema": "vulpine.parity.speech-slots.v1",
+  "defaults": {
+    "turn_authority": "gateway",
+    "client_kinds": ["mobile", "browser", "desktop"],
+    "slot_owners": ["client", "gateway"],
+    "speech_slots": ["stt", "tts"],
+    "default_stt_engines": ["silero-vad", "web-speech", "whisper-tiny"],
+    "default_tts_engines": ["kokoro-edge", "browser-tts"],
+    "default_sample_rates": [16000, 24000],
+    "default_codecs": ["pcm16", "opus"],
+    "default_min_battery_pct": 20.0,
+    "turn_authority_invariant_msg": "gateway retains turn authority per "
+  },
+  "negotiation_cases": [
+    {
+      "name": "mobile_both_client_slots_granted",
+      "offer": {
+        "client_kind": "mobile",
+        "stt_engine": "whisper-tiny",
+        "tts_engine": "kokoro-edge",
+        "codecs": ["opus", "pcm16"],
+        "sample_rates": [24000, 16000],
+        "healthy": true,
+        "battery_pct": 85.0,
+        "thermal_throttled": false
+      },
+      "policy": null,
+      "strict_override": null,
+      "expected": {
+        "assignment": {
+          "stt_owner": "client",
+          "tts_owner": "client",
+          "turn_authority": "gateway",
+          "stt_engine": "whisper-tiny",
+          "tts_engine": "kokoro-edge",
+          "sample_rate": 24000,
+          "codec": "opus",
+          "fallback_reasons": [],
+          "suppress_binary_pcm": true
+        },
+        "turn_authority": "gateway",
+        "turn_authority_denied": false,
+        "reasons": [
+          "stt:client(whisper-tiny)",
+          "tts:client(kokoro-edge)"
+        ]
+      }
+    },
+    {
+      "name": "browser_missing_engines_and_policy_disabled",
+      "offer": {
+        "client_kind": "browser",
+        "stt_engine": null,
+        "tts_engine": "browser-tts",
+        "codecs": ["pcm16"],
+        "sample_rate": 16000
+      },
+      "policy": {
+        "allow_client_stt": true,
+        "allow_client_tts": false,
+        "allowed_stt_engines": ["silero-vad", "web-speech", "whisper-tiny"],
+        "allowed_tts_engines": ["kokoro-edge", "browser-tts"],
+        "required_sample_rates": [16000, 24000],
+        "allowed_codecs": ["pcm16", "opus"],
+        "min_battery_pct": 20.0,
+        "require_healthy": true,
+        "strict": true
+      },
+      "strict_override": null,
+      "expected": {
+        "assignment": {
+          "stt_owner": "gateway",
+          "tts_owner": "gateway",
+          "turn_authority": "gateway",
+          "stt_engine": null,
+          "tts_engine": null,
+          "sample_rate": 16000,
+          "codec": "pcm16",
+          "fallback_reasons": [],
+          "suppress_binary_pcm": false
+        },
+        "turn_authority": "gateway",
+        "turn_authority_denied": false,
+        "reasons": [
+          "stt:gateway(no_client_engine)",
+          "tts:gateway(policy_disabled)"
+        ]
+      }
+    },
+    {
+      "name": "disallowed_engine_rejected_per_slot",
+      "offer": {
+        "client_kind": "desktop",
+        "stt_engine": "unknown-stt",
+        "tts_engine": "browser-tts",
+        "codecs": ["pcm16"],
+        "sample_rate": 16000
+      },
+      "policy": null,
+      "strict_override": null,
+      "expected": {
+        "assignment": {
+          "stt_owner": "gateway",
+          "tts_owner": "client",
+          "turn_authority": "gateway",
+          "stt_engine": null,
+          "tts_engine": "browser-tts",
+          "sample_rate": 16000,
+          "codec": "pcm16",
+          "fallback_reasons": [],
+          "suppress_binary_pcm": true
+        },
+        "turn_authority": "gateway",
+        "turn_authority_denied": false,
+        "reasons": [
+          "stt:gateway(engine_disallowed:unknown-stt)",
+          "tts:client(browser-tts)"
+        ]
+      }
+    },
+    {
+      "name": "combined_device_and_transport_blockers_order",
+      "offer": {
+        "client_kind": "mobile",
+        "stt_engine": "silero-vad",
+        "tts_engine": "kokoro-edge",
+        "codecs": ["aac"],
+        "sample_rate": 16000,
+        "healthy": false,
+        "battery_pct": 12.5,
+        "thermal_throttled": true
+      },
+      "policy": {
+        "allow_client_stt": true,
+        "allow_client_tts": true,
+        "allowed_stt_engines": ["silero-vad", "web-speech", "whisper-tiny"],
+        "allowed_tts_engines": ["kokoro-edge", "browser-tts"],
+        "required_sample_rates": [24000],
+        "allowed_codecs": ["pcm16", "opus"],
+        "min_battery_pct": 20.0,
+        "require_healthy": true,
+        "strict": true
+      },
+      "strict_override": null,
+      "expected": {
+        "assignment": {
+          "stt_owner": "gateway",
+          "tts_owner": "gateway",
+          "turn_authority": "gateway",
+          "stt_engine": null,
+          "tts_engine": null,
+          "sample_rate": 16000,
+          "codec": "aac",
+          "fallback_reasons": [],
+          "suppress_binary_pcm": false
+        },
+        "turn_authority": "gateway",
+        "turn_authority_denied": false,
+        "reasons": [
+          "stt:gateway(device:unhealthy,device:thermal_throttled,device:low_battery(12.5<20.0),sample_rate:unsupported,codec:unsupported)",
+          "tts:gateway(device:unhealthy,device:thermal_throttled,device:low_battery(12.5<20.0),sample_rate:unsupported,codec:unsupported)"
+        ]
+      }
+    },
+    {
+      "name": "non_strict_turn_authority_denied_keeps_gateway_authority",
+      "offer": {
+        "client_kind": "mobile",
+        "stt_engine": "web-speech",
+        "tts_engine": "browser-tts",
+        "codecs": ["pcm16"],
+        "sample_rate": 16000,
+        "requested_turn_authority": "client"
+      },
+      "policy": null,
+      "strict_override": false,
+      "expected": {
+        "assignment": {
+          "stt_owner": "client",
+          "tts_owner": "client",
+          "turn_authority": "gateway",
+          "stt_engine": "web-speech",
+          "tts_engine": "browser-tts",
+          "sample_rate": 16000,
+          "codec": "pcm16",
+          "fallback_reasons": [],
+          "suppress_binary_pcm": true
+        },
+        "turn_authority": "gateway",
+        "turn_authority_denied": true,
+        "reasons": [
+          "turn_authority:denied(client)->gateway",
+          "stt:client(web-speech)",
+          "tts:client(browser-tts)"
+        ]
+      }
+    }
+  ],
+  "strict_error_cases": [
+    {
+      "name": "strict_turn_authority_violation",
+      "offer": {
+        "client_kind": "mobile",
+        "stt_engine": "silero-vad",
+        "requested_turn_authority": "client"
+      },
+      "strict_override": true,
+      "expected_error_contains": "gateway retains turn authority per "
+    },
+    {
+      "name": "invalid_client_kind",
+      "offer": {
+        "client_kind": "smartwatch"
+      },
+      "strict_override": null,
+      "expected_error_contains": "invalid client_kind"
+    },
+    {
+      "name": "empty_codecs",
+      "offer": {
+        "client_kind": "desktop",
+        "codecs": []
+      },
+      "strict_override": null,
+      "expected_error_contains": "codecs must be non-empty"
+    },
+    {
+      "name": "out_of_range_battery",
+      "offer": {
+        "client_kind": "mobile",
+        "battery_pct": 105.0
+      },
+      "strict_override": null,
+      "expected_error_contains": "battery_pct must be between 0 and 100"
+    }
+  ],
+  "fallback_cases": [
+    {
+      "name": "handoff_tts_then_fail_closed_all",
+      "offer": {
+        "client_kind": "mobile",
+        "stt_engine": "whisper-tiny",
+        "tts_engine": "kokoro-edge",
+        "codecs": ["pcm16"],
+        "sample_rate": 16000
+      },
+      "steps": [
+        { "op": "handoff", "slot": "tts", "reason": "  synth_timeout  " },
+        { "op": "fail_closed_all", "reason": "thermal_spike" }
+      ],
+      "expected_assignment": {
+        "stt_owner": "gateway",
+        "tts_owner": "gateway",
+        "turn_authority": "gateway",
+        "stt_engine": null,
+        "tts_engine": null,
+        "sample_rate": 16000,
+        "codec": "pcm16",
+        "fallback_reasons": ["tts:synth_timeout", "stt:thermal_spike"],
+        "suppress_binary_pcm": false
+      }
+    },
+    {
+      "name": "fail_closed_all_order_stt_before_tts",
+      "offer": {
+        "client_kind": "desktop",
+        "stt_engine": "silero-vad",
+        "tts_engine": "browser-tts",
+        "codecs": ["opus"],
+        "sample_rate": 24000
+      },
+      "steps": [
+        { "op": "fail_closed_all", "reason": "client_disconnect" }
+      ],
+      "expected_assignment": {
+        "stt_owner": "gateway",
+        "tts_owner": "gateway",
+        "turn_authority": "gateway",
+        "stt_engine": null,
+        "tts_engine": null,
+        "sample_rate": 24000,
+        "codec": "opus",
+        "fallback_reasons": ["stt:client_disconnect", "tts:client_disconnect"],
+        "suppress_binary_pcm": false
+      }
+    }
+  ]
+}

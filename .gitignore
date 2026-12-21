@@ -1,0 +1,4 @@
+# Build output (cargo, cargo-fuzz), the TypeScript packages' installs, and the ts-rs export folder a test run writes.
+target/
+node_modules/
+bindings/

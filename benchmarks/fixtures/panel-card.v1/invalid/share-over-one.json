@@ -1,0 +1,23 @@
+{
+ "refusal": "over_limit",
+ "at": "blocks.0.rows.1.share",
+ "card": {
+  "title": "Fleet right now",
+  "summary": "Two hosts are up and one is not answering.",
+  "blocks": [
+   {
+    "type": "list.v1",
+    "rows": [
+     {
+      "label": "a",
+      "share": 0.5
+     },
+     {
+      "label": "b",
+      "share": 1.5
+     }
+    ]
+   }
+  ]
+ }
+}

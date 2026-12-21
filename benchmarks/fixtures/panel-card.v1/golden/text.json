@@ -1,0 +1,10 @@
+{
+ "title": "Latency this week",
+ "summary": "Latency is flat, with two slow windows each day.",
+ "blocks": [
+  {
+   "type": "text.v1",
+   "text": "Latency is flat almost everywhere; two windows stand above the limit at the same hours each day."
+  }
+ ]
+}

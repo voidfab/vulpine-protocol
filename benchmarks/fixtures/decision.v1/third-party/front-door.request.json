@@ -1,0 +1,146 @@
+{
+ "model": "local",
+ "state": {
+  "utterance": "turn the office light off",
+  "final": true,
+  "silent_ms": 1000,
+  "playback": "idle",
+  "pending_card": "none",
+  "follow_up_open": false,
+  "reading_open": false,
+  "home_undo_open": true,
+  "home_open": true,
+  "dictation_open": true
+ },
+ "questions": {
+  "is_command": {
+   "type": "noul",
+   "instructions": {
+    "question": "Is `utterance` addressed to fox9?",
+    "focus": "Speech in the room reaches the microphone whichever listener it is meant for. Talking to another person, narrating, thinking aloud, a phone call, fox9's own voice bleeding back: each of those is addressed elsewhere. A stray fragment is addressed elsewhere until it commits to something."
+   },
+   "criteria": {
+    "true": {
+     "what": "Meant for fox9: an instruction, a question, or an answer to fox9's own question",
+     "examples": [
+      "dim the hallway lights",
+      "how long till sunset",
+      "yes do that",
+      "one more time please",
+      "fox nine, status"
+     ]
+    },
+    "false": {
+     "what": "Meant for someone else, or for nobody",
+     "examples": [
+      "I think we should get lunch",
+      "um so yeah",
+      "hold on I'm on the phone",
+      "the dogs need to go out",
+      "as I was saying to Sam"
+     ]
+    }
+   }
+  },
+  "complete": {
+   "type": "noul",
+   "instructions": {
+    "question": "Has the user finished saying the command in `utterance`, so it can run now?",
+    "focus": "Speech arrives word by word. A command is complete once its verb has every object it needs: a device for a home verb, the words to type for dictation, a level for thinking, a direction for the reading controls. A verb with an object still to come is unfinished. `final` true from the recogniser means the words have stopped."
+   },
+   "criteria": {
+    "true": {
+     "what": "Complete, actionable",
+     "examples": [
+      "begin again from nothing",
+      "switch off the hallway lamp",
+      "type this in: call me later",
+      "think a lot harder",
+      "skip to the next paragraph",
+      "how long till sunset"
+     ]
+    },
+    "false": {
+     "what": "Cut off before the required object; more words are clearly coming",
+     "examples": [
+      "switch on the",
+      "type this in",
+      "set the thinking to",
+      "dim the",
+      "what was the"
+     ]
+    }
+   }
+  },
+  "family": {
+   "type": "choice",
+   "instructions": {
+    "question": "What kind of thing does the user ask fox9 for in `utterance`?",
+    "focus": "Judge the meaning of the words said so far, however they are phrased; the ways listed under each option are illustrations, and the user will say it their own way. If the sentence is unfinished, pick the kind the words already commit to. When the words fit no option cleanly, or the request needs thought, a lookup, or an answer in prose, prefer none. The state fields say which gates are open."
+   },
+   "criteria": {
+    "control": {
+     "what": "Steer the session itself: sign off for the day, wipe the conversation and begin fresh, withdraw the last request, acknowledge with nothing to do, ask for fox9's own status, or fix the microphone",
+     "ways": [
+      "out for the night",
+      "fresh page please",
+      "belay that last one",
+      "affirmative",
+      "how's it going over there",
+      "the mic's picking up junk"
+     ]
+    },
+    "replay": {
+     "what": "Replay words already spoken: have fox9 say its last reply again, or read back what it heard the user say",
+     "ways": [
+      "one more time please",
+      "missed that, sorry",
+      "play me back what you heard",
+      "what was it I said"
+     ]
+    },
+    "home": {
+     "what": "Change something in the house \u2014 a light, lamp, switch, fan, scene or speaker: on or off, brighter or dimmer, paused, resumed, louder or quieter \u2014 or reverse the last such change (only while home_open is true)",
+     "ways": [
+      "hallway lamp off",
+      "some light in here please",
+      "brighten it up",
+      "dim the lounge",
+      "put the lights back the way they were"
+     ]
+    },
+    "dictation": {
+     "what": "Type the words that follow into the focused field exactly as said (only while dictation_open is true)",
+     "ways": [
+      "type this in: see you at noon",
+      "write it down for me",
+      "put this down in the note",
+      "dictating now"
+     ]
+    },
+    "thinking": {
+     "what": "Change how hard the brain thinks on its next answers: harder, easier, off, back to normal, a named level",
+     "ways": [
+      "think harder on this one",
+      "turn the thinking up",
+      "think a bit less",
+      "switch thinking off",
+      "back to normal thinking",
+      "thinking level medium"
+     ]
+    },
+    "none": {
+     "what": "Anything else: a question, a task, a timer, a fact, an opinion, small talk, a reply to fox9's question, a fragment, or words meant for someone else. When unsure, this",
+     "ways": [
+      "what's the time",
+      "remind me in ten minutes",
+      "is the porch light on",
+      "put the news on",
+      "erm",
+      "right so"
+     ]
+    }
+   }
+  }
+ }
+}

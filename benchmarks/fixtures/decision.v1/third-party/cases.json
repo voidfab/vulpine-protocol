@@ -1,0 +1,266 @@
+{
+ "_doc": ": decision.v1 conformance cases for three third-party /v1/systemone servers, written from their source (README.md beside this file). Each case names a request, optionally a reply, the identity the server says it serves (null when unknown), the server profile its request is checked against, and the divergence kinds decidectl::check_request / check_reply must name, in order. crates/decidectl/tests/conformance.rs runs every case.",
+ "profiles": {
+  "vllm-cpp-tev1": {
+   "_source": "server-c.zip:src/vllm/model_executor/models/decision_scorer.cpp CompileRequest (RequireWidth, criteria values strings or null, noul criteria strings, instructions required) with tev1_inference.cpp CompileLimits{kMaxOptions = 24}",
+   "min_options": 2,
+   "max_options": 24,
+   "instructions_required": true,
+   "descriptions": "strings"
+  },
+  "vllm-cpp-systemone": {
+   "_source": "server-c.zip:src/vllm/entrypoints/openai/systemone.cpp ParseSystemOneBody (the NER and Laya paths): a choice needs a non-empty criteria object, no upper bound; descriptions rendered by RenderJson",
+   "min_options": 1,
+   "max_options": null,
+   "instructions_required": false,
+   "descriptions": "any"
+  },
+  "mlx-serve-kev": {
+   "_source": "server-a.zip:src/kev.zig parseQuestion (MAX_OPTIONS = 255, n == 0 refused, optionText renders any description)",
+   "min_options": 1,
+   "max_options": 255,
+   "instructions_required": false,
+   "descriptions": "any"
+  },
+  "mlx-serve-laya": {
+   "_source": "server-a.zip:skills/mlx-serve/decisions.md ('instructions ... Required for Laya') and src/laya.zig Question.fromJson (max_options from the engine limits)",
+   "min_options": 1,
+   "max_options": null,
+   "instructions_required": true,
+   "descriptions": "any"
+  },
+  "paddock-diffusiongemma": {
+   "_source": "server-b.zip:crates/paddock-runner/src/systemone/schema.rs parse_one (2 to 26 alternatives; a noul criteria value that is not a string is read as no description)",
+   "min_options": 2,
+   "max_options": 26,
+   "instructions_required": false,
+   "descriptions": "noul_strings_only"
+  },
+  "paddock-laya": {
+   "_source": "server-b.zip:crates/paddock-runner/src/systemone/laya/question.rs (MAX_CHOICE_OPTIONS = 100, 'no instructions' refused)",
+   "min_options": 1,
+   "max_options": 100,
+   "instructions_required": true,
+   "descriptions": "any"
+  },
+  "d1-server": {
+   "_source": "tools/verbs/d1_server.py to_d1 (a choice needs 2+ options, no upper bound; a score 2 to 10 levels; absent instructions read the id as the question; descriptions passed to d1, which renders any value as text: prompt.py's `{q.criteria[name] or name}`)",
+   "min_options": 2,
+   "max_options": null,
+   "instructions_required": false,
+   "descriptions": "any"
+  }
+ },
+ "cases": [
+  {
+   "name": "golden",
+   "server": "typesafe-ai golden (control)",
+   "request": "../golden/systemone-request.json",
+   "reply": "../golden/systemone-response.json",
+   "served": null,
+   "profile": "vllm-cpp-systemone",
+   "expect_request": [],
+   "expect_reply": ["model_alias"]
+  },
+  {
+   "name": "vllm-cpp-tev1-echo",
+   "server": "vllm.cpp, Tev1 (systemone_request_ seam)",
+   "request": "golden-local.request.json",
+   "reply": "vllm-cpp-tev1-local.reply.json",
+   "served": "tev1:0.8b",
+   "profile": "vllm-cpp-tev1",
+   "expect_request": [],
+   "expect_reply": ["model_alias", "extra_top_level_key"]
+  },
+  {
+   "name": "vllm-cpp-tev1-named",
+   "server": "vllm.cpp, Tev1 (systemone_request_ seam)",
+   "request": "golden-tev1-named.request.json",
+   "reply": "vllm-cpp-tev1-named.reply.json",
+   "served": "tev1:0.8b",
+   "profile": "vllm-cpp-tev1",
+   "expect_request": [],
+   "expect_reply": ["extra_top_level_key"]
+  },
+  {
+   "name": "vllm-cpp-tev1-named-unverified",
+   "server": "vllm.cpp, Tev1 (systemone_request_ seam)",
+   "request": "golden-tev1-named.request.json",
+   "reply": "vllm-cpp-tev1-named.reply.json",
+   "served": null,
+   "profile": "vllm-cpp-tev1",
+   "expect_request": [],
+   "expect_reply": ["model_echo_unverified", "extra_top_level_key"]
+  },
+  {
+   "name": "vllm-cpp-tev1-misnamed",
+   "server": "vllm.cpp, Tev1 (systemone_request_ seam)",
+   "request": "golden-misnamed.request.json",
+   "reply": "vllm-cpp-tev1-misnamed.reply.json",
+   "served": "tev1:0.8b",
+   "profile": "vllm-cpp-tev1",
+   "expect_request": [],
+   "expect_reply": ["model_not_served", "extra_top_level_key"]
+  },
+  {
+   "name": "vllm-cpp-tev1-pack",
+   "server": "vllm.cpp, Tev1 (systemone_request_ seam)",
+   "request": "front-door.request.json",
+   "reply": "vllm-cpp-tev1-pack.reply.json",
+   "served": "tev1:0.8b",
+   "profile": "vllm-cpp-tev1",
+   "expect_request": ["description_not_string", "description_not_string", "description_not_string"],
+   "expect_reply": ["server_refused"]
+  },
+  {
+   "name": "vllm-cpp-tev1-wide",
+   "server": "vllm.cpp, Tev1 (systemone_request_ seam)",
+   "request": "wide-25.request.json",
+   "reply": "vllm-cpp-tev1-wide.reply.json",
+   "served": "tev1:0.8b",
+   "profile": "vllm-cpp-tev1",
+   "expect_request": ["option_cap"],
+   "expect_reply": ["server_refused"]
+  },
+  {
+   "name": "vllm-cpp-tev1-optional-instructions",
+   "server": "vllm.cpp, Tev1 (systemone_request_ seam)",
+   "request": "../golden/systemone-optional-instructions.json",
+   "reply": null,
+   "served": null,
+   "profile": "vllm-cpp-tev1",
+   "expect_request": ["instructions_required", "instructions_required", "instructions_required"],
+   "expect_reply": []
+  },
+  {
+   "name": "vllm-cpp-laya",
+   "server": "vllm.cpp, the Laya decision path (MODEL-LAYA)",
+   "request": "golden-local.request.json",
+   "reply": "vllm-cpp-laya.reply.json",
+   "served": "laya",
+   "profile": "vllm-cpp-systemone",
+   "expect_request": [],
+   "expect_reply": ["model_alias", "extra_top_level_key", "extra_answer_key", "extra_answer_key", "probability_order", "extra_answer_key"]
+  },
+  {
+   "name": "vllm-cpp-ner",
+   "server": "vllm.cpp, the NER path (MODEL-GLINER25)",
+   "request": "wide-25.request.json",
+   "reply": "vllm-cpp-ner.reply.json",
+   "served": "gliner25",
+   "profile": "vllm-cpp-systemone",
+   "expect_request": [],
+   "expect_reply": ["model_alias", "extra_top_level_key", "probabilities_not_normalized"]
+  },
+  {
+   "name": "mlx-serve-kev",
+   "server": "mlx-serve, Kev",
+   "request": "front-door.request.json",
+   "reply": "mlx-serve-kev.reply.json",
+   "served": "kev-4b-mlx",
+   "profile": "mlx-serve-kev",
+   "expect_request": [],
+   "expect_reply": []
+  },
+  {
+   "name": "mlx-serve-laya",
+   "server": "mlx-serve, Laya",
+   "request": "golden-local.request.json",
+   "reply": "mlx-serve-laya.reply.json",
+   "served": "laya-mlx",
+   "profile": "mlx-serve-laya",
+   "expect_request": [],
+   "expect_reply": ["extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key"]
+  },
+  {
+   "name": "paddock-diffusiongemma",
+   "server": "paddock, DiffusionGemma (the canvas reader)",
+   "request": "golden-local.request.json",
+   "reply": "paddock-diffusiongemma.reply.json",
+   "served": "diffusiongemma",
+   "profile": "paddock-diffusiongemma",
+   "expect_request": [],
+   "expect_reply": ["extra_top_level_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key"]
+  },
+  {
+   "name": "paddock-diffusiongemma-pack",
+   "server": "paddock, DiffusionGemma (the canvas reader)",
+   "request": "front-door.request.json",
+   "reply": null,
+   "served": null,
+   "profile": "paddock-diffusiongemma",
+   "expect_request": ["noul_description_ignored", "noul_description_ignored"],
+   "expect_reply": []
+  },
+  {
+   "name": "paddock-diffusiongemma-wide",
+   "server": "paddock, DiffusionGemma (the canvas reader)",
+   "request": "wide-25.request.json",
+   "reply": null,
+   "served": null,
+   "profile": "paddock-diffusiongemma",
+   "expect_request": [],
+   "expect_reply": []
+  },
+  {
+   "name": "paddock-laya",
+   "server": "paddock, Laya",
+   "request": "front-door.request.json",
+   "reply": "paddock-laya.reply.json",
+   "served": "laya-bundle",
+   "profile": "paddock-laya",
+   "expect_request": [],
+   "expect_reply": ["model_names_bundle", "extra_top_level_key", "extra_top_level_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key", "extra_answer_key"]
+  },
+  {
+   "name": "d1-server-front-door",
+   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "request": "front-door.request.json",
+   "reply": "d1-server-d1-2b-front-door.reply.json",
+   "served": "d1-2B",
+   "profile": "d1-server",
+   "expect_request": [],
+   "expect_reply": ["extra_top_level_key"]
+  },
+  {
+   "name": "d1-server-golden-local",
+   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "request": "golden-local.request.json",
+   "reply": "d1-server-d1-2b-golden-local.reply.json",
+   "served": "d1-2B",
+   "profile": "d1-server",
+   "expect_request": [],
+   "expect_reply": ["extra_top_level_key"]
+  },
+  {
+   "name": "d1-server-golden-tev1-named",
+   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "request": "golden-tev1-named.request.json",
+   "reply": "d1-server-d1-2b-golden-tev1-named.reply.json",
+   "served": "d1-2B",
+   "profile": "d1-server",
+   "expect_request": [],
+   "expect_reply": ["extra_top_level_key"]
+  },
+  {
+   "name": "d1-server-golden-misnamed",
+   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "request": "golden-misnamed.request.json",
+   "reply": "d1-server-d1-2b-golden-misnamed.reply.json",
+   "served": "d1-2B",
+   "profile": "d1-server",
+   "expect_request": [],
+   "expect_reply": ["extra_top_level_key"]
+  },
+  {
+   "name": "d1-server-wide-25",
+   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "request": "wide-25.request.json",
+   "reply": "d1-server-d1-2b-wide-25.reply.json",
+   "served": "d1-2B",
+   "profile": "d1-server",
+   "expect_request": [],
+   "expect_reply": ["extra_top_level_key"]
+  }
+ ]
+}

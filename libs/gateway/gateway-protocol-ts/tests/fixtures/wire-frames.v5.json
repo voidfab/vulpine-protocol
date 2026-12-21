@@ -1,0 +1,3281 @@
+{
+  "schema": 1,
+  "source_schema": "docs/contracts/schema/frontend.v5.schema.json",
+  "protocol_version": 5,
+  "seed": "0x50425431",
+  "client_control_tags": [
+    "announce_taken",
+    "approval_deny",
+    "approval_redeem",
+    "audio_echo_risk_observed",
+    "audio_playback_finished",
+    "audio_playback_observed",
+    "audio_playback_reference_observed",
+    "avatar_action",
+    "avatar_receipt",
+    "avatar_redeclare",
+    "background_work_settled_ack",
+    "call",
+    "chip_tap",
+    "client_stt",
+    "device_audio_report",
+    "dictation_erased",
+    "dictation_hold",
+    "dictation_inserted",
+    "dictation_review",
+    "dictation_tidy_request",
+    "end_session",
+    "file_fetch",
+    "footprint_report",
+    "frontend_tool_result",
+    "get_state",
+    "hello",
+    "herdr_command_confirmation",
+    "herdr_pane_focus_confirmation",
+    "inject_span",
+    "interrupt",
+    "invoke_tool",
+    "list_sessions",
+    "media_route_report",
+    "mood_feedback",
+    "motion_plan_switch",
+    "needs_you_answer",
+    "observe_session",
+    "observed_answer",
+    "peer_message_ack",
+    "peer_message_send",
+    "playback_done",
+    "playback_received",
+    "presence_observation",
+    "queue_clear",
+    "queue_steer",
+    "reading_control",
+    "render_receipt",
+    "resume_playback",
+    "rig_report",
+    "satellite_control",
+    "screen_context_report",
+    "sidecar_report",
+    "speak",
+    "start_read",
+    "start_session",
+    "switch_model",
+    "talk_hold",
+    "text_utterance",
+    "vad_hint",
+    "wake_relay",
+    "wake_token"
+  ],
+  "server_event_tags": [
+    "announce_cue",
+    "announce_ready",
+    "assistant_delta",
+    "audio_chunk",
+    "audio_reset",
+    "avatar_action",
+    "avatar_forwarded",
+    "background_work_settled",
+    "brain_context",
+    "brain_ui_answered",
+    "brain_ui_request",
+    "capabilities_accepted",
+    "chip",
+    "chip_cleared",
+    "dictation_partial",
+    "dictation_review",
+    "dictation_text",
+    "dictation_tidy",
+    "direct_verbs",
+    "erase_last_insert",
+    "error",
+    "file_chunk",
+    "file_fetch_refused",
+    "follow_up",
+    "frontend_tool_call",
+    "frontend_tool_rejected",
+    "frontend_tools_negotiated",
+    "hello",
+    "herdr_agent_lifecycle",
+    "herdr_command_confirmation_requested",
+    "herdr_pane_focus_confirmation_requested",
+    "herdr_semantic_wait_settled",
+    "invocation_feedback",
+    "laughter",
+    "live_sessions",
+    "model_changed",
+    "models_available",
+    "mood",
+    "needs_you",
+    "needs_you_answered",
+    "observe_ended",
+    "observe_lagged",
+    "observe_started",
+    "observed",
+    "orb_style",
+    "panel_control",
+    "peer_message",
+    "peer_message_receipt",
+    "phase",
+    "playback_pause",
+    "playback_resume_refused",
+    "playback_resumed",
+    "presence",
+    "procedure",
+    "queue_update",
+    "readiness",
+    "reading_progress",
+    "render",
+    "satellite_state",
+    "session_ended",
+    "session_lifecycle",
+    "session_started",
+    "signed_approval",
+    "state",
+    "stt_error",
+    "stt_fetching",
+    "stt_loading",
+    "stt_ready",
+    "stt_recovered",
+    "tool_receipt",
+    "trace",
+    "tts_segment_shipped",
+    "tts_segment_started",
+    "turn_audio_completed",
+    "turn_completed",
+    "turn_started",
+    "update_needed",
+    "user_transcript",
+    "voice_profiles_available",
+    "wake_relay_answer",
+    "web_push_key"
+  ],
+  "client_controls": [
+    {
+      "tag": "announce_taken",
+      "variant": "minimal",
+      "frame": {
+        "id": "",
+        "taken": false,
+        "type": "announce_taken"
+      }
+    },
+    {
+      "tag": "announce_taken",
+      "variant": "seeded",
+      "frame": {
+        "id": "a",
+        "taken": false,
+        "type": "announce_taken"
+      }
+    },
+    {
+      "tag": "approval_deny",
+      "variant": "minimal",
+      "frame": {
+        "id": "",
+        "type": "approval_deny"
+      }
+    },
+    {
+      "tag": "approval_deny",
+      "variant": "seeded",
+      "frame": {
+        "id": "line\nbreak\ttab",
+        "type": "approval_deny"
+      }
+    },
+    {
+      "tag": "approval_redeem",
+      "variant": "minimal",
+      "frame": {
+        "exp": 0,
+        "id": "",
+        "nonce": "",
+        "sig": "",
+        "type": "approval_redeem"
+      }
+    },
+    {
+      "tag": "approval_redeem",
+      "variant": "seeded",
+      "frame": {
+        "exp": 9007199254740991,
+        "id": "Mixed_Case",
+        "nonce": "2Ip6",
+        "sig": "été über 🦊",
+        "type": "approval_redeem"
+      }
+    },
+    {
+      "tag": "audio_echo_risk_observed",
+      "variant": "minimal",
+      "frame": {
+        "active": false,
+        "playback_id": "",
+        "turn_id": "",
+        "type": "audio_echo_risk_observed"
+      }
+    },
+    {
+      "tag": "audio_echo_risk_observed",
+      "variant": "seeded",
+      "frame": {
+        "active": true,
+        "playback_id": "Mixed_Case",
+        "turn_id": "Mixed_Case",
+        "type": "audio_echo_risk_observed"
+      }
+    },
+    {
+      "tag": "audio_playback_finished",
+      "variant": "minimal",
+      "frame": {
+        "playback_id": "",
+        "turn_id": "",
+        "type": "audio_playback_finished"
+      }
+    },
+    {
+      "tag": "audio_playback_finished",
+      "variant": "seeded",
+      "frame": {
+        "playback_id": "iu",
+        "playout": {
+          "chunks": 1,
+          "drains": 0,
+          "gap_ms": 4294967295,
+          "gaps": 0,
+          "max_gap_ms": 4294967295,
+          "min_buffer_ahead_ms": 1432641102
+        },
+        "turn_id": "c",
+        "type": "audio_playback_finished"
+      }
+    },
+    {
+      "tag": "audio_playback_observed",
+      "variant": "minimal",
+      "frame": {
+        "active": false,
+        "playback_id": "",
+        "turn_id": "",
+        "type": "audio_playback_observed"
+      }
+    },
+    {
+      "tag": "audio_playback_observed",
+      "variant": "seeded",
+      "frame": {
+        "active": true,
+        "playback_id": "a",
+        "played_ms": 0,
+        "turn_id": "\u0007bell",
+        "type": "audio_playback_observed"
+      }
+    },
+    {
+      "tag": "audio_playback_reference_observed",
+      "variant": "minimal",
+      "frame": {
+        "calibrated": false,
+        "playback_id": "",
+        "turn_id": "",
+        "type": "audio_playback_reference_observed"
+      }
+    },
+    {
+      "tag": "audio_playback_reference_observed",
+      "variant": "seeded",
+      "frame": {
+        "calibrated": false,
+        "playback_id": "line\nbreak\ttab",
+        "turn_id": "dot.and-dash",
+        "type": "audio_playback_reference_observed"
+      }
+    },
+    {
+      "tag": "avatar_action",
+      "variant": "minimal",
+      "frame": {
+        "action": null,
+        "type": "avatar_action"
+      }
+    },
+    {
+      "tag": "avatar_action",
+      "variant": "seeded",
+      "frame": {
+        "action": "dot.and-dash",
+        "session_id": "\u0007bell",
+        "type": "avatar_action"
+      }
+    },
+    {
+      "tag": "avatar_receipt",
+      "variant": "minimal",
+      "frame": {
+        "action_id": "",
+        "outcome": "drawn",
+        "type": "avatar_receipt",
+        "verb": ""
+      }
+    },
+    {
+      "tag": "avatar_receipt",
+      "variant": "seeded",
+      "frame": {
+        "action_id": "with space",
+        "outcome": "drawn",
+        "type": "avatar_receipt",
+        "verb": ""
+      }
+    },
+    {
+      "tag": "avatar_redeclare",
+      "variant": "minimal",
+      "frame": {
+        "type": "avatar_redeclare",
+        "vocabulary": {}
+      }
+    },
+    {
+      "tag": "avatar_redeclare",
+      "variant": "seeded",
+      "frame": {
+        "type": "avatar_redeclare",
+        "vocabulary": {
+          "play_animation": null,
+          "set_expression": null
+        }
+      }
+    },
+    {
+      "tag": "background_work_settled_ack",
+      "variant": "minimal",
+      "frame": {
+        "event_id": "",
+        "type": "background_work_settled_ack"
+      }
+    },
+    {
+      "tag": "background_work_settled_ack",
+      "variant": "seeded",
+      "frame": {
+        "event_id": "\u0007bell",
+        "type": "background_work_settled_ack"
+      }
+    },
+    {
+      "tag": "call",
+      "variant": "minimal",
+      "frame": {
+        "type": "call"
+      }
+    },
+    {
+      "tag": "call",
+      "variant": "seeded",
+      "frame": {
+        "type": "call"
+      }
+    },
+    {
+      "tag": "chip_tap",
+      "variant": "minimal",
+      "frame": {
+        "action": "run_as_turn",
+        "id": 0,
+        "type": "chip_tap"
+      }
+    },
+    {
+      "tag": "chip_tap",
+      "variant": "seeded",
+      "frame": {
+        "action": "run_as_turn",
+        "id": 0,
+        "type": "chip_tap"
+      }
+    },
+    {
+      "tag": "client_stt",
+      "variant": "minimal",
+      "frame": {
+        "is_final": false,
+        "text": "",
+        "type": "client_stt"
+      }
+    },
+    {
+      "tag": "client_stt",
+      "variant": "seeded",
+      "frame": {
+        "is_final": false,
+        "text": "été über 🦊",
+        "type": "client_stt"
+      }
+    },
+    {
+      "tag": "device_audio_report",
+      "variant": "minimal",
+      "frame": {
+        "class": "laptop",
+        "type": "device_audio_report"
+      }
+    },
+    {
+      "tag": "device_audio_report",
+      "variant": "seeded",
+      "frame": {
+        "class": "satellite",
+        "path": "other",
+        "type": "device_audio_report"
+      }
+    },
+    {
+      "tag": "dictation_erased",
+      "variant": "minimal",
+      "frame": {
+        "outcome": "erased",
+        "request_id": "",
+        "type": "dictation_erased"
+      }
+    },
+    {
+      "tag": "dictation_erased",
+      "variant": "seeded",
+      "frame": {
+        "binding_intact": null,
+        "method": null,
+        "outcome": "refused",
+        "request_id": "dot.and-dash",
+        "type": "dictation_erased"
+      }
+    },
+    {
+      "tag": "dictation_hold",
+      "variant": "minimal",
+      "frame": {
+        "state": "pressed",
+        "type": "dictation_hold"
+      }
+    },
+    {
+      "tag": "dictation_hold",
+      "variant": "seeded",
+      "frame": {
+        "delivery": null,
+        "literal": true,
+        "state": "pressed",
+        "type": "dictation_hold"
+      }
+    },
+    {
+      "tag": "dictation_inserted",
+      "variant": "minimal",
+      "frame": {
+        "request_id": "",
+        "type": "dictation_inserted"
+      }
+    },
+    {
+      "tag": "dictation_inserted",
+      "variant": "seeded",
+      "frame": {
+        "proof": {
+          "binding": "epoch",
+          "chars": 0,
+          "length": 9007199254740991,
+          "location": -8837812228027108,
+          "receipt_id": "line\nbreak\ttab",
+          "text_provable": true
+        },
+        "request_id": "a",
+        "type": "dictation_inserted"
+      }
+    },
+    {
+      "tag": "dictation_review",
+      "variant": "minimal",
+      "frame": {
+        "choice": "send",
+        "request_id": "",
+        "type": "dictation_review"
+      }
+    },
+    {
+      "tag": "dictation_review",
+      "variant": "seeded",
+      "frame": {
+        "choice": "plain",
+        "request_id": "quote \" and back\\slash",
+        "type": "dictation_review"
+      }
+    },
+    {
+      "tag": "dictation_tidy_request",
+      "variant": "minimal",
+      "frame": {
+        "request_id": "",
+        "text": "",
+        "type": "dictation_tidy_request"
+      }
+    },
+    {
+      "tag": "dictation_tidy_request",
+      "variant": "seeded",
+      "frame": {
+        "request_id": "a",
+        "style": null,
+        "text": "",
+        "type": "dictation_tidy_request"
+      }
+    },
+    {
+      "tag": "end_session",
+      "variant": "minimal",
+      "frame": {
+        "type": "end_session"
+      }
+    },
+    {
+      "tag": "end_session",
+      "variant": "seeded",
+      "frame": {
+        "type": "end_session"
+      }
+    },
+    {
+      "tag": "file_fetch",
+      "variant": "minimal",
+      "frame": {
+        "sha256": "",
+        "type": "file_fetch"
+      }
+    },
+    {
+      "tag": "file_fetch",
+      "variant": "seeded",
+      "frame": {
+        "sha256": "with space",
+        "type": "file_fetch"
+      }
+    },
+    {
+      "tag": "footprint_report",
+      "variant": "minimal",
+      "frame": {
+        "main_mb_tenths": 0,
+        "total_mb_tenths": 0,
+        "type": "footprint_report"
+      }
+    },
+    {
+      "tag": "footprint_report",
+      "variant": "seeded",
+      "frame": {
+        "main_mb_tenths": 0,
+        "total_mb_tenths": 0,
+        "type": "footprint_report"
+      }
+    },
+    {
+      "tag": "frontend_tool_result",
+      "variant": "minimal",
+      "frame": {
+        "call_id": "",
+        "result": null,
+        "type": "frontend_tool_result"
+      }
+    },
+    {
+      "tag": "frontend_tool_result",
+      "variant": "seeded",
+      "frame": {
+        "call_id": "",
+        "result": [],
+        "type": "frontend_tool_result"
+      }
+    },
+    {
+      "tag": "get_state",
+      "variant": "minimal",
+      "frame": {
+        "type": "get_state"
+      }
+    },
+    {
+      "tag": "get_state",
+      "variant": "seeded",
+      "frame": {
+        "type": "get_state"
+      }
+    },
+    {
+      "tag": "hello",
+      "variant": "minimal",
+      "frame": {
+        "capabilities": {
+          "avatar_actions": [],
+          "protocol_version": 0,
+          "tools": []
+        },
+        "client": "",
+        "owner": {
+          "mode": "fresh"
+        },
+        "type": "hello"
+      }
+    },
+    {
+      "tag": "hello",
+      "variant": "seeded",
+      "frame": {
+        "capabilities": {
+          "audio": {
+            "input_pcm": false,
+            "output_pcm": false,
+            "sample_rates_hz": []
+          },
+          "avatar_actions": [
+            "quote \" and back\\slash"
+          ],
+          "avatar_vocabulary": {},
+          "client_version": {
+            "product": "a",
+            "version": "line\nbreak\ttab"
+          },
+          "features": [
+            "\u0007bell",
+            "X"
+          ],
+          "protocol_version": 3055013059,
+          "reach": null,
+          "tools": [
+            "UPPER",
+            "dot.and-dash"
+          ]
+        },
+        "client": "with space",
+        "owner": {
+          "mode": "fresh"
+        },
+        "type": "hello"
+      }
+    },
+    {
+      "tag": "herdr_command_confirmation",
+      "variant": "minimal",
+      "frame": {
+        "action": "",
+        "approved": false,
+        "capability": "",
+        "expires_at_ms": 0,
+        "nonce": "",
+        "ownership_id": "",
+        "pane_id": "",
+        "recipe": "",
+        "session_id": "",
+        "type": "herdr_command_confirmation"
+      }
+    },
+    {
+      "tag": "herdr_command_confirmation",
+      "variant": "seeded",
+      "frame": {
+        "action": "été über 🦊",
+        "approved": false,
+        "capability": "quote \" and back\\slash",
+        "expires_at_ms": 267857932380049,
+        "nonce": "",
+        "ownership_id": "été über 🦊",
+        "pane_id": "Mixed_Case",
+        "recipe": "dot.and-dash",
+        "session_id": "a",
+        "type": "herdr_command_confirmation"
+      }
+    },
+    {
+      "tag": "herdr_pane_focus_confirmation",
+      "variant": "minimal",
+      "frame": {
+        "action": "",
+        "approved": false,
+        "capability": "",
+        "expires_at_ms": 0,
+        "nonce": "",
+        "pane_id": "",
+        "session_id": "",
+        "type": "herdr_pane_focus_confirmation"
+      }
+    },
+    {
+      "tag": "herdr_pane_focus_confirmation",
+      "variant": "seeded",
+      "frame": {
+        "action": "a",
+        "approved": false,
+        "capability": "Mixed_Case",
+        "expires_at_ms": 9007199254740991,
+        "nonce": "\u0007bell",
+        "pane_id": "",
+        "session_id": "dot.and-dash",
+        "type": "herdr_pane_focus_confirmation"
+      }
+    },
+    {
+      "tag": "inject_span",
+      "variant": "minimal",
+      "frame": {
+        "open": false,
+        "span_id": "",
+        "type": "inject_span"
+      }
+    },
+    {
+      "tag": "inject_span",
+      "variant": "seeded",
+      "frame": {
+        "open": false,
+        "span_id": "Mixed_Case",
+        "type": "inject_span"
+      }
+    },
+    {
+      "tag": "interrupt",
+      "variant": "minimal",
+      "frame": {
+        "type": "interrupt"
+      }
+    },
+    {
+      "tag": "interrupt",
+      "variant": "seeded",
+      "frame": {
+        "type": "interrupt"
+      }
+    },
+    {
+      "tag": "invoke_tool",
+      "variant": "minimal",
+      "frame": {
+        "input": null,
+        "name": "",
+        "request_id": "",
+        "type": "invoke_tool"
+      }
+    },
+    {
+      "tag": "invoke_tool",
+      "variant": "seeded",
+      "frame": {
+        "input": null,
+        "name": "\u0007bell",
+        "request_id": "été über 🦊",
+        "timeout_secs": null,
+        "type": "invoke_tool"
+      }
+    },
+    {
+      "tag": "list_sessions",
+      "variant": "minimal",
+      "frame": {
+        "type": "list_sessions"
+      }
+    },
+    {
+      "tag": "list_sessions",
+      "variant": "seeded",
+      "frame": {
+        "type": "list_sessions"
+      }
+    },
+    {
+      "tag": "media_route_report",
+      "variant": "minimal",
+      "frame": {
+        "generation": 0,
+        "route": "",
+        "selection": "",
+        "state": "",
+        "type": "media_route_report"
+      }
+    },
+    {
+      "tag": "media_route_report",
+      "variant": "seeded",
+      "frame": {
+        "generation": 1,
+        "route": "ybOoCGU",
+        "selection": "\u0007bell",
+        "state": "GxReFMrgoSP",
+        "type": "media_route_report"
+      }
+    },
+    {
+      "tag": "mood_feedback",
+      "variant": "minimal",
+      "frame": {
+        "turn_id": "",
+        "type": "mood_feedback",
+        "verdict": "fits"
+      }
+    },
+    {
+      "tag": "mood_feedback",
+      "variant": "seeded",
+      "frame": {
+        "turn_id": "with space",
+        "type": "mood_feedback",
+        "verdict": "wrong"
+      }
+    },
+    {
+      "tag": "motion_plan_switch",
+      "variant": "minimal",
+      "frame": {
+        "on": false,
+        "type": "motion_plan_switch"
+      }
+    },
+    {
+      "tag": "motion_plan_switch",
+      "variant": "seeded",
+      "frame": {
+        "on": false,
+        "type": "motion_plan_switch"
+      }
+    },
+    {
+      "tag": "needs_you_answer",
+      "variant": "minimal",
+      "frame": {
+        "id": "",
+        "type": "needs_you_answer"
+      }
+    },
+    {
+      "tag": "needs_you_answer",
+      "variant": "seeded",
+      "frame": {
+        "id": "a",
+        "option": 0,
+        "type": "needs_you_answer"
+      }
+    },
+    {
+      "tag": "observe_session",
+      "variant": "minimal",
+      "frame": {
+        "type": "observe_session"
+      }
+    },
+    {
+      "tag": "observe_session",
+      "variant": "seeded",
+      "frame": {
+        "session_id": null,
+        "type": "observe_session"
+      }
+    },
+    {
+      "tag": "observed_answer",
+      "variant": "minimal",
+      "frame": {
+        "owner": {
+          "mode": "fresh"
+        },
+        "session_id": "",
+        "text": "",
+        "type": "observed_answer"
+      }
+    },
+    {
+      "tag": "observed_answer",
+      "variant": "seeded",
+      "frame": {
+        "owner": {
+          "mode": "resume",
+          "owner_id": "quote \" and back\\slash",
+          "resume_token": "été über 🦊"
+        },
+        "session_id": "\u0007bell",
+        "text": "été über 🦊",
+        "type": "observed_answer"
+      }
+    },
+    {
+      "tag": "peer_message_ack",
+      "variant": "minimal",
+      "frame": {
+        "message_id": "",
+        "state": "delivered",
+        "type": "peer_message_ack"
+      }
+    },
+    {
+      "tag": "peer_message_ack",
+      "variant": "seeded",
+      "frame": {
+        "message_id": "line\nbreak\ttab",
+        "state": "read",
+        "type": "peer_message_ack"
+      }
+    },
+    {
+      "tag": "peer_message_send",
+      "variant": "minimal",
+      "frame": {
+        "body": {
+          "kind": "text",
+          "text": ""
+        },
+        "client_id": "",
+        "to": "",
+        "type": "peer_message_send"
+      }
+    },
+    {
+      "tag": "peer_message_send",
+      "variant": "seeded",
+      "frame": {
+        "body": {
+          "audio_b64": "a",
+          "duration_ms": 0,
+          "kind": "voice_note",
+          "sample_rate_hz": 3669238539
+        },
+        "client_id": "quote \" and back\\slash",
+        "to": "",
+        "type": "peer_message_send"
+      }
+    },
+    {
+      "tag": "playback_done",
+      "variant": "minimal",
+      "frame": {
+        "audible_ms": 0,
+        "playback_id": "",
+        "turn_id": "",
+        "type": "playback_done"
+      }
+    },
+    {
+      "tag": "playback_done",
+      "variant": "seeded",
+      "frame": {
+        "audible_ms": 6529626254869925,
+        "playback_id": "a",
+        "turn_id": "",
+        "type": "playback_done"
+      }
+    },
+    {
+      "tag": "playback_received",
+      "variant": "minimal",
+      "frame": {
+        "next_seq": 0,
+        "turn_id": "",
+        "type": "playback_received"
+      }
+    },
+    {
+      "tag": "playback_received",
+      "variant": "seeded",
+      "frame": {
+        "next_seq": 1,
+        "turn_id": "Mixed_Case",
+        "type": "playback_received"
+      }
+    },
+    {
+      "tag": "presence_observation",
+      "variant": "minimal",
+      "frame": {
+        "room": "",
+        "source": "ble",
+        "type": "presence_observation"
+      }
+    },
+    {
+      "tag": "presence_observation",
+      "variant": "seeded",
+      "frame": {
+        "room": "Mixed_Case",
+        "source": "ble",
+        "type": "presence_observation"
+      }
+    },
+    {
+      "tag": "queue_clear",
+      "variant": "minimal",
+      "frame": {
+        "type": "queue_clear"
+      }
+    },
+    {
+      "tag": "queue_clear",
+      "variant": "seeded",
+      "frame": {
+        "type": "queue_clear"
+      }
+    },
+    {
+      "tag": "queue_steer",
+      "variant": "minimal",
+      "frame": {
+        "text": "",
+        "type": "queue_steer"
+      }
+    },
+    {
+      "tag": "queue_steer",
+      "variant": "seeded",
+      "frame": {
+        "text": "quote \" and back\\slash",
+        "type": "queue_steer"
+      }
+    },
+    {
+      "tag": "reading_control",
+      "variant": "minimal",
+      "frame": {
+        "action": "pause",
+        "type": "reading_control"
+      }
+    },
+    {
+      "tag": "reading_control",
+      "variant": "seeded",
+      "frame": {
+        "action": "where",
+        "request_id": "Mixed_Case",
+        "type": "reading_control"
+      }
+    },
+    {
+      "tag": "render_receipt",
+      "variant": "minimal",
+      "frame": {
+        "kind": "",
+        "outcome": "drawn",
+        "render_id": "",
+        "type": "render_receipt"
+      }
+    },
+    {
+      "tag": "render_receipt",
+      "variant": "seeded",
+      "frame": {
+        "kind": "XmBmg50VRt",
+        "outcome": "drawn",
+        "render_id": "a",
+        "type": "render_receipt"
+      }
+    },
+    {
+      "tag": "resume_playback",
+      "variant": "minimal",
+      "frame": {
+        "next_seq": 0,
+        "turn_id": "",
+        "type": "resume_playback"
+      }
+    },
+    {
+      "tag": "resume_playback",
+      "variant": "seeded",
+      "frame": {
+        "next_seq": 102391504190708,
+        "turn_id": "line\nbreak\ttab",
+        "type": "resume_playback"
+      }
+    },
+    {
+      "tag": "rig_report",
+      "variant": "minimal",
+      "frame": {
+        "kind": "portrait",
+        "type": "rig_report"
+      }
+    },
+    {
+      "tag": "rig_report",
+      "variant": "seeded",
+      "frame": {
+        "decode": "table",
+        "decode_ms": 3382102227,
+        "kind": "face",
+        "manifest_id": "O",
+        "type": "rig_report"
+      }
+    },
+    {
+      "tag": "satellite_control",
+      "variant": "minimal",
+      "frame": {
+        "control": {
+          "kind": "button_press",
+          "press": "single"
+        },
+        "type": "satellite_control"
+      }
+    },
+    {
+      "tag": "satellite_control",
+      "variant": "seeded",
+      "frame": {
+        "control": {
+          "kind": "button_press",
+          "press": "long"
+        },
+        "type": "satellite_control"
+      }
+    },
+    {
+      "tag": "screen_context_report",
+      "variant": "minimal",
+      "frame": {
+        "type": "screen_context_report"
+      }
+    },
+    {
+      "tag": "screen_context_report",
+      "variant": "seeded",
+      "frame": {
+        "type": "screen_context_report"
+      }
+    },
+    {
+      "tag": "sidecar_report",
+      "variant": "minimal",
+      "frame": {
+        "name": "",
+        "restart_limit": 0,
+        "restarts": 0,
+        "state": "",
+        "type": "sidecar_report"
+      }
+    },
+    {
+      "tag": "sidecar_report",
+      "variant": "seeded",
+      "frame": {
+        "name": "line\nbreak\ttab",
+        "restart_limit": 2529706629,
+        "restarts": 1,
+        "state": "Mixed_Case",
+        "type": "sidecar_report"
+      }
+    },
+    {
+      "tag": "speak",
+      "variant": "minimal",
+      "frame": {
+        "text": "",
+        "type": "speak"
+      }
+    },
+    {
+      "tag": "speak",
+      "variant": "seeded",
+      "frame": {
+        "room": null,
+        "text": "a",
+        "type": "speak"
+      }
+    },
+    {
+      "tag": "start_read",
+      "variant": "minimal",
+      "frame": {
+        "type": "start_read"
+      }
+    },
+    {
+      "tag": "start_read",
+      "variant": "seeded",
+      "frame": {
+        "restart": null,
+        "type": "start_read"
+      }
+    },
+    {
+      "tag": "start_session",
+      "variant": "minimal",
+      "frame": {
+        "agent": "",
+        "type": "start_session",
+        "workspace": ""
+      }
+    },
+    {
+      "tag": "start_session",
+      "variant": "seeded",
+      "frame": {
+        "agent": "a",
+        "loadout": null,
+        "model": null,
+        "type": "start_session",
+        "workspace": "a"
+      }
+    },
+    {
+      "tag": "switch_model",
+      "variant": "minimal",
+      "frame": {
+        "model": "",
+        "type": "switch_model"
+      }
+    },
+    {
+      "tag": "switch_model",
+      "variant": "seeded",
+      "frame": {
+        "model": "line\nbreak\ttab",
+        "type": "switch_model"
+      }
+    },
+    {
+      "tag": "talk_hold",
+      "variant": "minimal",
+      "frame": {
+        "state": "pressed",
+        "type": "talk_hold"
+      }
+    },
+    {
+      "tag": "talk_hold",
+      "variant": "seeded",
+      "frame": {
+        "state": "released",
+        "type": "talk_hold"
+      }
+    },
+    {
+      "tag": "text_utterance",
+      "variant": "minimal",
+      "frame": {
+        "text": "",
+        "type": "text_utterance"
+      }
+    },
+    {
+      "tag": "text_utterance",
+      "variant": "seeded",
+      "frame": {
+        "text": "quote \" and back\\slash",
+        "type": "text_utterance"
+      }
+    },
+    {
+      "tag": "vad_hint",
+      "variant": "minimal",
+      "frame": {
+        "speaking": false,
+        "type": "vad_hint"
+      }
+    },
+    {
+      "tag": "vad_hint",
+      "variant": "seeded",
+      "frame": {
+        "confidence": null,
+        "speaking": true,
+        "type": "vad_hint"
+      }
+    },
+    {
+      "tag": "wake_relay",
+      "variant": "minimal",
+      "frame": {
+        "body": "",
+        "id": "",
+        "step": "prove",
+        "type": "wake_relay"
+      }
+    },
+    {
+      "tag": "wake_relay",
+      "variant": "seeded",
+      "frame": {
+        "body": "dot.and-dash",
+        "id": "a",
+        "step": "prove",
+        "type": "wake_relay"
+      }
+    },
+    {
+      "tag": "wake_token",
+      "variant": "minimal",
+      "frame": {
+        "kind": "pushtotalk",
+        "type": "wake_token"
+      }
+    },
+    {
+      "tag": "wake_token",
+      "variant": "seeded",
+      "frame": {
+        "apns_environment": null,
+        "bundle_id": null,
+        "kind": "pushtotalk",
+        "token": null,
+        "type": "wake_token"
+      }
+    }
+  ],
+  "server_events": [
+    {
+      "tag": "announce_cue",
+      "variant": "minimal",
+      "frame": {
+        "critical": false,
+        "here": false,
+        "id": "",
+        "source": "",
+        "type": "announce_cue"
+      }
+    },
+    {
+      "tag": "announce_cue",
+      "variant": "seeded",
+      "frame": {
+        "critical": false,
+        "here": false,
+        "id": "\u0007bell",
+        "source": "quote \" and back\\slash",
+        "type": "announce_cue"
+      }
+    },
+    {
+      "tag": "announce_ready",
+      "variant": "minimal",
+      "frame": {
+        "id": "",
+        "sent_at": 0,
+        "type": "announce_ready"
+      }
+    },
+    {
+      "tag": "announce_ready",
+      "variant": "seeded",
+      "frame": {
+        "id": "\u0007bell",
+        "sent_at": 9007199254740991,
+        "type": "announce_ready"
+      }
+    },
+    {
+      "tag": "assistant_delta",
+      "variant": "minimal",
+      "frame": {
+        "delta": "",
+        "turn_id": "",
+        "type": "assistant_delta"
+      }
+    },
+    {
+      "tag": "assistant_delta",
+      "variant": "seeded",
+      "frame": {
+        "delta": "été über 🦊",
+        "turn_id": "lzyYgtHPya",
+        "type": "assistant_delta"
+      }
+    },
+    {
+      "tag": "audio_chunk",
+      "variant": "minimal",
+      "frame": {
+        "byte_len": 0,
+        "channels": 0,
+        "index": "",
+        "sample_rate_hz": 0,
+        "turn_id": "",
+        "type": "audio_chunk"
+      }
+    },
+    {
+      "tag": "audio_chunk",
+      "variant": "seeded",
+      "frame": {
+        "byte_len": 3133700339,
+        "channels": 65535,
+        "index": "quote \" and back\\slash",
+        "sample_rate_hz": 4172129228,
+        "turn_id": "with space",
+        "type": "audio_chunk"
+      }
+    },
+    {
+      "tag": "audio_reset",
+      "variant": "minimal",
+      "frame": {
+        "type": "audio_reset"
+      }
+    },
+    {
+      "tag": "audio_reset",
+      "variant": "seeded",
+      "frame": {
+        "type": "audio_reset"
+      }
+    },
+    {
+      "tag": "avatar_action",
+      "variant": "minimal",
+      "frame": {
+        "action": null,
+        "type": "avatar_action"
+      }
+    },
+    {
+      "tag": "avatar_action",
+      "variant": "seeded",
+      "frame": {
+        "action": [
+          {
+            "camelCase": null
+          }
+        ],
+        "action_id": "\u0007bell",
+        "type": "avatar_action"
+      }
+    },
+    {
+      "tag": "avatar_forwarded",
+      "variant": "minimal",
+      "frame": {
+        "outcome": "",
+        "session_id": "",
+        "type": "avatar_forwarded"
+      }
+    },
+    {
+      "tag": "avatar_forwarded",
+      "variant": "seeded",
+      "frame": {
+        "action_id": null,
+        "outcome": "Fn",
+        "reason": null,
+        "session_id": "UPPER",
+        "type": "avatar_forwarded"
+      }
+    },
+    {
+      "tag": "background_work_settled",
+      "variant": "minimal",
+      "frame": {
+        "continuity_id": "",
+        "event_id": "",
+        "generation": 0,
+        "payload_retained": false,
+        "settled_at_ms": 0,
+        "state": "",
+        "type": "background_work_settled",
+        "work_id": ""
+      }
+    },
+    {
+      "tag": "background_work_settled",
+      "variant": "seeded",
+      "frame": {
+        "continuity_id": "été über 🦊",
+        "event_id": "quote \" and back\\slash",
+        "generation": 1613597219662686,
+        "payload_retained": false,
+        "settled_at_ms": 5056301543631782,
+        "state": "dot.and-dash",
+        "type": "background_work_settled",
+        "work_id": "igej"
+      }
+    },
+    {
+      "tag": "brain_context",
+      "variant": "minimal",
+      "frame": {
+        "cached": 0,
+        "context_used": 0,
+        "input": 0,
+        "output": 0,
+        "type": "brain_context"
+      }
+    },
+    {
+      "tag": "brain_context",
+      "variant": "seeded",
+      "frame": {
+        "cached": 0,
+        "context_used": 3975088467690781,
+        "input": 9007199254740991,
+        "output": 0,
+        "type": "brain_context"
+      }
+    },
+    {
+      "tag": "brain_ui_answered",
+      "variant": "minimal",
+      "frame": {
+        "answered_by": "",
+        "method": "",
+        "outcome": "",
+        "type": "brain_ui_answered"
+      }
+    },
+    {
+      "tag": "brain_ui_answered",
+      "variant": "seeded",
+      "frame": {
+        "answered_by": "",
+        "method": "a",
+        "outcome": "AQk",
+        "type": "brain_ui_answered"
+      }
+    },
+    {
+      "tag": "brain_ui_request",
+      "variant": "minimal",
+      "frame": {
+        "method": "",
+        "options": [],
+        "timeout_ms": 0,
+        "title": "",
+        "type": "brain_ui_request"
+      }
+    },
+    {
+      "tag": "brain_ui_request",
+      "variant": "seeded",
+      "frame": {
+        "method": "a",
+        "options": [
+          "quote \" and back\\slash",
+          "with space"
+        ],
+        "timeout_ms": 2037605138819167,
+        "title": "0v8bmFkgo",
+        "type": "brain_ui_request"
+      }
+    },
+    {
+      "tag": "capabilities_accepted",
+      "variant": "minimal",
+      "frame": {
+        "binary_audio": false,
+        "input_channels": 0,
+        "input_sample_rate_hz": 0,
+        "owner": {
+          "lease_generation": 0,
+          "owner_id": "",
+          "resume_token": ""
+        },
+        "type": "capabilities_accepted"
+      }
+    },
+    {
+      "tag": "capabilities_accepted",
+      "variant": "seeded",
+      "frame": {
+        "binary_audio": true,
+        "features": [
+          "\u0007bell",
+          "line\nbreak\ttab",
+          ""
+        ],
+        "input_channels": 0,
+        "input_sample_rate_hz": 1906587803,
+        "owner": {
+          "lease_generation": 4294967295,
+          "owner_id": "Mixed_Case",
+          "resume_token": ""
+        },
+        "type": "capabilities_accepted"
+      }
+    },
+    {
+      "tag": "chip",
+      "variant": "minimal",
+      "frame": {
+        "at_ms": 0,
+        "id": 0,
+        "kind": "mood",
+        "seq": 0,
+        "text_key": "",
+        "tone": "armed",
+        "ttl_ms": 0,
+        "type": "chip"
+      }
+    },
+    {
+      "tag": "chip",
+      "variant": "seeded",
+      "frame": {
+        "at_ms": 0,
+        "id": 9007199254740991,
+        "kind": "mood",
+        "seq": 8680684702383259,
+        "text_key": "dot.and-dash",
+        "tone": "info",
+        "ttl_ms": 0,
+        "turn_id": "dot.and-dash",
+        "type": "chip"
+      }
+    },
+    {
+      "tag": "chip_cleared",
+      "variant": "minimal",
+      "frame": {
+        "at_ms": 0,
+        "id": 0,
+        "kind": "mood",
+        "reason": "expired",
+        "seq": 0,
+        "type": "chip_cleared"
+      }
+    },
+    {
+      "tag": "chip_cleared",
+      "variant": "seeded",
+      "frame": {
+        "at_ms": 1,
+        "id": 8445276918661825,
+        "kind": "radio",
+        "reason": "expired",
+        "seq": 0,
+        "type": "chip_cleared"
+      }
+    },
+    {
+      "tag": "dictation_partial",
+      "variant": "minimal",
+      "frame": {
+        "request_id": "",
+        "text": "",
+        "type": "dictation_partial"
+      }
+    },
+    {
+      "tag": "dictation_partial",
+      "variant": "seeded",
+      "frame": {
+        "request_id": "line\nbreak\ttab",
+        "text": "",
+        "type": "dictation_partial"
+      }
+    },
+    {
+      "tag": "dictation_review",
+      "variant": "minimal",
+      "frame": {
+        "choice": "send",
+        "request_id": "",
+        "type": "dictation_review"
+      }
+    },
+    {
+      "tag": "dictation_review",
+      "variant": "seeded",
+      "frame": {
+        "choice": "timeout",
+        "request_id": "with space",
+        "type": "dictation_review"
+      }
+    },
+    {
+      "tag": "dictation_text",
+      "variant": "minimal",
+      "frame": {
+        "literal": false,
+        "request_id": "",
+        "source": "hold",
+        "text": "",
+        "type": "dictation_text"
+      }
+    },
+    {
+      "tag": "dictation_text",
+      "variant": "seeded",
+      "frame": {
+        "expected_bundle_id": "a",
+        "focus_lost": null,
+        "literal": false,
+        "request_id": "quote \" and back\\slash",
+        "source": "verb",
+        "stream": null,
+        "text": "été über 🦊",
+        "type": "dictation_text"
+      }
+    },
+    {
+      "tag": "dictation_tidy",
+      "variant": "minimal",
+      "frame": {
+        "guard": {
+          "deletions_only": false,
+          "kept_word_ratio": 0,
+          "passed": false
+        },
+        "request_id": "",
+        "text": "",
+        "type": "dictation_tidy"
+      }
+    },
+    {
+      "tag": "dictation_tidy",
+      "variant": "seeded",
+      "frame": {
+        "guard": {
+          "deletions_only": true,
+          "kept_word_ratio": -544.924,
+          "passed": false,
+          "reason": "dot.and-dash"
+        },
+        "request_id": "",
+        "style": null,
+        "text": "\u0007bell",
+        "type": "dictation_tidy"
+      }
+    },
+    {
+      "tag": "direct_verbs",
+      "variant": "minimal",
+      "frame": {
+        "type": "direct_verbs",
+        "verbs": []
+      }
+    },
+    {
+      "tag": "direct_verbs",
+      "variant": "seeded",
+      "frame": {
+        "type": "direct_verbs",
+        "verbs": [
+          {
+            "enabled": "UPPER",
+            "id": "Mixed_Case",
+            "last_used_ms": "15908789104969842302",
+            "phrases": [
+              "été über 🦊",
+              "dot.and-dash",
+              "with space"
+            ],
+            "uses_30d": 3128979559,
+            "what": "Mixed_Case",
+            "when": "line\nbreak\ttab"
+          },
+          {
+            "enabled": "with space",
+            "id": "a",
+            "phrases": [
+              "HwcyYl",
+              "KOJ0VCS0",
+              "e3jC2UJoλ5"
+            ],
+            "uses_30d": 0,
+            "what": "a",
+            "when": "with space"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "erase_last_insert",
+      "variant": "minimal",
+      "frame": {
+        "allow_backspace": false,
+        "receipt_id": "",
+        "request_id": "",
+        "type": "erase_last_insert"
+      }
+    },
+    {
+      "tag": "erase_last_insert",
+      "variant": "seeded",
+      "frame": {
+        "allow_backspace": true,
+        "receipt_id": "quote \" and back\\slash",
+        "request_id": "\u0007bell",
+        "type": "erase_last_insert"
+      }
+    },
+    {
+      "tag": "error",
+      "variant": "minimal",
+      "frame": {
+        "code": "",
+        "message": "",
+        "type": "error"
+      }
+    },
+    {
+      "tag": "error",
+      "variant": "seeded",
+      "frame": {
+        "candidates": [
+          {
+            "session_id": "dot.and-dash"
+          },
+          {
+            "client": "UPPER",
+            "session_id": "dot.and-dash"
+          },
+          {
+            "room": null,
+            "session_id": ""
+          }
+        ],
+        "code": "UPPER",
+        "message": "a",
+        "request_id": null,
+        "type": "error"
+      }
+    },
+    {
+      "tag": "file_chunk",
+      "variant": "minimal",
+      "frame": {
+        "data": "",
+        "offset": 0,
+        "sha256": "",
+        "total": 0,
+        "type": "file_chunk"
+      }
+    },
+    {
+      "tag": "file_chunk",
+      "variant": "seeded",
+      "frame": {
+        "data": "ZrrVW2",
+        "offset": 1,
+        "sha256": "été über 🦊",
+        "total": 9007199254740991,
+        "type": "file_chunk"
+      }
+    },
+    {
+      "tag": "file_fetch_refused",
+      "variant": "minimal",
+      "frame": {
+        "reason": "",
+        "sha256": "",
+        "type": "file_fetch_refused"
+      }
+    },
+    {
+      "tag": "file_fetch_refused",
+      "variant": "seeded",
+      "frame": {
+        "reason": "",
+        "sha256": "XY",
+        "type": "file_fetch_refused"
+      }
+    },
+    {
+      "tag": "follow_up",
+      "variant": "minimal",
+      "frame": {
+        "type": "follow_up",
+        "verdict": "opened"
+      }
+    },
+    {
+      "tag": "follow_up",
+      "variant": "seeded",
+      "frame": {
+        "open_ms": null,
+        "type": "follow_up",
+        "verdict": "opened"
+      }
+    },
+    {
+      "tag": "frontend_tool_call",
+      "variant": "minimal",
+      "frame": {
+        "arguments": null,
+        "name": "",
+        "type": "frontend_tool_call"
+      }
+    },
+    {
+      "tag": "frontend_tool_call",
+      "variant": "seeded",
+      "frame": {
+        "arguments": false,
+        "name": "with space",
+        "type": "frontend_tool_call"
+      }
+    },
+    {
+      "tag": "frontend_tool_rejected",
+      "variant": "minimal",
+      "frame": {
+        "name": "",
+        "reason": "",
+        "type": "frontend_tool_rejected"
+      }
+    },
+    {
+      "tag": "frontend_tool_rejected",
+      "variant": "seeded",
+      "frame": {
+        "name": "dot.and-dash",
+        "reason": "line\nbreak\ttab",
+        "type": "frontend_tool_rejected"
+      }
+    },
+    {
+      "tag": "frontend_tools_negotiated",
+      "variant": "minimal",
+      "frame": {
+        "tools": [],
+        "type": "frontend_tools_negotiated"
+      }
+    },
+    {
+      "tag": "frontend_tools_negotiated",
+      "variant": "seeded",
+      "frame": {
+        "tools": [
+          "quote \" and back\\slash"
+        ],
+        "type": "frontend_tools_negotiated"
+      }
+    },
+    {
+      "tag": "hello",
+      "variant": "minimal",
+      "frame": {
+        "binary_audio": false,
+        "protocol_version": 0,
+        "type": "hello"
+      }
+    },
+    {
+      "tag": "hello",
+      "variant": "seeded",
+      "frame": {
+        "binary_audio": true,
+        "gateway_version": null,
+        "protocol_version": 1355552566,
+        "type": "hello"
+      }
+    },
+    {
+      "tag": "herdr_agent_lifecycle",
+      "variant": "minimal",
+      "frame": {
+        "continuity_id": "",
+        "fresh": false,
+        "observed_at_ms": 0,
+        "observer_generation": 0,
+        "pane_id": "",
+        "status": "",
+        "target": "",
+        "terminal": false,
+        "type": "herdr_agent_lifecycle"
+      }
+    },
+    {
+      "tag": "herdr_agent_lifecycle",
+      "variant": "seeded",
+      "frame": {
+        "continuity_id": "Mixed_Case",
+        "fresh": true,
+        "observed_at_ms": 0,
+        "observer_generation": 5782211013139223,
+        "pane_id": "quote \" and back\\slash",
+        "status": "Mixed_Case",
+        "target": "UPPER",
+        "terminal": false,
+        "type": "herdr_agent_lifecycle"
+      }
+    },
+    {
+      "tag": "herdr_command_confirmation_requested",
+      "variant": "minimal",
+      "frame": {
+        "action": "",
+        "capability": "",
+        "expires_at_ms": 0,
+        "nonce": "",
+        "ownership_id": "",
+        "pane_id": "",
+        "recipe": "",
+        "session_id": "",
+        "type": "herdr_command_confirmation_requested"
+      }
+    },
+    {
+      "tag": "herdr_command_confirmation_requested",
+      "variant": "seeded",
+      "frame": {
+        "action": "été über 🦊",
+        "capability": "line\nbreak\ttab",
+        "expires_at_ms": 9007199254740991,
+        "nonce": "ehFSrFy",
+        "ownership_id": "line\nbreak\ttab",
+        "pane_id": "",
+        "recipe": "a",
+        "session_id": "a",
+        "type": "herdr_command_confirmation_requested"
+      }
+    },
+    {
+      "tag": "herdr_pane_focus_confirmation_requested",
+      "variant": "minimal",
+      "frame": {
+        "action": "",
+        "capability": "",
+        "expires_at_ms": 0,
+        "nonce": "",
+        "pane_id": "",
+        "session_id": "",
+        "type": "herdr_pane_focus_confirmation_requested"
+      }
+    },
+    {
+      "tag": "herdr_pane_focus_confirmation_requested",
+      "variant": "seeded",
+      "frame": {
+        "action": "dot.and-dash",
+        "capability": "\u0007bell",
+        "expires_at_ms": 9007199254740991,
+        "nonce": "été über 🦊",
+        "pane_id": "WQHX",
+        "session_id": "line\nbreak\ttab",
+        "type": "herdr_pane_focus_confirmation_requested"
+      }
+    },
+    {
+      "tag": "herdr_semantic_wait_settled",
+      "variant": "minimal",
+      "frame": {
+        "continuity_id": "",
+        "observer_generation": 0,
+        "outcome": "",
+        "pane_id": "",
+        "target": "",
+        "type": "herdr_semantic_wait_settled",
+        "wait_id": ""
+      }
+    },
+    {
+      "tag": "herdr_semantic_wait_settled",
+      "variant": "seeded",
+      "frame": {
+        "continuity_id": "",
+        "observer_generation": 5677118972577095,
+        "outcome": "\u0007bell",
+        "pane_id": "with space",
+        "target": "quote \" and back\\slash",
+        "type": "herdr_semantic_wait_settled",
+        "wait_id": "UPPER"
+      }
+    },
+    {
+      "tag": "invocation_feedback",
+      "variant": "minimal",
+      "frame": {
+        "kind": "armed",
+        "type": "invocation_feedback"
+      }
+    },
+    {
+      "tag": "invocation_feedback",
+      "variant": "seeded",
+      "frame": {
+        "armed_request_id": "\u0007bell",
+        "kind": "cancelled",
+        "rearm_generation": null,
+        "terminal": null,
+        "type": "invocation_feedback"
+      }
+    },
+    {
+      "tag": "laughter",
+      "variant": "minimal",
+      "frame": {
+        "after_reply": false,
+        "since_reply_ms": 0,
+        "type": "laughter"
+      }
+    },
+    {
+      "tag": "laughter",
+      "variant": "seeded",
+      "frame": {
+        "after_reply": true,
+        "since_reply_ms": 4294967295,
+        "type": "laughter"
+      }
+    },
+    {
+      "tag": "live_sessions",
+      "variant": "minimal",
+      "frame": {
+        "observable": 0,
+        "sessions": [],
+        "type": "live_sessions"
+      }
+    },
+    {
+      "tag": "live_sessions",
+      "variant": "seeded",
+      "frame": {
+        "observable": 0,
+        "own_session": null,
+        "sessions": [],
+        "type": "live_sessions"
+      }
+    },
+    {
+      "tag": "model_changed",
+      "variant": "minimal",
+      "frame": {
+        "model": "",
+        "type": "model_changed"
+      }
+    },
+    {
+      "tag": "model_changed",
+      "variant": "seeded",
+      "frame": {
+        "model": "4Pwdt",
+        "sticky": null,
+        "type": "model_changed"
+      }
+    },
+    {
+      "tag": "models_available",
+      "variant": "minimal",
+      "frame": {
+        "models": [],
+        "type": "models_available"
+      }
+    },
+    {
+      "tag": "models_available",
+      "variant": "seeded",
+      "frame": {
+        "current": null,
+        "models": [
+          "quote \" and back\\slash"
+        ],
+        "type": "models_available"
+      }
+    },
+    {
+      "tag": "mood",
+      "variant": "minimal",
+      "frame": {
+        "at_ms": 0,
+        "mood": "",
+        "seq": 0,
+        "source": "brain",
+        "type": "mood"
+      }
+    },
+    {
+      "tag": "mood",
+      "variant": "seeded",
+      "frame": {
+        "at_ms": 7319054371030945,
+        "mood": "YQwVVHm",
+        "seq": 3867402608997967,
+        "source": "render",
+        "turn_id": null,
+        "type": "mood"
+      }
+    },
+    {
+      "tag": "needs_you",
+      "variant": "minimal",
+      "frame": {
+        "rows": [],
+        "type": "needs_you"
+      }
+    },
+    {
+      "tag": "needs_you",
+      "variant": "seeded",
+      "frame": {
+        "rows": [
+          {
+            "agent": "",
+            "expires_in_ms": 1,
+            "host": null,
+            "id": "a",
+            "kind": "ask",
+            "options": [
+              "quote \" and back\\slash"
+            ],
+            "text": "quote \" and back\\slash"
+          },
+          {
+            "agent": "with space",
+            "expires_in_ms": 1,
+            "id": "with space",
+            "kind": "ask",
+            "options": [
+              "6cq65GlNgj"
+            ],
+            "text": ""
+          }
+        ],
+        "type": "needs_you"
+      }
+    },
+    {
+      "tag": "needs_you_answered",
+      "variant": "minimal",
+      "frame": {
+        "id": "",
+        "outcome": "",
+        "type": "needs_you_answered"
+      }
+    },
+    {
+      "tag": "needs_you_answered",
+      "variant": "seeded",
+      "frame": {
+        "id": "Mixed_Case",
+        "outcome": "quote \" and back\\slash",
+        "type": "needs_you_answered"
+      }
+    },
+    {
+      "tag": "observe_ended",
+      "variant": "minimal",
+      "frame": {
+        "reason": "",
+        "session_id": "",
+        "type": "observe_ended"
+      }
+    },
+    {
+      "tag": "observe_ended",
+      "variant": "seeded",
+      "frame": {
+        "reason": "line\nbreak\ttab",
+        "session_id": "line\nbreak\ttab",
+        "type": "observe_ended"
+      }
+    },
+    {
+      "tag": "observe_lagged",
+      "variant": "minimal",
+      "frame": {
+        "session_id": "",
+        "skipped": 0,
+        "type": "observe_lagged"
+      }
+    },
+    {
+      "tag": "observe_lagged",
+      "variant": "seeded",
+      "frame": {
+        "session_id": "",
+        "skipped": 1706937363499583,
+        "type": "observe_lagged"
+      }
+    },
+    {
+      "tag": "observe_started",
+      "variant": "minimal",
+      "frame": {
+        "session_id": "",
+        "type": "observe_started"
+      }
+    },
+    {
+      "tag": "observe_started",
+      "variant": "seeded",
+      "frame": {
+        "session_id": "UPPER",
+        "type": "observe_started"
+      }
+    },
+    {
+      "tag": "observed",
+      "variant": "minimal",
+      "frame": {
+        "event": {
+          "binary_audio": false,
+          "protocol_version": 0,
+          "type": "hello"
+        },
+        "session_id": "",
+        "type": "observed"
+      }
+    },
+    {
+      "tag": "observed",
+      "variant": "seeded",
+      "frame": {
+        "event": {
+          "type": "direct_verbs",
+          "verbs": [
+            {
+              "enabled": "quote \" and back\\slash",
+              "id": "line\nbreak\ttab",
+              "phrases": [],
+              "uses_30d": 0,
+              "what": "line\nbreak\ttab",
+              "when": "\u0007bell"
+            }
+          ]
+        },
+        "session_id": "a",
+        "type": "observed"
+      }
+    },
+    {
+      "tag": "orb_style",
+      "variant": "minimal",
+      "frame": {
+        "style": "",
+        "type": "orb_style"
+      }
+    },
+    {
+      "tag": "orb_style",
+      "variant": "seeded",
+      "frame": {
+        "style": "with space",
+        "type": "orb_style"
+      }
+    },
+    {
+      "tag": "panel_control",
+      "variant": "minimal",
+      "frame": {
+        "op": "show",
+        "panel": "conversation",
+        "type": "panel_control"
+      }
+    },
+    {
+      "tag": "panel_control",
+      "variant": "seeded",
+      "frame": {
+        "op": "close",
+        "panel": "conversation",
+        "type": "panel_control"
+      }
+    },
+    {
+      "tag": "peer_message",
+      "variant": "minimal",
+      "frame": {
+        "body": {
+          "kind": "text",
+          "text": ""
+        },
+        "expires_in_ms": 0,
+        "from": "",
+        "message_id": "",
+        "sent_at_ms": 0,
+        "type": "peer_message"
+      }
+    },
+    {
+      "tag": "peer_message",
+      "variant": "seeded",
+      "frame": {
+        "body": {
+          "audio_b64": "TOQYp",
+          "duration_ms": 0,
+          "kind": "voice_note",
+          "sample_rate_hz": 0
+        },
+        "expires_in_ms": 0,
+        "from": "dot.and-dash",
+        "message_id": "",
+        "sent_at_ms": 2677251934415905,
+        "type": "peer_message"
+      }
+    },
+    {
+      "tag": "peer_message_receipt",
+      "variant": "minimal",
+      "frame": {
+        "at_ms": 0,
+        "client_id": "",
+        "state": "queued",
+        "to": "",
+        "type": "peer_message_receipt"
+      }
+    },
+    {
+      "tag": "peer_message_receipt",
+      "variant": "seeded",
+      "frame": {
+        "at_ms": 7819246382097484,
+        "client_id": "dot.and-dash",
+        "state": "refused",
+        "to": "Mixed_Case",
+        "type": "peer_message_receipt"
+      }
+    },
+    {
+      "tag": "phase",
+      "variant": "minimal",
+      "frame": {
+        "phase": "idle",
+        "type": "phase"
+      }
+    },
+    {
+      "tag": "phase",
+      "variant": "seeded",
+      "frame": {
+        "phase": "interrupted",
+        "type": "phase"
+      }
+    },
+    {
+      "tag": "playback_pause",
+      "variant": "minimal",
+      "frame": {
+        "reason": "",
+        "state": "paused",
+        "type": "playback_pause"
+      }
+    },
+    {
+      "tag": "playback_pause",
+      "variant": "seeded",
+      "frame": {
+        "reason": "with space",
+        "state": "resumed",
+        "type": "playback_pause"
+      }
+    },
+    {
+      "tag": "playback_resume_refused",
+      "variant": "minimal",
+      "frame": {
+        "reason": "",
+        "turn_id": "",
+        "type": "playback_resume_refused"
+      }
+    },
+    {
+      "tag": "playback_resume_refused",
+      "variant": "seeded",
+      "frame": {
+        "reason": "dot.and-dash",
+        "turn_id": "line\nbreak\ttab",
+        "type": "playback_resume_refused"
+      }
+    },
+    {
+      "tag": "playback_resumed",
+      "variant": "minimal",
+      "frame": {
+        "next_seq": 0,
+        "replayed": 0,
+        "turn_id": "",
+        "type": "playback_resumed"
+      }
+    },
+    {
+      "tag": "playback_resumed",
+      "variant": "seeded",
+      "frame": {
+        "next_seq": 9007199254740991,
+        "replayed": 1,
+        "turn_id": "WrT0r_aGZYY9",
+        "type": "playback_resumed"
+      }
+    },
+    {
+      "tag": "presence",
+      "variant": "minimal",
+      "frame": {
+        "bound": false,
+        "idle_s": 0,
+        "last_activity_at_ms": 0,
+        "phase": "idle",
+        "radio_mode": "off",
+        "reason": "",
+        "seq": 0,
+        "source": "none",
+        "type": "presence"
+      }
+    },
+    {
+      "tag": "presence",
+      "variant": "seeded",
+      "frame": {
+        "anchor": "operator",
+        "bound": false,
+        "brain_tool": null,
+        "idle_s": 0,
+        "last_activity_at_ms": 0,
+        "phase": "speaking",
+        "radio_mode": "off",
+        "reason": "\u0007bell",
+        "seq": 1,
+        "source": "herdr_notice",
+        "type": "presence"
+      }
+    },
+    {
+      "tag": "procedure",
+      "variant": "minimal",
+      "frame": {
+        "at_ms": 0,
+        "outcome": "heard",
+        "seq": 0,
+        "session_id": "",
+        "type": "procedure",
+        "word": "alias"
+      }
+    },
+    {
+      "tag": "procedure",
+      "variant": "seeded",
+      "frame": {
+        "at_ms": 1,
+        "outcome": "heard",
+        "seq": 6199636939459646,
+        "session_id": "",
+        "type": "procedure",
+        "word": "stand_by"
+      }
+    },
+    {
+      "tag": "queue_update",
+      "variant": "minimal",
+      "frame": {
+        "follow_up": [],
+        "steering": [],
+        "type": "queue_update"
+      }
+    },
+    {
+      "tag": "queue_update",
+      "variant": "seeded",
+      "frame": {
+        "follow_up": [],
+        "steering": [
+          "UPPER",
+          "UPPER",
+          "été über 🦊"
+        ],
+        "type": "queue_update"
+      }
+    },
+    {
+      "tag": "readiness",
+      "variant": "minimal",
+      "frame": {
+        "generation": 0,
+        "owner": "invocation",
+        "state": "ready",
+        "type": "readiness"
+      }
+    },
+    {
+      "tag": "readiness",
+      "variant": "seeded",
+      "frame": {
+        "generation": 1,
+        "owner": "invocation",
+        "state": "degraded",
+        "type": "readiness"
+      }
+    },
+    {
+      "tag": "reading_progress",
+      "variant": "minimal",
+      "frame": {
+        "cursor": 0,
+        "entry_id": "",
+        "position": "",
+        "segments": 0,
+        "state": "",
+        "type": "reading_progress",
+        "words_remaining": 0,
+        "words_total": 0
+      }
+    },
+    {
+      "tag": "reading_progress",
+      "variant": "seeded",
+      "frame": {
+        "cursor": 0,
+        "entry_id": "",
+        "position": "\u0007bell",
+        "segments": 0,
+        "state": "dot.and-dash",
+        "title": null,
+        "type": "reading_progress",
+        "url": null,
+        "words_remaining": 2875504053,
+        "words_total": 1
+      }
+    },
+    {
+      "tag": "render",
+      "variant": "minimal",
+      "frame": {
+        "data": {
+          "series": []
+        },
+        "kind": "bar.v1",
+        "render_id": "",
+        "status": "partial",
+        "type": "render"
+      }
+    },
+    {
+      "tag": "render",
+      "variant": "seeded",
+      "frame": {
+        "data": {
+          "series": [],
+          "title": null,
+          "unit": null
+        },
+        "kind": "sparkline.v1",
+        "render_id": "line\nbreak\ttab",
+        "status": "complete",
+        "type": "render"
+      }
+    },
+    {
+      "tag": "satellite_state",
+      "variant": "minimal",
+      "frame": {
+        "type": "satellite_state"
+      }
+    },
+    {
+      "tag": "satellite_state",
+      "variant": "seeded",
+      "frame": {
+        "type": "satellite_state"
+      }
+    },
+    {
+      "tag": "session_ended",
+      "variant": "minimal",
+      "frame": {
+        "type": "session_ended"
+      }
+    },
+    {
+      "tag": "session_ended",
+      "variant": "seeded",
+      "frame": {
+        "type": "session_ended"
+      }
+    },
+    {
+      "tag": "session_lifecycle",
+      "variant": "minimal",
+      "frame": {
+        "stage": "starting",
+        "type": "session_lifecycle"
+      }
+    },
+    {
+      "tag": "session_lifecycle",
+      "variant": "seeded",
+      "frame": {
+        "continuity_id": "quote \" and back\\slash",
+        "outcome": "timed_out",
+        "predecessor_session_id": null,
+        "session_id": null,
+        "stage": "rotating",
+        "type": "session_lifecycle"
+      }
+    },
+    {
+      "tag": "session_started",
+      "variant": "minimal",
+      "frame": {
+        "continuity_id": "",
+        "interaction_mode": {
+          "apply_class": "session_rebind",
+          "effective": "radio",
+          "generation": 0,
+          "live": "radio",
+          "policy_digest": "",
+          "schema_version": 0,
+          "source": "builtin_default"
+        },
+        "session_id": "",
+        "type": "session_started"
+      }
+    },
+    {
+      "tag": "session_started",
+      "variant": "seeded",
+      "frame": {
+        "continuity_id": "été über 🦊",
+        "interaction_mode": {
+          "apply_class": "session_rebind",
+          "effective": "full_duplex",
+          "generation": 0,
+          "live": "bounded_follow_up",
+          "policy_digest": "quote \" and back\\slash",
+          "requested": "radio",
+          "schema_version": 0,
+          "source": "loadout_default"
+        },
+        "model": "a",
+        "session_id": "été über 🦊",
+        "tools_bound": 1,
+        "type": "session_started"
+      }
+    },
+    {
+      "tag": "signed_approval",
+      "variant": "minimal",
+      "frame": {
+        "deadline_ms": 0,
+        "id": "",
+        "state": "pending",
+        "type": "signed_approval",
+        "words": ""
+      }
+    },
+    {
+      "tag": "signed_approval",
+      "variant": "seeded",
+      "frame": {
+        "deadline_ms": 0,
+        "id": "U4eAaNo",
+        "reason": "",
+        "state": "expired",
+        "type": "signed_approval",
+        "words": "6jhwIλ7IyDn"
+      }
+    },
+    {
+      "tag": "state",
+      "variant": "minimal",
+      "frame": {
+        "at_ms": 0,
+        "chips": [],
+        "features": [],
+        "seq": 0,
+        "type": "state"
+      }
+    },
+    {
+      "tag": "state",
+      "variant": "seeded",
+      "frame": {
+        "at_ms": 0,
+        "chips": [
+          {
+            "id": 0,
+            "kind": "mood",
+            "seq": 0,
+            "text_key": "io",
+            "tone": "lost",
+            "ttl_ms": 8550042088924205
+          },
+          {
+            "action": null,
+            "id": 0,
+            "kind": "mood",
+            "seq": 0,
+            "text_key": "5λIzSH",
+            "tone": "ok",
+            "ttl_ms": 6240301882073284,
+            "turn_id": "cM6hF"
+          },
+          {
+            "id": 8831026185974225,
+            "kind": "mood",
+            "seq": 1,
+            "text_key": "with space",
+            "tone": "mood",
+            "ttl_ms": 0
+          }
+        ],
+        "features": [],
+        "mood_current": "c_9",
+        "seq": 1,
+        "type": "state"
+      }
+    },
+    {
+      "tag": "stt_error",
+      "variant": "minimal",
+      "frame": {
+        "reason": "transport_closed",
+        "recoverable": false,
+        "type": "stt_error"
+      }
+    },
+    {
+      "tag": "stt_error",
+      "variant": "seeded",
+      "frame": {
+        "reason": "transport_closed",
+        "recoverable": true,
+        "session_id": "quote \" and back\\slash",
+        "type": "stt_error"
+      }
+    },
+    {
+      "tag": "stt_fetching",
+      "variant": "minimal",
+      "frame": {
+        "bytes_done": 0,
+        "bytes_total": 0,
+        "type": "stt_fetching"
+      }
+    },
+    {
+      "tag": "stt_fetching",
+      "variant": "seeded",
+      "frame": {
+        "bytes_done": 4242796952795910,
+        "bytes_total": 1,
+        "type": "stt_fetching"
+      }
+    },
+    {
+      "tag": "stt_loading",
+      "variant": "minimal",
+      "frame": {
+        "type": "stt_loading"
+      }
+    },
+    {
+      "tag": "stt_loading",
+      "variant": "seeded",
+      "frame": {
+        "type": "stt_loading"
+      }
+    },
+    {
+      "tag": "stt_ready",
+      "variant": "minimal",
+      "frame": {
+        "type": "stt_ready"
+      }
+    },
+    {
+      "tag": "stt_ready",
+      "variant": "seeded",
+      "frame": {
+        "session_id": "\u0007bell",
+        "type": "stt_ready"
+      }
+    },
+    {
+      "tag": "stt_recovered",
+      "variant": "minimal",
+      "frame": {
+        "type": "stt_recovered"
+      }
+    },
+    {
+      "tag": "stt_recovered",
+      "variant": "seeded",
+      "frame": {
+        "session_id": null,
+        "type": "stt_recovered"
+      }
+    },
+    {
+      "tag": "tool_receipt",
+      "variant": "minimal",
+      "frame": {
+        "ms": 0,
+        "ok": false,
+        "request_id": "",
+        "tool": "",
+        "type": "tool_receipt"
+      }
+    },
+    {
+      "tag": "tool_receipt",
+      "variant": "seeded",
+      "frame": {
+        "code": null,
+        "details": false,
+        "ms": 9007199254740991,
+        "ok": false,
+        "request_id": "",
+        "tool": "Mixed_Case",
+        "type": "tool_receipt"
+      }
+    },
+    {
+      "tag": "trace",
+      "variant": "minimal",
+      "frame": {
+        "data": null,
+        "event": "",
+        "type": "trace"
+      }
+    },
+    {
+      "tag": "trace",
+      "variant": "seeded",
+      "frame": {
+        "data": {
+          "dot.key": null,
+          "HomeTown": {}
+        },
+        "event": "UPPER",
+        "type": "trace"
+      }
+    },
+    {
+      "tag": "tts_segment_shipped",
+      "variant": "minimal",
+      "frame": {
+        "audio_ms": 0,
+        "n": 0,
+        "turn_id": "",
+        "type": "tts_segment_shipped"
+      }
+    },
+    {
+      "tag": "tts_segment_shipped",
+      "variant": "seeded",
+      "frame": {
+        "audio_ms": 4294967295,
+        "n": 4294967295,
+        "turn_id": "été über 🦊",
+        "type": "tts_segment_shipped"
+      }
+    },
+    {
+      "tag": "tts_segment_started",
+      "variant": "minimal",
+      "frame": {
+        "n": 0,
+        "turn_id": "",
+        "type": "tts_segment_started"
+      }
+    },
+    {
+      "tag": "tts_segment_started",
+      "variant": "seeded",
+      "frame": {
+        "n": 0,
+        "starts_in_ms": null,
+        "text_end": 1802693164,
+        "text_start": null,
+        "turn_id": "UPPER",
+        "type": "tts_segment_started"
+      }
+    },
+    {
+      "tag": "turn_audio_completed",
+      "variant": "minimal",
+      "frame": {
+        "asked_question": false,
+        "turn_id": "",
+        "type": "turn_audio_completed"
+      }
+    },
+    {
+      "tag": "turn_audio_completed",
+      "variant": "seeded",
+      "frame": {
+        "asked_question": false,
+        "turn_id": "a",
+        "type": "turn_audio_completed"
+      }
+    },
+    {
+      "tag": "turn_completed",
+      "variant": "minimal",
+      "frame": {
+        "turn_id": "",
+        "type": "turn_completed"
+      }
+    },
+    {
+      "tag": "turn_completed",
+      "variant": "seeded",
+      "frame": {
+        "turn_id": "dot.and-dash",
+        "type": "turn_completed"
+      }
+    },
+    {
+      "tag": "turn_started",
+      "variant": "minimal",
+      "frame": {
+        "turn_id": "",
+        "type": "turn_started"
+      }
+    },
+    {
+      "tag": "turn_started",
+      "variant": "seeded",
+      "frame": {
+        "turn_id": "",
+        "type": "turn_started"
+      }
+    },
+    {
+      "tag": "update_needed",
+      "variant": "minimal",
+      "frame": {
+        "floor": "",
+        "product": "",
+        "side": "client",
+        "type": "update_needed",
+        "update_via": "sparkle",
+        "version": ""
+      }
+    },
+    {
+      "tag": "update_needed",
+      "variant": "seeded",
+      "frame": {
+        "floor": "a",
+        "product": "\u0007bell",
+        "side": "client",
+        "type": "update_needed",
+        "update_via": "gateway_app",
+        "version": "dot.and-dash"
+      }
+    },
+    {
+      "tag": "user_transcript",
+      "variant": "minimal",
+      "frame": {
+        "final": false,
+        "session_id": "",
+        "text": "",
+        "type": "user_transcript"
+      }
+    },
+    {
+      "tag": "user_transcript",
+      "variant": "seeded",
+      "frame": {
+        "confidence": null,
+        "final": true,
+        "replaces": {
+          "from_line": 0,
+          "to_line": 1
+        },
+        "session_id": "a",
+        "text": "a",
+        "type": "user_transcript",
+        "utterance_id": null
+      }
+    },
+    {
+      "tag": "voice_profiles_available",
+      "variant": "minimal",
+      "frame": {
+        "current_persona": "",
+        "current_voice": "",
+        "current_voice_label": "",
+        "personas": [],
+        "type": "voice_profiles_available",
+        "voice_selection_locked": false,
+        "voice_source": ""
+      }
+    },
+    {
+      "tag": "voice_profiles_available",
+      "variant": "seeded",
+      "frame": {
+        "current_persona": "",
+        "current_voice": "a",
+        "current_voice_label": "quote \" and back\\slash",
+        "personas": [
+          {
+            "display_name": "été über 🦊",
+            "id": "line\nbreak\ttab",
+            "voices": [
+              {
+                "id": "",
+                "label": "dot.and-dash"
+              }
+            ]
+          },
+          {
+            "default_voice": "quote \" and back\\slash",
+            "display_name": "with space",
+            "id": "",
+            "voices": []
+          },
+          {
+            "display_name": "Mixed_Case",
+            "id": "a",
+            "voices": [
+              {
+                "id": "a",
+                "label": "UPPER"
+              }
+            ]
+          }
+        ],
+        "type": "voice_profiles_available",
+        "voice_selection_locked": true,
+        "voice_source": "a"
+      }
+    },
+    {
+      "tag": "wake_relay_answer",
+      "variant": "minimal",
+      "frame": {
+        "id": "",
+        "status": 0,
+        "step": "prove",
+        "type": "wake_relay_answer"
+      }
+    },
+    {
+      "tag": "wake_relay_answer",
+      "variant": "seeded",
+      "frame": {
+        "id": "line\nbreak\ttab",
+        "reason": "UPPER",
+        "status": 1,
+        "step": "prove",
+        "type": "wake_relay_answer"
+      }
+    },
+    {
+      "tag": "web_push_key",
+      "variant": "minimal",
+      "frame": {
+        "key": "",
+        "type": "web_push_key"
+      }
+    },
+    {
+      "tag": "web_push_key",
+      "variant": "seeded",
+      "frame": {
+        "key": "a",
+        "type": "web_push_key"
+      }
+    }
+  ],
+  "malformed_frames": [
+    {
+      "label": "null_payload",
+      "direction": "gateway_to_client",
+      "payload": null
+    },
+    {
+      "label": "array_payload",
+      "direction": "gateway_to_client",
+      "payload": [
+        "hello"
+      ]
+    },
+    {
+      "label": "number_payload",
+      "direction": "client_to_gateway",
+      "payload": 42
+    },
+    {
+      "label": "missing_type_server",
+      "direction": "gateway_to_client",
+      "payload": {
+        "protocol_version": 5
+      }
+    },
+    {
+      "label": "missing_type_client",
+      "direction": "client_to_gateway",
+      "payload": {
+        "client": "vigil"
+      }
+    },
+    {
+      "label": "unknown_server_tag",
+      "direction": "gateway_to_client",
+      "payload": {
+        "type": "future_unregistered_event_v99"
+      }
+    },
+    {
+      "label": "unknown_client_tag",
+      "direction": "client_to_gateway",
+      "payload": {
+        "type": "future_unregistered_control_v99"
+      }
+    },
+    {
+      "label": "phase_out_of_enum",
+      "direction": "gateway_to_client",
+      "payload": {
+        "type": "phase",
+        "phase": "connecting"
+      }
+    },
+    {
+      "label": "hello_negative_version",
+      "direction": "gateway_to_client",
+      "payload": {
+        "type": "hello",
+        "protocol_version": -1,
+        "binary_audio": true
+      }
+    },
+    {
+      "label": "render_bad_kind",
+      "direction": "gateway_to_client",
+      "payload": {
+        "type": "render",
+        "render_id": "r1",
+        "kind": "unknown.v9",
+        "status": "complete",
+        "data": {}
+      }
+    },
+    {
+      "label": "update_needed_missing_floor",
+      "direction": "gateway_to_client",
+      "payload": {
+        "type": "update_needed",
+        "side": "client",
+        "product": "vigil",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "label": "audio_chunk_negative_len",
+      "direction": "gateway_to_client",
+      "payload": {
+        "type": "audio_chunk",
+        "turn_id": "t1",
+        "index": "0",
+        "byte_len": -16,
+        "sample_rate_hz": 16000,
+        "channels": 1
+      }
+    },
+    {
+      "label": "proto_pollution_phase",
+      "direction": "gateway_to_client",
+      "payload": {
+        "type": "phase",
+        "phase": "__proto__"
+      }
+    },
+    {
+      "label": "client_hello_missing_owner",
+      "direction": "client_to_gateway",
+      "payload": {
+        "type": "hello",
+        "client": "vigil"
+      }
+    }
+  ],
+  "digest": "2950042c6d698a07585fb10807b705e4ab0c781f1a9cf4c6bd0978676469f4b4"
+}

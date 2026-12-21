@@ -1,0 +1,48 @@
+{
+  "name": "@voidfab/vulpine-voice-client",
+  "version": "0.1.0",
+  "description": "The browser-clean client core of a voice gateway: the bind, the session, the audio pipeline and the reach doors, over the protocol bindings.",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voidfab/vulpine-protocol.git"
+  },
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#textBoundary": "./src/textBoundary.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./presentation": {
+      "types": "./src/presentation/index.ts",
+      "default": "./src/presentation/index.ts"
+    },
+    "./reach/door": {
+      "types": "./src/reach/door.ts",
+      "default": "./src/reach/door.ts"
+    },
+    "./reach/doorOpus": {
+      "types": "./src/reach/doorOpus.ts",
+      "default": "./src/reach/doorOpus.ts"
+    },
+    "./reach/doorWire": {
+      "types": "./src/reach/doorWire.ts",
+      "default": "./src/reach/doorWire.ts"
+    }
+  },
+  "dependencies": {
+    "@voidfab/vulpine-protocol": "workspace:*",
+    "fft.js": "4.0.4"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "typecheck": "bun check -p tsconfig.json",
+    "typecheck:tsc": "tsc --noEmit -p tsconfig.json"
+  }
+}

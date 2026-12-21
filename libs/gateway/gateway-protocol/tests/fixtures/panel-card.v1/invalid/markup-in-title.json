@@ -1,0 +1,30 @@
+{
+ "refusal": "bad_text",
+ "at": "title",
+ "card": {
+  "title": "<b>Fleet</b>",
+  "summary": "Two hosts are up and one is not answering.",
+  "blocks": [
+   {
+    "type": "status.v1",
+    "items": [
+     {
+      "label": "host one",
+      "state": "ok",
+      "value": "load 2.4"
+     },
+     {
+      "label": "host two",
+      "state": "ok",
+      "value": "load 3.1"
+     },
+     {
+      "label": "host three",
+      "state": "bad",
+      "detail": "not answering"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "columns": ["item", "value"],
+  "rows": [
+    ["Commit", "120 ms · 0 ms → 120 ms"],
+    ["First text", "1120 ms · 120 ms → 1240 ms"],
+    ["Voice request", "20 ms · 1240 ms → 1260 ms"],
+    ["First audio", "250 ms · 1260 ms → 1510 ms"],
+    ["Playback", "140 ms · 1510 ms → 1650 ms"],
+    ["This reply", "1650 ms · 0 ms → 1650 ms"],
+    ["1 earlier", "770 ms"],
+    ["2 earlier", "890 ms"],
+    ["3 earlier", "960 ms"],
+    ["4 earlier", "1240 ms"],
+    ["5 earlier", "930 ms"],
+    ["6 earlier", "600 ms"],
+    ["7 earlier", "760 ms"],
+    ["8 earlier", "1010 ms"],
+    ["9 earlier", "1850 ms"],
+    ["10 earlier", "810 ms"]
+  ]
+}

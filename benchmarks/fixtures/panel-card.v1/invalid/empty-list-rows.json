@@ -1,0 +1,18 @@
+{
+ "refusal": "empty",
+ "at": "blocks.1.rows",
+ "card": {
+  "title": "Fleet right now",
+  "summary": "Two hosts are up and one is not answering.",
+  "blocks": [
+   {
+    "type": "text.v1",
+    "text": "Latency is flat almost everywhere; two windows stand above the limit at the same hours each day."
+   },
+   {
+    "type": "list.v1",
+    "rows": []
+   }
+  ]
+ }
+}

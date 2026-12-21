@@ -1,0 +1,39 @@
+{
+ "model": "tev1:0.8b",
+ "answers": {
+  "is_urgent": {
+   "type": "noul",
+   "noul": 0.8807970779778823
+  },
+  "department": {
+   "type": "choice",
+   "choice": "technical",
+   "probabilities": {
+    "billing": 0.07252144568074774,
+    "technical": 0.8834920740271943,
+    "sales": 0.04398648029205784
+   },
+   "confidence": 0.6021016531888903
+  },
+  "frustration": {
+   "type": "score",
+   "score": 1.5142770732077067,
+   "legend": {
+    "0": "Calm",
+    "1": "Frustrated",
+    "2": "Very angry"
+   },
+   "probabilities": {
+    "0": 0.11494928933645024,
+    "1": 0.25582434811939275,
+    "2": 0.629226362544157
+   },
+   "confidence": 0.19087022372544438
+  }
+ },
+ "usage": {
+  "input_tokens": 498,
+  "output_tokens": 3
+ },
+ "latency_ms": 61.27
+}
