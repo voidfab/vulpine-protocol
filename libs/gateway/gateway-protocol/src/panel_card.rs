@@ -696,7 +696,7 @@ pub struct ForecastDay {
     pub precip_pct: Option<f64>,
 }
 
-/// (`template.v1`): a curated panel template's block.
+/// A curated panel template's block.
 /// The producer names the template (the folder the brain's catalog),
 /// the block's one line of `text` and its typed `data`; the gateway checks the
 /// data against the template's `schema.json` and compiles template and data to
@@ -1848,6 +1848,9 @@ fn forecast_words(forecast: &ForecastBlock) -> String {
     words
 }
 
+#[path = "panel_timing.rs"]
+pub mod timing;
+
 /// The table projection of a card, for a frontend that declared `table.v1`
 /// but not `card.v1`: two columns `item` and `value`, a row for the
 /// headline, then each block's rows, cut to `CARD_TABLE_PROJECTION_ROWS`.
@@ -1901,6 +1904,21 @@ pub fn card_table(card: &CardSpec) -> TableSpec {
                 }
             }
             PanelBlock::Table(table) => {
+                if let Some(phases) = timing::phases(table) {
+                    let occupied = phases.len() + usize::from(card.headline.is_some());
+                    if let Some((line, more)) =
+                        timing::finding(&card.summary, occupied).filter(|_| card.blocks.len() == 1)
+                    {
+                        push("Finding", line.to_owned());
+                        if let Some(more) = more {
+                            push("Continued", more.to_owned());
+                        }
+                    }
+                    for phase in phases {
+                        push(phase.name, phase.compact());
+                    }
+                    continue;
+                }
                 for row in &table.rows {
                     let item = row.first().map_or("", String::as_str);
                     push(
@@ -1988,14 +2006,19 @@ pub fn degrade_card(card: &mut CardSpec, declared: &[PanelBlockKind]) -> usize {
         }
     }
     let mut degraded = 0;
+    let only_block = card.blocks.len() == 1;
     for block in &mut card.blocks {
         let kind = block.kind();
         if kind == PanelBlockKind::Text || declared.contains(&kind) {
             continue;
         }
-        *block = PanelBlock::Text(TextBlock {
-            text: panel_block_text(block),
-        });
+        let text = match block {
+            PanelBlock::Table(table) if only_block && timing::phases(table).is_some() => {
+                card.summary.clone()
+            }
+            _ => panel_block_text(block),
+        };
+        *block = PanelBlock::Text(TextBlock { text });
         degraded += 1;
     }
     degraded

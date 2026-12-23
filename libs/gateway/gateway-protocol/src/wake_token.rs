@@ -1,6 +1,6 @@
 //! The push tokens a phone registers with `wake_token`, moved out of `lib.rs`.
 //!
-//! (follows): a second kind, `alert`, is the app's standard remote-notification
+//! A second kind, `alert`, is the app's standard remote-notification
 //! token: the gateway sends one Needs-you alert to it per new ask while the owner's link is down. A phone sends that
 //! kind only to a gateway whose hello offers [`NEEDS_YOU_ALERT_FEATURE`] (an older gateway refuses an unknown kind).
 

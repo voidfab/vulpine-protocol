@@ -32,11 +32,11 @@ link_ids: Array<string>,
  */
 revoked: boolean, last_call_ms?: AdminDecimalU64, calls_today: Array<AdminFrontierToolCalls>, inbox_depth: number, open_asks: Array<AdminFrontierAsk>,
 /**
- * (-1): one of `FRONTIER_TRANSPORTS` when it is linked; absent from a connector that predates it.
+ * One of `FRONTIER_TRANSPORTS` when it is linked; absent from a connector that predates it.
  */
 transport?: string,
 /**
- * (-1): when a stdio session of it last answered a call (the web connector's `served_ms` says nothing
+ * When a stdio session of it last answered a call (the web connector's `served_ms` says nothing
  * about an agent linked over ssh).
  */
 stdio_seen_ms?: AdminDecimalU64, };

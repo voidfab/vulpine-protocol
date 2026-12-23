@@ -1,0 +1,668 @@
+# The model files a Vulpine Gateway uses: where each comes from, its sha256 and size, and its license line.
+# `vulpine models list|fetch|verify|path` reads these pins (compiled in; `--manifest <file>` reads another file) and
+# refuses a pin without a sha256. Paths are relative to the prefix (`--prefix`, VULPINE_PREFIX, default $HOME).
+#
+# `requires`: required, optional, shadow (only a shadow, or evaluation-only, path reads it) or first_use (fetched when a turn first needs it).
+# `redistributable = false` rows are listed as held, with `redistributable_reason`; nothing offers them for download.
+
+[tts]
+
+[[tts.models]]
+flag = "--model"
+file = "qwen-talker-0.6b-base-Q8_0.gguf"
+url = "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-0.6b-base-Q8_0.gguf"
+sha256 = "d54dbaf10591421fa764ed630d764efa717ae40cd959bd48c66d4eb1af226426"
+bytes = 992615488
+requires = "required"
+redistributable = true
+license = "Apache-2.0 (Qwen3-TTS, Serveurperso/Qwen3-TTS-GGUF model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/qwentts"
+
+[[tts.models]]
+flag = "--codec"
+file = "qwen-tokenizer-12hz-Q8_0.gguf"
+url = "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-tokenizer-12hz-Q8_0.gguf"
+sha256 = "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+bytes = 291150624
+requires = "required"
+redistributable = true
+license = "Apache-2.0 (Qwen3-TTS, Serveurperso/Qwen3-TTS-GGUF model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/qwentts"
+
+[tts-bank]
+
+[[tts-bank.models]]
+flag = "--model"
+file = "qwen-talker-1.7b-customvoice-Q8_0.gguf"
+url = "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-1.7b-customvoice-Q8_0.gguf"
+sha256 = "cab2cff67a0a557310febe558dc83076b28ed790e491867eb2751759f4cd89fa"
+bytes = 2042834304
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (Qwen3-TTS, Serveurperso/Qwen3-TTS-GGUF model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/qwentts"
+
+[[tts-bank.models]]
+flag = "--codec"
+file = "qwen-tokenizer-12hz-Q8_0.gguf"
+url = "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-tokenizer-12hz-Q8_0.gguf"
+sha256 = "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+bytes = 291150624
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (Qwen3-TTS, Serveurperso/Qwen3-TTS-GGUF model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/qwentts"
+
+[decision]
+
+[decision.base]
+repo = "Qwen/Qwen3.5-0.8B-Base"
+license = "Apache-2.0 (model card, read 2026-11-03)"
+revision = "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
+requires = "shadow"
+redistributable = true
+include = ["*.json", "*.safetensors", "*.pt", "*.txt", "*.jinja"]
+files = [
+  "config.json", "merges.txt", "model.safetensors-00001-of-00001.safetensors", "model.safetensors.index.json",
+  "preprocessor_config.json", "tokenizer.json", "tokenizer_config.json", "video_preprocessor_config.json",
+  "vocab.json",
+]
+file_sha256 = { "model.safetensors-00001-of-00001.safetensors" = "c2b1e5a17d9c1e27685d92ed9b382911ebb99955ecd89052d1721241adfbab6c", "tokenizer.json" = "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927" }
+
+[parakeet]
+repo = "FluidInference/parakeet-tdt-0.6b-v3-coreml"
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+revision = "7dd20fe6b1797d35f5e3307e8b1732d9a178edfe"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+files = [
+  "preprocessor.mlmodelc", "encoder.mlmodelc", "decoder.mlmodelc", "joint-decision.mlmodelc", "parakeet_vocab.json",
+]
+requires = "first_use"
+redistributable = true
+
+[[parakeet.models]]
+file = "preprocessor.mlmodelc/analytics/coremldata.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Preprocessor.mlmodelc/analytics/coremldata.bin"
+sha256 = "c9beeb989c8d66f8be11df59bc6df277ec76cee404f6865b46243835ef562f6d"
+bytes = 243
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "preprocessor.mlmodelc/coremldata.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Preprocessor.mlmodelc/coremldata.bin"
+sha256 = "dbde3f2300842c1fd51ef3ff948a0bcffe65ffd2dca10707f2509f32c1d65b1d"
+bytes = 486
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "preprocessor.mlmodelc/metadata.json"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Preprocessor.mlmodelc/metadata.json"
+sha256 = "2a98699e22d279dd37fa1d238aeb1c6db1df0d6fad687775324157689d8f3acf"
+git_blob_sha1 = "06162c58cf2f5343a0e60f36f843bcdf3cc58527"
+bytes = 2841
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "preprocessor.mlmodelc/model.mil"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Preprocessor.mlmodelc/model.mil"
+sha256 = "4b8518a956450fec57f06c2a21bdffc26973f7f1fa6842fb38fe917f896b6b93"
+git_blob_sha1 = "f987e2479228436c49189aa47edb376db74dcff5"
+bytes = 28181
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "preprocessor.mlmodelc/weights/weight.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Preprocessor.mlmodelc/weights/weight.bin"
+sha256 = "129b76e3aeafa8afa3ea76d995b964b145fe83700d579f6ff42c4c38fa0968ea"
+bytes = 491072
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "encoder.mlmodelc/analytics/coremldata.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Encoder_v2.mlmodelc/analytics/coremldata.bin"
+sha256 = "af98d71151609799efbbffc00112fcba4bd91adf0b01135a982c574e91822f9c"
+bytes = 243
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "encoder.mlmodelc/coremldata.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Encoder_v2.mlmodelc/coremldata.bin"
+sha256 = "70628bd4fd25fb554cc0cebc31356723930c885480132bf3ecd1b5dbe71dd0a2"
+bytes = 478
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "encoder.mlmodelc/model.mil"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Encoder_v2.mlmodelc/model.mil"
+sha256 = "abc621390840dd064e6833dc098101706621e47e17119ead904f8c383211dd1d"
+git_blob_sha1 = "af2fb4d2179bdff0eb165993269a8a40eeae6580"
+bytes = 1002653
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "encoder.mlmodelc/weights/weight.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Encoder_v2.mlmodelc/weights/weight.bin"
+sha256 = "8d2c79e15a4545e08fe3a21fe741e42b8bf24329db81de8fdfacd92388ea5a66"
+bytes = 594211328
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "decoder.mlmodelc/analytics/coremldata.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Decoder.mlmodelc/analytics/coremldata.bin"
+sha256 = "4238c4e81ecd0dc94bd7dfbb60f7e2cc824107c1ffe0387b8607b72833dba350"
+bytes = 243
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "decoder.mlmodelc/coremldata.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Decoder.mlmodelc/coremldata.bin"
+sha256 = "18647af085d87bd8f3121c8a9b4d4564c1ede038dab63d295b4e745cf2d7fb99"
+bytes = 554
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "decoder.mlmodelc/metadata.json"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Decoder.mlmodelc/metadata.json"
+sha256 = "a39e93cd8371b8ded92635c7804fcd0590f0d1dd9415c6d19a0484be073077d9"
+git_blob_sha1 = "781350d40ed83511afc3bc31a804e6a543e69d04"
+bytes = 3427
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "decoder.mlmodelc/model.mil"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Decoder.mlmodelc/model.mil"
+sha256 = "ef2a0a281695398a62fde86ac269c68f73d5b578d7ed3b31f2ba91a2d1ea1f35"
+git_blob_sha1 = "95328ba81ca8dceb16c039e62f1a7d447ede43c2"
+bytes = 13110
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "decoder.mlmodelc/weights/weight.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/Decoder.mlmodelc/weights/weight.bin"
+sha256 = "48adf0f0d47c406c8253d4f7fef967436a39da14f5a65e66d5a4b407be355d41"
+bytes = 23604992
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "joint-decision.mlmodelc/analytics/coremldata.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/JointDecisionv3.mlmodelc/analytics/coremldata.bin"
+sha256 = "26def4bf73dd56d29dee21c8ef97cb8969e62f6120ed1adc91e46828e2737b6c"
+bytes = 243
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "joint-decision.mlmodelc/coremldata.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/JointDecisionv3.mlmodelc/coremldata.bin"
+sha256 = "f5fc08b741400f0088492c9e839418b1e18522f19cba28d361dd030c5f398342"
+bytes = 521
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "joint-decision.mlmodelc/metadata.json"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/JointDecisionv3.mlmodelc/metadata.json"
+sha256 = "d9307211b9a37e0f0ac260c7660b1571a3de25841035cfdf9b58fd40425f890f"
+git_blob_sha1 = "0461ef9e55ba8e8ba0d2cb33b6e1a031b0d481d7"
+bytes = 3453
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "joint-decision.mlmodelc/model.mil"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/JointDecisionv3.mlmodelc/model.mil"
+sha256 = "be60732943389a047175111a83f8839f3eb39d4803adafa828a0871b2f39818d"
+git_blob_sha1 = "0a80fde4b1ec61093a03fc0fc3431172db34a4d2"
+bytes = 11775
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "joint-decision.mlmodelc/weights/weight.bin"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/JointDecisionv3.mlmodelc/weights/weight.bin"
+sha256 = "4e0e63d840032f7f07ddb1d64446051166281e5491bf22da8a945c41f6eedb3e"
+bytes = 12642764
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[[parakeet.models]]
+file = "parakeet_vocab.json"
+url = "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml/resolve/7dd20fe6b1797d35f5e3307e8b1732d9a178edfe/parakeet_vocab.json"
+sha256 = "7ec60e05f1b24480736ec0eed40900f4626bce1fa9a60fd700ec7e2a59198735"
+git_blob_sha1 = "c684822ec3b671ebc449c433a7012398d39b8bb0"
+bytes = 151122
+requires = "first_use"
+redistributable = true
+license = "CC-BY-4.0 (model card, read 2026-11-03)"
+dir = "Library/Application Support/Foxline/models/parakeet-v3-coreml"
+
+[wyoming-kokoro]
+voice = "af_heart"
+
+[[wyoming-kokoro.models]]
+file = "kokoro-v1.0.onnx"
+url = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
+sha256 = "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5"
+bytes = 325532387
+license = "Apache-2.0 (hexgrad/Kokoro-82M); the ONNX export by kokoro-onnx (MIT)"
+requires = "optional"
+redistributable = true
+
+[[wyoming-kokoro.models]]
+file = "voices-v1.0.bin"
+url = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+sha256 = "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+bytes = 28214398
+license = "Apache-2.0 (hexgrad/Kokoro-82M voices); packed by kokoro-onnx (MIT)"
+requires = "optional"
+redistributable = true
+
+[xn-ptts-phonon]
+revision = "8f7a37c94a4c58b04c8287300c53f11d2e208eae"
+hardpoint = "xn-ptts"
+requires = "first_use"
+voice = "default-voice"
+
+[[xn-ptts-phonon.models]]
+file = "model.q8.gguf"
+url = "https://huggingface.co/gradium/phonon-31m-en/resolve/8f7a37c94a4c58b04c8287300c53f11d2e208eae/model.q8.gguf"
+sha256 = "a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae"
+bytes = 64512352
+license = "Apache-2.0 (gradium/phonon-31m-en)"
+requires = "first_use"
+redistributable = true
+
+[[xn-ptts-phonon.models]]
+file = "default-voice.safetensors"
+url = "https://huggingface.co/gradium/phonon-31m-en/resolve/8f7a37c94a4c58b04c8287300c53f11d2e208eae/default-voice.safetensors"
+sha256 = "dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a"
+bytes = 256136
+license = "Apache-2.0 (gradium/phonon-31m-en, the stock voice)"
+requires = "first_use"
+redistributable = true
+
+[[xn-ptts-phonon.models]]
+file = "config.json"
+url = "https://huggingface.co/gradium/phonon-31m-en/resolve/8f7a37c94a4c58b04c8287300c53f11d2e208eae/config.json"
+sha256 = "b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85"
+bytes = 4634
+license = "Apache-2.0 (gradium/phonon-31m-en)"
+requires = "first_use"
+redistributable = true
+
+[[xn-ptts-phonon.models]]
+file = "tokenizer.json"
+url = "https://huggingface.co/gradium/phonon-31m-en/resolve/8f7a37c94a4c58b04c8287300c53f11d2e208eae/tokenizer.json"
+sha256 = "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936"
+bytes = 277967
+license = "Apache-2.0 (gradium/phonon-31m-en)"
+requires = "first_use"
+redistributable = true
+
+[lfm3-brain]
+repo = "LiquidAI/LFM3-1.7B-GGUF"
+revision = "cd0c74c575b5c416f3011b5b4c298077f26ca8c2"
+license = "LFM Open License v1.0 (LICENSE read at this commit): free use under a US$10M annual revenue threshold; above it, a commercial licence from Liquid AI"
+requires = "optional"
+redistributable = true
+
+[[lfm3-brain.models]]
+file = "LFM3-1.7B-QAD-Q4_0.gguf"
+url = "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-QAD-Q4_0.gguf"
+sha256 = "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452"
+bytes = 1049615680
+license = "LFM Open License v1.0 (LiquidAI/LFM3-1.7B-GGUF): free use under a US$10M annual revenue threshold; never bundled, fetched from upstream"
+requires = "optional"
+redistributable = true
+
+[narrator]
+served_name = "qwen3.5-0.8b"
+bits = 4
+group_size = 64
+bin_dir = ".local/state/vulpine/bin/narrator-mlx"
+model_dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+reuse_snapshot = ".local/state/vulpine/models/decision/hf/hub/models--Qwen--Qwen3.5-0.8B-Base/snapshots/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
+repo = "Qwen/Qwen3.5-0.8B-Base"
+revision = "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
+license = "Apache-2.0 (model card, read 2026-11-03)"
+requires = "optional"
+redistributable = true
+
+[[narrator.models]]
+file = "config.json"
+url = "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/resolve/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68/config.json"
+sha256 = "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+bytes = 2907
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+
+[[narrator.models]]
+file = "merges.txt"
+url = "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/resolve/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68/merges.txt"
+sha256 = "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+bytes = 3353259
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+
+[[narrator.models]]
+file = "model.safetensors-00001-of-00001.safetensors"
+url = "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/resolve/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68/model.safetensors-00001-of-00001.safetensors"
+sha256 = "c2b1e5a17d9c1e27685d92ed9b382911ebb99955ecd89052d1721241adfbab6c"
+bytes = 1746942600
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+
+[[narrator.models]]
+file = "model.safetensors.index.json"
+url = "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/resolve/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68/model.safetensors.index.json"
+sha256 = "ce9a885efdf27d3664fdef5d512ad365216f1074051ef840c7cd8e5431495d0a"
+bytes = 50900
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+
+[[narrator.models]]
+file = "preprocessor_config.json"
+url = "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/resolve/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68/preprocessor_config.json"
+sha256 = "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+bytes = 390
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+
+[[narrator.models]]
+file = "tokenizer_config.json"
+url = "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/resolve/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68/tokenizer_config.json"
+sha256 = "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de"
+bytes = 16712
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+
+[[narrator.models]]
+file = "tokenizer.json"
+url = "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/resolve/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68/tokenizer.json"
+sha256 = "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927"
+bytes = 12807196
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+
+[[narrator.models]]
+file = "video_preprocessor_config.json"
+url = "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/resolve/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68/video_preprocessor_config.json"
+sha256 = "d039cd7d88b3502a99edd455496b75b44ecf7dd3b3669748bafac37e6cecc085"
+bytes = 386
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+
+[[narrator.models]]
+file = "vocab.json"
+url = "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/resolve/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68/vocab.json"
+sha256 = "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+bytes = 6722759
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (model card, read 2026-11-03)"
+dir = ".local/state/vulpine/models/narrator/qwen3.5-0.8b-base-dc7cdfe"
+
+[cohere-stt]
+socket = ".local/state/vulpine/cohere-stt.sock"
+mode = "clean"
+default_lang = "en"
+repo = "FluidInference/cohere-transcribe-2.0-nano-coreml"
+variant = "q8"
+revision = "e7abe35295a4d6e7cea3d8c81655f7223f10b31f"
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml, base CohereLabs/cohere-transcribe-2.0-nano)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+files = [
+  "cohere_encoder_v3.mlmodelc",
+  "cohere_cross_kv.mlmodelc",
+  "cohere_decoder_cache_external_v5_int8.mlmodelc",
+  "vocab.json",
+  "config.json",
+]
+requires = "optional"
+redistributable = true
+
+[[cohere-stt.models]]
+file = "config.json"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/config.json"
+sha256 = "62ee57b8dc75a56d14b7de4d4cb4f6e0abe57f2cd4cbc3d90165239eec6615b4"
+git_blob_sha1 = "200a3c55220a36e85bf6cfa89b76f64378f7abb5"
+bytes = 627
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "vocab.json"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/vocab.json"
+sha256 = "43439bf10b6818ed8df748a119abd0c8bd8d4d783baf5fa470d3a16903311076"
+git_blob_sha1 = "fc627b9ed1759b38fa65b18ac01be88ef9c35bcc"
+bytes = 322131
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_encoder_v3.mlmodelc/analytics/coremldata.bin"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_encoder_v3.mlmodelc/analytics/coremldata.bin"
+sha256 = "c467108ec9242bedfdc18019cd433fd7af1aeaeee579b1ca7282f7cb78cc0287"
+bytes = 243
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_encoder_v3.mlmodelc/coremldata.bin"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_encoder_v3.mlmodelc/coremldata.bin"
+sha256 = "a8a91233101c67e7cf5b20651960075b78cb84ddfefe5ddcbf2ff364c1505192"
+bytes = 758
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_encoder_v3.mlmodelc/metadata.json"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_encoder_v3.mlmodelc/metadata.json"
+sha256 = "35483b73da322692e7900ed793e8aa8430a89da6bc436f021fee4d32a2e4a5ab"
+git_blob_sha1 = "328abf9517b200afc48fd468287e640dd9cf0700"
+bytes = 3600
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_encoder_v3.mlmodelc/model.mil"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_encoder_v3.mlmodelc/model.mil"
+sha256 = "f3e39a468d1056b3aaab655dc1d4a56fc51052c50f5ca75c647e4e72e7b1461a"
+git_blob_sha1 = "441fb11941de499ccd9363c15f3a47f1fbba28dc"
+bytes = 1276775
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_encoder_v3.mlmodelc/weights/weight.bin"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_encoder_v3.mlmodelc/weights/weight.bin"
+sha256 = "6c7432dab450c7ada136c3b7efaceaac68cbddfba32c0cf664b07e79c8229475"
+bytes = 359977728
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_cross_kv.mlmodelc/analytics/coremldata.bin"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_cross_kv.mlmodelc/analytics/coremldata.bin"
+sha256 = "d0a57fa09e967b8dc6cf4c7eee3f18573851e5fad59f88ec8d9342c87e544393"
+bytes = 243
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_cross_kv.mlmodelc/coremldata.bin"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_cross_kv.mlmodelc/coremldata.bin"
+sha256 = "31d91870cebca71a254aaac74d610a9bfb5255a69e35314b0c4acaf1979fdf56"
+bytes = 708
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_cross_kv.mlmodelc/metadata.json"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_cross_kv.mlmodelc/metadata.json"
+sha256 = "1a6b24a3e0a9061e104950c7cb67f4aba648f8318973b8477b7ed9abc6392bff"
+git_blob_sha1 = "0afe6f5b39fcde525c9ab1150e46d6b6d06eebc6"
+bytes = 4245
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_cross_kv.mlmodelc/model.mil"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_cross_kv.mlmodelc/model.mil"
+sha256 = "3da561cffc85ae35d080fd3183a937de2d68f98b15a1b5904d47cc5bb928ed9f"
+git_blob_sha1 = "048e9b6f6ce3a8181d11c75cf76d18667453eb7c"
+bytes = 22127
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_cross_kv.mlmodelc/weights/weight.bin"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_cross_kv.mlmodelc/weights/weight.bin"
+sha256 = "9bb78b81803bcbf2e4d194dfebf2e84a96359fc56d94404bab3a80b661d328d7"
+bytes = 16781184
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_decoder_cache_external_v5_int8.mlmodelc/analytics/coremldata.bin"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_decoder_cache_external_v5_int8.mlmodelc/analytics/coremldata.bin"
+sha256 = "d2db31cba9f1bce69328b494634b0e600c0d3edd6839821d4a143357711fafd3"
+bytes = 243
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_decoder_cache_external_v5_int8.mlmodelc/coremldata.bin"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_decoder_cache_external_v5_int8.mlmodelc/coremldata.bin"
+sha256 = "a9135d4ea66cc3b0458b91426fd82e574e973ce25ffeb974c14db90043fe8725"
+bytes = 1351
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_decoder_cache_external_v5_int8.mlmodelc/metadata.json"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_decoder_cache_external_v5_int8.mlmodelc/metadata.json"
+sha256 = "2b476dae224f26b5ce2b997e81d6426283435165667e347132ac453c19870395"
+git_blob_sha1 = "07e772d3e8710a6390eb7223be73392dd10fe5ef"
+bytes = 11006
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_decoder_cache_external_v5_int8.mlmodelc/model.mil"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_decoder_cache_external_v5_int8.mlmodelc/model.mil"
+sha256 = "96d840cbd1117078d602cf2b6015b641f9369322c4acd78f0f2d3f693aed0f86"
+git_blob_sha1 = "826d604815072756a17672b18baed1f1efc43571"
+bytes = 186523
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"
+
+[[cohere-stt.models]]
+file = "cohere_decoder_cache_external_v5_int8.mlmodelc/weights/weight.bin"
+url = "https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml/resolve/e7abe35295a4d6e7cea3d8c81655f7223f10b31f/q8/cohere_decoder_cache_external_v5_int8.mlmodelc/weights/weight.bin"
+sha256 = "1151b9245a6a68e1fd2479805e6032943ba20e9903d53ec54442602010cf728b"
+bytes = 75859328
+requires = "optional"
+redistributable = true
+license = "Apache-2.0 (FluidInference/cohere-transcribe-2.0-nano-coreml)"
+dir = ".local/state/vulpine/models/cohere-transcribe-2.0-nano-coreml-q8"

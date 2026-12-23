@@ -4,9 +4,8 @@
 // every `in` line; every `out` line is the window's own act, turned into the log's local event.
 //
 // The fixture is tests/fixtures/conversation.jsonl (moved in from the web frontend, so the wire's
-// tests read nothing outside the wire): synthetic 30-turn plan (
-// native-convo/fixture), copied with the eight lines the Core would refuse or that stood in for a real tool made
-// valid (see that folder's note in docs/frontend-interfaces.md, "The conversation log").
+// tests read nothing outside the wire): a synthetic 30-turn plan, copied with the eight lines the Core would refuse or that stood in for a real tool made
+// valid.
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { PROTOCOL_VERSION } from '@voidfab/vulpine-protocol'

@@ -23,7 +23,7 @@ role: FrontendRole,
  */
 room?: string | null,
 /**
- * /: who owns each speech stage for this client.
+ * Who owns each speech stage for this client.
  * Absent = the gateway owns everything (today's Glyph).
  */
 speech?: SpeechOwnership | null,
@@ -34,13 +34,13 @@ speech?: SpeechOwnership | null,
  */
 features: Array<string>,
 /**
- * (avatar-action.v1): the names the rig can draw, per
+ * The names the rig can draw, per
  * verb. Absent = verbs are checked by name only; a present list is
  * closed (the gateway refuses any other argument `unknown_argument`).
  */
 avatar_vocabulary?: AvatarVocabulary | null,
 /**
- * (answer-card.v1 addendum, 2026-10-14): the render
+ * The render
  * component kinds this frontend can draw (`RenderComponentKind` ids,
  * `bar.v1` ...). Absent or empty = none: the gateway sends a `render`
  * event only for a declared kind and drops the rest (`render_dropped`).

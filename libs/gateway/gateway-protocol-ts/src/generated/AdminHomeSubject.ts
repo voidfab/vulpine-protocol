@@ -2,9 +2,9 @@
 import type { AdminDecimalU64 } from "./AdminDecimalU64";
 
 /**
- * /: one vulpine home subject (`kitchen/player`,
+ * One vulpine home subject (`kitchen/player`,
  * `office/light`, `camera-1/car`) as the bridge last saw it. The subject
- * is fox9-owned; what the upstream calls it lives in the adapter's map.
+ * is Vulpine's own; what the upstream calls it lives in the adapter's map.
  */
 export type AdminHomeSubject = { subject: string,
 /**

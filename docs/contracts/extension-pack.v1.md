@@ -2,10 +2,10 @@
 
 - Status: **accepted**, version 1.0. Built:
   - the types, the validator, contract ranges and the record writer, in `crates/extension_pack`;
-  - `vulpine pack check` and `vulpine pack build`, in the vulpine CLI, and the gateway-backed
+  - `vulpine pack check` and `vulpine pack build`, in `crates/vulpine_cli/src/ext_pack_verbs.rs`, and the gateway-backed
     verbs (`list`, `plan`, `install`, `enable`, `disable`, `update`, `rollback`, `remove`, `receipts`), in
-    the vulpine CLI;
-  - the tools index's `packs[]` array, in the vulpine CLI;
+    `crates/vulpine_cli/src/ext_pack_gateway.rs`;
+  - the tools index's `packs[]` array, in `crates/vulpine_cli/src/pack.rs`;
   - the Admin protocol and the gateway's pack manager (the gateway: the registry, receipts,
     the closed steps, the second catalog root), behind `[packs] enabled = false`. Its `verify` step runs this
     validator on a built record from a `local` folder.
@@ -122,8 +122,8 @@ index. A `revoked[]` entry names a pack by its id. The index is signed as tool-p
   `https://github.com/voidfab/vulpine-releases/releases/latest/download/tools-index.v1.json`. The signature is the same
   URL plus `.sig`. A record's `url` must be https on the index's own host (GitHub's release redirect is followed, see
   below); its inline files sit beside it as `<component id>/<path>`.
-- **Who signs.** The index carries the tool-pack.v1 signature, checked against the signers pinned in the app
-  (the vulpine CLI, namespace `vulpine-tools-index`). The URL never decides
+- **Who signs.** The index carries the tool-pack.v1 signature, checked against the signers the gateway's build pins
+  (`crates/vulpine_cli/pins/tools-index.allowed_signers`, a placeholder in this repository; namespace `vulpine-tools-index`). The URL never decides
   trust. CI builds and uploads the index; the signature is the owner's, made on the owner's hardware.
 - **HTTP bounds.** https only. A redirect is followed (at most 3) only to the same host, or from `github.com` to
   `objects.githubusercontent.com` or `release-assets.githubusercontent.com`; any other target refuses. At most 1 MiB per

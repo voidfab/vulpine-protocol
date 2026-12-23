@@ -1,0 +1,57 @@
+[package]
+name = "vulpine-gateway-admin-socket"
+version = "0.1.0"
+description = "The Admin owner-socket rules the gateway and every Admin shell share: the owner and endpoint markers, the socket path, the frame-name rule, the sensitive-text gate, the response bounds and the client transport"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# The dependency rule: no gateway crate, no UI crate. The gateway re-exports every item here, so one definition decides both sides of the socket.
+#
+# Feature `client` (default): the async request transport (tokio). Without it the crate is std, four small crates
+# and libs/gateway/gateway-protocol with its `roots` feature (the XDG roots, re-exported here as `roots`).
+#
+# Feature `bounds` (default, through `client`): `validate_admin_response` and every value
+# bound it reads. The client's `request_admin` runs it, so a shell gets the full response check without the gateway. It adds anyhow, serde, serde_json, time and uuid.
+
+[lib]
+# The library keeps its first name, so `use admin_markers::...` stays what every caller writes.
+name = "admin_markers"
+
+[features]
+default = ["client"]
+bounds = [
+  "dep:serde",
+  "dep:serde_json",
+  "dep:anyhow",
+  "dep:time",
+  "dep:uuid",
+]
+client = ["bounds", "dep:tokio", "dep:libc", "dep:rustix"]
+
+[dependencies]
+anyhow = { version = "1.0", optional = true }
+base64 = "0.22"
+vulpine-protocol = { path = "../gateway-protocol", features = ["roots"] }
+html-escape = "0.2"
+percent-encoding = "2.3"
+# The live-sessions row type (feature `bounds`).
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
+tokio = { version = "1.40", features = ["io-util", "net", "rt", "time"], optional = true }
+# The owner-socket client's ownership checks (an O_NOFOLLOW open, the effective uid).
+libc = { version = "0.2", optional = true }
+rustix = { version = "1", features = ["fs"], optional = true }
+# The pipelines' event times (RFC 3339) and the memo target's v4 owner id.
+time = { version = "0.3", features = ["parsing"], optional = true }
+uuid = { version = "1.10", optional = true }
+vulpine_redact = { path = "../../../crates/vulpine_redact" }
+
+[dev-dependencies]
+tempfile = "3.12"
+tokio = { version = "1.40", features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }
+
+# The root Cargo.toml's [workspace.lints].
+[lints]
+workspace = true

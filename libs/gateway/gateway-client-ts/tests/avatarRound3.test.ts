@@ -8,9 +8,9 @@ import {
   sameAvatarVocabulary,
 } from '../src/presentation';
 
-// (the avatar round 3): the pure pieces of the per-action
-// avatar receipt (NOT DONE), the re-declared vocabulary
-// and the `img_under_pass` decode word (630).
+// The pure pieces of the per-action
+// avatar receipt, the re-declared vocabulary
+// and the `img_under_pass` decode word.
 
 const declared = { actions: ['play_animation', 'clear'], vocabulary: { play_animation: ['idle', 'error'] } };
 

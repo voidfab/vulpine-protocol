@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "vulpine.reach-voice.v1",
   "title": "reach-voice.v1",
-  "description": "The voice layer's own JSON frames on the vulpine/voice/1 control stream (docs/contracts/reach-voice.v1.md): the client's hello, the helper's accept or refusal, media_mode and mic_mark. Every later frame with a top-level \"type\" is protocol 5 (docs/contracts/schema/frontend.v5.schema.json). Hand-written; libs/reach/reach-iroh/tests/contract_schemas.rs holds it to the Rust types. Readers ignore unknown members.",
+  "description": "The voice layer's own JSON frames on the vulpine/voice/1 control stream (docs/contracts/reach-voice.v1.md): the client's hello, the helper's accept or refusal, media_mode and mic_mark. Every later frame with a top-level \"type\" is protocol 5 (docs/contracts/schema/frontend.v5.schema.json). Hand-written, and held to the Rust types by the reach library's tests. Readers ignore unknown members.",
   "x-vulpine": {
     "alpn": "vulpine/voice/1",
     "stability": "public",

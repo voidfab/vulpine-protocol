@@ -28,7 +28,7 @@ impl SplitMix64 {
 }
 
 #[test]
-fn fv110_url_and_route_kind_reject_port_zero_bad_ipv6_and_backslash() {
+fn url_and_route_kind_reject_port_zero_bad_ipv6_and_backslash() {
     for bad in [
         "ws://127.0.0.1:0",
         "wss://example.org:0/ws",
@@ -53,7 +53,7 @@ fn fv110_url_and_route_kind_reject_port_zero_bad_ipv6_and_backslash() {
 }
 
 #[test]
-fn fv110_backoff_never_overflows_with_extreme_durations() {
+fn backoff_never_overflows_with_extreme_durations() {
     let mut rng = SplitMix64::new(0xf110_bacc_0003);
     for _ in 0..100 {
         let initial = Duration::from_millis(rng.next_u64() % 10_000 + 1);
@@ -79,7 +79,7 @@ fn fv110_backoff_never_overflows_with_extreme_durations() {
 }
 
 #[test]
-fn fv110_observe_follow_caps_tracked_replies_and_bytes() {
+fn observe_follow_caps_tracked_replies_and_bytes() {
     let mut follow = ObserveFollow::new(None);
     follow.on_event(&ClientEvent::Server(Box::new(
         ServerEvent::ObserveStarted {
@@ -123,7 +123,7 @@ fn fv110_observe_follow_caps_tracked_replies_and_bytes() {
 }
 
 #[test]
-fn fv110_hardpoint_parse_caps_options_and_reducer_validates_prior_model() {
+fn hardpoint_parse_caps_options_and_reducer_validates_prior_model() {
     let mut options = Vec::new();
     for i in 0..300 {
         options.push(json!({
@@ -161,9 +161,9 @@ fn fv110_hardpoint_parse_caps_options_and_reducer_validates_prior_model() {
 
 #[cfg(unix)]
 #[test]
-fn fv110_owner_store_rejects_hardlink_and_symlink_dir() {
+fn owner_store_rejects_hardlink_and_symlink_dir() {
     use std::os::unix::fs::PermissionsExt as _;
-    let root = std::env::temp_dir().join(format!("fv110-owner-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("test-owner-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let store = OwnerStore::in_state_root(&root, "client-a").unwrap();
     let receipt = ClientOwnerReceipt {

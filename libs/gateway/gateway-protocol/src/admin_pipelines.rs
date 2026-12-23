@@ -1,4 +1,4 @@
-//! (split of lib.rs): the Admin's Pipelines snapshot types, moved out of `lib.rs` unchanged.
+//! The Admin's Pipelines snapshot types, moved out of `lib.rs` unchanged.
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -117,12 +117,12 @@ pub struct AdminPipelineRow {
     pub stalled: Option<u32>,
     /// The route the current stage's fleet host was
     /// dialed by (stage `route`): `lan` or `fallback` and the ssh
-    /// alias. Absent on a local stage, a stage started before, and from
+    /// alias. Absent on a local stage, and from
     /// an older gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub route: Option<AdminPipelineRoute>,
-    /// (`last_event`): the record's newest stage
+    /// The record's newest stage
     /// event, so a stalled stage shows its last movement. Absent on a record
     /// written before events, and from an older gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -137,8 +137,8 @@ pub struct AdminPipelineRow {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub contract: Option<AdminContractCounts>,
-    /// How many evidence lines the newest stage's report carried (
-    /// stage `evidence`, at most 40); never the lines. Absent when no stage
+    /// How many evidence lines the newest stage's report carried (its
+    /// `evidence`, at most 40); never the lines. Absent when no stage
     /// carries evidence, and from an older gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
@@ -156,13 +156,13 @@ pub struct AdminPipelineRow {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub prose_verdicts: Option<u32>,
-    /// (cadence): the call's fallback agent kinds, in order (one
+    /// The call's fallback agent kinds, in order (one
     /// or two of `pi | codex | claude | opencode`). Absent with none, and
     /// from an older gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub fallback_kinds: Option<Vec<String>>,
-    /// (report-now): the minutes a stage at its stall limit with a
+    /// The minutes a stage at its stall limit with a
     /// live pane gets to answer the report-now prompt (0 to 60; 0 = no
     /// prompt). Absent when the record names none (the host default), and
     /// from an older gateway.
@@ -215,7 +215,7 @@ pub struct AdminStageEvent {
     pub kind: String,
     /// When, as the record wrote it (ISO 8601, at most 40 characters).
     pub at: String,
-    /// The event's one line, when it carries one (/// a kept pane, `kept pane w3:p1: last pane of its workspace`), so the
+    /// The event's one line, when it carries one (a kept pane, `kept pane w3:p1: last pane of its workspace`), so the
     /// Admin's last-event line says why a pane is still open. One line of at
     /// most 120 characters, the Admin's prose rule applied. Absent with no
     /// note, and from an older gateway.
@@ -253,14 +253,14 @@ pub struct AdminPipelineStage {
     /// most 120 characters).
     #[serde(default)]
     pub note: Option<String>,
-    /// The agent kind the stage launched with (
-    /// pins `kind` to the one that started): `pi | codex | claude |
+    /// The agent kind the stage launched with
+    /// (the one that started): `pi | codex | claude |
     /// opencode`. Absent on another word, and from an older gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub agent: Option<String>,
-    /// The path the stage's report took (
-    /// `carrier`): `mcp` (the agent called the tool), `stop-hook` (the
+    /// The path the stage's report took
+    /// (`carrier`): `mcp` (the agent called the tool), `stop-hook` (the
     /// harness's Stop hook, a REPORT: line or the fallback), `hook-spool`
     /// (advance read a REPORT: line from the spool). Absent for a pi
     /// report, a stage with no report, and from an older gateway.
@@ -289,7 +289,7 @@ pub struct AdminPipelineStage {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub stall_signal: Option<String>,
-    /// (cadence): the kinds the last start passed over and why
+    /// The kinds the last start passed over and why
     /// (`quota | unavailable`); never the detail. At most three. Absent
     /// when none was, and from an older gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -301,13 +301,13 @@ pub struct AdminPipelineStage {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub fence_refused: Option<u32>,
-    /// (report-now): the one "report now" prompt advance sent this
+    /// The one "report now" prompt advance sent this
     /// start: when, and whether herdr took it. Absent when none went, and
     /// from an older gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub report_now: Option<AdminReportNow>,
-    /// (NOT DONE): `kinds`, the stage's start order (its own
+    /// `kinds`, the stage's start order (its own
     /// kind or per-stage list, then the call's fallbacks): two or three
     /// agent kinds, distinct. Absent with one kind, when any word is outside
     /// the kinds, and from an older gateway. Appended.
@@ -316,7 +316,7 @@ pub struct AdminPipelineStage {
     pub kinds: Option<Vec<String>>,
 }
 
-/// (cadence): one agent kind a stage's start passed over.
+/// One agent kind a stage's start passed over.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[ts(export)]
@@ -328,7 +328,7 @@ pub struct AdminKindSkipped {
     pub why: String,
 }
 
-/// (report-now): the report-now prompt a stage was sent.
+/// The report-now prompt a stage was sent.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[ts(export)]

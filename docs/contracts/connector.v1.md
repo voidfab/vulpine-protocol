@@ -24,11 +24,11 @@ A registered connector says:
 
 The steps are read from the README at build time (`include_str!` and
 `vulpine_onboarding::connectors::guide_steps`). The registry names the README and the headings of the sections that
-walk it (the gateway); the gateway's build script cuts the README to those sections
+walk it; the gateway's build script cuts the README to those sections
 and only the cut is compiled in. A section gives its list items, or its paragraphs when it has no list. An indented
 code block joins the step before it as a code span; emphasis and links read as words. There are at most 10 steps, each cut at a word within 480
 characters. The README is the one source: an edit there reaches both pages at the next build. Every registered guide
-has at least one step and names a file that exists, and every held tool (the gateway)
+has at least one step and names a file that exists, and every held tool
 has a registered connector.
 
 ### Facts and the adapter's status
@@ -87,7 +87,7 @@ the binary (`<name>.sha256`); a binary without that record, or with another pin'
 
 ### Live facts and arrivals
 
-A messaging connector also has an inbound side (the gateway): its
+A messaging connector also has an inbound side: its
 reader answers its unread chats now (`InboundSource`: an opaque key per chat, the spoken name, group, muted, the
 count), the gateway diffs two reads into `message_arrived` and says it through the governor's `message` source when
 `[messages.<service>] announce` is `chosen` or `all` (default `never`). A linked service's row adds the gateway's own

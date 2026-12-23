@@ -1,4 +1,4 @@
-//! (epic): the link matrix from the gateway host's side, a shadow card on the
+//! The link matrix from the gateway host's side, a shadow card on the
 //! Admin's Fleet panel. The gateway runs `fleetctl links --json` beside its other local facts (every minute); each
 //! peer is a fleet label with its state from this side (`ok`, `degraded`, `severed`, `unknown`), the best path that
 //! answered and every path's answer (`reverse`, `lan` by the default route with its egress interface, `lan` bound to
@@ -68,7 +68,7 @@ pub struct AdminLinkMatrix {
 /// `waking` (the first failing census after the gateway host woke from sleep: not counted against the deadline).
 pub const LINK_HEALTHS: [&str; 4] = ["up", "suspect", "down", "waking"];
 
-/// (the helper probe): another fleet host's census answer for a peer the gateway cannot
+/// Another fleet host's census answer for a peer the gateway cannot
 /// reach, so a host that is down is told apart from the gateway's own link to it being severed.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]

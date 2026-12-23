@@ -1,0 +1,14 @@
+schema = "vulpine.tool.v1"
+version = "1.0.0"
+purpose = "A fixture"
+latency_budget_ms = 500
+name = "approval_floor_waived"
+[handler]
+kind = "pi_extension"
+[capabilities]
+set = ["write"]
+[actions.create]
+summary = "keep one note"
+approval = "free"
+approval_reason = "the operator asked for it in the same turn; a confirm would ask twice"
+args.text = { type = "string", max = 200, required = true }

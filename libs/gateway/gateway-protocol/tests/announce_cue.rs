@@ -1,4 +1,4 @@
-//! (docs/contracts/frontend.v5.md "announce_cue"): the textless cue a frontend that asked for it is
+//! See docs/contracts/frontend.v5.md "announce_cue": the textless cue a frontend that asked for it is
 //! sent when an announcement is released for the operator, appended within protocol 5.
 
 use serde_json::json;

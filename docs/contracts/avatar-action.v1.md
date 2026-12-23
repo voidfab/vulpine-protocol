@@ -495,7 +495,7 @@ picture is painted when its tool answers.**
 
 - The gateway offers each spoken segment's start and length to every observer whose hello declared
   `tts_segment_started`, whether or not a rig is adopted.
-- The window's reducer (a gateway crate) shows a reply up to a segment's `text_end` once the
+- The window's reducer shows a reply up to a segment's `text_end` once the
   segment is heard (its start's arrival plus `starts_in_ms`). It paces only after it has seen a start: a reply with no
   start 2,000 ms after its first text is shown whole. What the voice skips is shown 1,500 ms after the last audio
   ends (10,000 ms after the last start when a length never came). A barge-in shows the rest at once.

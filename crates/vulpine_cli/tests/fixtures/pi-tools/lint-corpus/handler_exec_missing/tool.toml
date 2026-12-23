@@ -1,0 +1,12 @@
+schema = "vulpine.tool.v1"
+name = "handler_exec_missing"
+version = "1.0.0"
+purpose = "A fixture"
+latency_budget_ms = 500
+[handler]
+kind = "cli"
+digest = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+timeout_ms = 1000
+[actions.get]
+summary = "x"
+approval = "free"

@@ -1,4 +1,4 @@
-//! (docs/contracts/capture.v1.md): a capture — annotated keyframes, marks, narration and the OCR text
+//! See docs/contracts/capture.v1.md: a capture — annotated keyframes, marks, narration and the OCR text
 //! of each keyframe — as the bundle's manifest (`capture.json`), the attachment a `text_utterance` carries to the
 //! gateway, the summary its `user_transcript` echoes, and the checks and the prompt text every side shares.
 //!
@@ -37,7 +37,7 @@ pub const CAPTURE_MAX_FRAME_PIXELS: u32 = 16_384;
 /// The turn's words when the operator typed and said nothing.
 pub const CAPTURE_DEFAULT_WORDS: &str = "Look at this.";
 
-/// (capture.v1 "Clip transcription"): the gateway's clip transcription door, an `invoke_tool` the gateway
+/// The gateway's clip transcription door, an `invoke_tool` the gateway
 /// answers itself with the authority STT lane (never a brain tool, no `pi_` prefix). A recording's narration goes
 /// here first; a refusal sends the recorder on to Apple's SpeechAnalyzer.
 pub const CLIP_TRANSCRIBE_TOOL: &str = "transcribe_clip";
@@ -67,7 +67,7 @@ pub struct CaptureManifest {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub note: Option<String>,
-    /// (the recorder): which speech-to-text wrote `transcript`, and why any engine before it did not.
+    /// Which speech-to-text wrote `transcript`, and why any engine before it did not.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub transcriber: Option<CaptureTranscriber>,
@@ -271,7 +271,7 @@ impl CaptureSummary {
     }
 }
 
-/// (docs/contracts/capture.v1.md): a session's last capture on its Admin
+/// See docs/contracts/capture.v1.md: a session's last capture on its Admin
 /// row — when, what it held, what reached the brain and how many bytes, or
 /// why it was refused. Never an image, a word or an OCR line.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]

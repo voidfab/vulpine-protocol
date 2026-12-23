@@ -1,8 +1,7 @@
 //! decidectl: vulpine's client for a local typed-decision model on
 //! the decision.v1 wire (`docs/contracts/decision.v1.md`).
 //!
-//! The client's rules (a cascade, a breaker, one deadline, shared in-flight
-//! calls, a reply guard), rule for rule:
+//! The shape is YunusPi's decision client, rule for rule:
 //!
 //! - **A cascade over models.** Entries are asked in order; the next one is
 //!   asked only when this one is *rejected* — the model is refused (`404`, a
@@ -46,6 +45,8 @@
 //!
 //! `Pack` builds the request from the question pack the way the scorer does, so
 //! a live caller asks exactly what a measured run asked.
+//! The cascade, breaker and guard rules are adapted, and changed, from <https://github.com/yunusemrejr/yunuspi>
+//! (Copyright (c) 2026 YunusPi contributors, MIT).
 
 mod breaker;
 mod conformance;
@@ -464,7 +465,7 @@ impl DecideClient {
                             Vec::new(),
                         ),
                     };
-                    // a 404 is "no `/ready` here", not cold.
+                    // A 404 is "no `/ready` here", not cold.
                     let ready = matches!(status, Some(200 | 404));
                     let ready_body: &[u8] = if status == Some(200) { &body } else { &[] };
                     let ready_json = serde_json::from_slice::<serde_json::Value>(ready_body).ok();

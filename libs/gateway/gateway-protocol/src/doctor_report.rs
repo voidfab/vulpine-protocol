@@ -1,8 +1,8 @@
-//! (doctor item): `vulpine-voice-gateway doctor --json` as a typed report, so Vulpine
+//! `vulpine-voice-gateway doctor --json` as a typed report, so Vulpine
 //! Gateway.app's first-run window (admin_core's doctor client) decodes the rows instead of scraping text.
 //!
 //! The JSON the doctor printed before decodes unchanged: `{ok, missing, wrong, note, checks: [{name, status,
-//! detail, fix}]}`. adds fields only: `profile` on the report, and on each row `family` (the group the window
+//! detail, fix}]}`. This type adds fields only: `profile` on the report, and on each row `family` (the group the window
 //! shows it under), `words` (one plain sentence for a person), `action` (a closed set of fixes the app may run without
 //! asking, or `none`) and `depends_on` (the rows that must turn green first). Every added field has a serde default,
 //! so an older doctor's report decodes too.
@@ -158,7 +158,7 @@ pub enum DoctorAction {
     RunFix {
         fix: SafeFix,
     },
-    /// Download these models (section names of: `parakeet`, `tts`, `decision`, ...).
+    /// Download these models (section names of the model pins: `parakeet`, `tts`, `decision`, ...).
     FetchModels {
         ids: Vec<String>,
     },

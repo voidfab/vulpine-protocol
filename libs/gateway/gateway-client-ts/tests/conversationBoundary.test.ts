@@ -7,7 +7,7 @@ import { fixtureLines, replayThroughCore, type FixtureLine, type Stamped } from 
 type JsonValue = string | number | boolean | null | undefined | readonly JsonValue[] | { [key: string]: JsonValue };
 type JsonRecord = Record<string, JsonValue>;
 
-// /: synthetic wire frames through the REAL Core socket queue and normalizers, then
+// Synthetic wire frames through the REAL Core socket queue and normalizers, then
 // the actual conversation reducer. No live Gateway, tools, network, microphone or audio device is involved.
 const bound = fixtureLines().find((line) => line.in?.type === 'session_started')!
 const owner = String(bound.in?.session_id)

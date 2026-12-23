@@ -65,7 +65,7 @@ signed_only?: boolean,
  */
 rule?: string,
 /**
- * / (enrolled gate): the hazard class of a
+ * The hazard class of a
  * signed-only request — `H1` (the lock's unlock), `H2` (a hazard home
  * subject on its on or open verb) or `H3` (an agent permission answer,
  * `pi_herdr_answer` on a permission prompt, read off its rule). Absent for

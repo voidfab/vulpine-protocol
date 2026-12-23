@@ -4,7 +4,7 @@ import type { AdminHomeUndo } from "./AdminHomeUndo";
 import type { OperatorDenial } from "./OperatorDenial";
 
 /**
- * / contract 3: one verb on one home subject, as the
+ * One verb on one home subject, as the
  * adapter's receipt reported it. Subjects, kinds and verbs are vulpine's
  * vocabulary; `before`/`after` are the receipt's state summaries rendered
  * as text ("on, 40%"); the upstream's ids never appear.

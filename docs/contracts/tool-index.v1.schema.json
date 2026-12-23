@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vulpine.tool-index.v1",
+  "title": "tool-index.v1",
+  "description": "The one list of registered tools with each tool's provenance record (docs/contracts/tool-index.v1.md). Readers ignore unknown fields.",
+  "type": "object",
+  "required": [
+    "schema",
+    "written_at",
+    "written_by",
+    "tools"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vulpine.tool-index.v1"
+    },
+    "written_at": {
+      "type": "string",
+      "description": "RFC 3339 UTC"
+    },
+    "written_by": {
+      "type": "string"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provenance"
+      }
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "summary",
+        "kind",
+        "manifest",
+        "manifest_sha256",
+        "origin",
+        "signer",
+        "path",
+        "sha256",
+        "installed_at",
+        "installed_by",
+        "requires",
+        "doors",
+        "invocable",
+        "last_used",
+        "calls_30d"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "version": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "description": "the manifest's handler kind: native, pi_extension, mcp, cli"
+        },
+        "manifest": {
+          "type": "string",
+          "description": "absolute, or relative to the index's folder"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "origin": {
+          "enum": [
+            "bundled",
+            "pack",
+            "local",
+            "adopted"
+          ]
+        },
+        "signer": {
+          "type": "string",
+          "description": "Team ID or index key; none when unsigned"
+        },
+        "path": {
+          "type": "string",
+          "description": "what runs: a cli handler's executable, else the manifest"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "installed_at": {
+          "type": "string",
+          "description": "RFC 3339 UTC"
+        },
+        "installed_by": {
+          "enum": [
+            "admin",
+            "cli",
+            "agent",
+            "installer"
+          ]
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "gateway, host:<name>, tcc:<grant>, model:<id>"
+          }
+        },
+        "doors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "gateway",
+              "pi",
+              "cli",
+              "mcp"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "invocable": {
+          "type": "boolean"
+        },
+        "last_used": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calls_30d": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "loadouts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

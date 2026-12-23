@@ -12,7 +12,7 @@ export const DEFAULT_TTS_ENGINES = ['kokoro-edge', 'browser-tts'] as const;
 export const DEFAULT_SAMPLE_RATES = [16000, 24000] as const;
 export const DEFAULT_CODECS = ['pcm16', 'opus'] as const;
 export const DEFAULT_MIN_BATTERY_PCT = 20.0;
-export const TURN_AUTHORITY_INVARIANT_MSG = 'gateway retains turn authority per ';
+export const TURN_AUTHORITY_INVARIANT_MSG = 'gateway retains turn authority';
 
 export type TurnAuthority = typeof TURN_AUTHORITY;
 export type ClientKind = (typeof CLIENT_KINDS)[number];

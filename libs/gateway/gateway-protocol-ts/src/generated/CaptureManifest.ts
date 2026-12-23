@@ -10,7 +10,7 @@ import type { CaptureTranscriptLine } from "./CaptureTranscriptLine";
  */
 export type CaptureManifest = { version: number, id: string, created_at_ms: number, duration_ms: number, target: CaptureTarget, keyframes: Array<CaptureKeyframe>, marks: Array<CaptureMark>, transcript: Array<CaptureTranscriptLine>, note?: string | null,
 /**
- * (the recorder): which speech-to-text wrote `transcript`, and why any engine before it did not.
+ * Which speech-to-text wrote `transcript`, and why any engine before it did not.
  */
 transcriber?: CaptureTranscriber | null,
 /**

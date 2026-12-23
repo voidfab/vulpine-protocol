@@ -1,7 +1,6 @@
-// the canonical form of a wire fixture, in TypeScript. The one
-// definition lives in `benchmarks/fixtures/README.md`; Rust
-// (a gateway crate) and Python
-// implement the same rules. No dependency.
+// The canonical form of a wire fixture, in TypeScript: object keys
+// sorted recursively, array order kept, no whitespace, no trailing newline.
+// The Rust hello_fixture test implements the same rules. No dependency.
 
 import { createHash } from "node:crypto";
 

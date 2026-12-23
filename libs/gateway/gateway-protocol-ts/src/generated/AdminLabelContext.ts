@@ -8,7 +8,7 @@
  */
 export type AdminLabelContext = {
 /**
- * The question this turn asks ("Was this meant for fox9?", "vulpine dropped this: was it for fox9?").
+ * The question this turn asks ("Was this meant for Vulpine?", "vulpine dropped this: was it for Vulpine?").
  */
 question: string,
 /**

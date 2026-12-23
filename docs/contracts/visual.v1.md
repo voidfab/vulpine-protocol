@@ -1,7 +1,6 @@
 # visual.v1 — a script visual: a sandboxed Luau program a frontend runs and draws
 
-- Status: live on protocol 5, additive, version 1.0
-. The kind `visual.v1` and its body
+- Status: live on protocol 5, additive, version 1.0. The kind `visual.v1` and its body
   `VisualSpec` are in the protocol crate. The brain sends a visual with `pi_show_visual`. The gateway dry-runs every
   script before relay. The conversation window (a frontend) runs and draws it.
 - Scope: the visual response channel's second tier, beside [`panel-card.v1`](panel-card.v1.md). card.v1 stays the
@@ -64,7 +63,7 @@ an error**, never a guess. The Bounds table below holds every bound. Every pictu
 | `ui.toggle` | `label`, `value`, `on_change(on)` |
 | `ui.slider` | `label`, `value`, `min`, `max`, `step`, `unit`, `on_change(value)` |
 | `ui.button` | `label`, `primary`, `on_click()` |
-| `ui.canvas` | `label`, `height`, `draw(g, w, h, t)`, `animate`, `on_click(x, y)`; `g:line`, `g:rect`, `g:circle`, `g:polyline`, `g:polygon`, `g:text`, `g.pointer` |
+| `ui.canvas` | `label`, `height`, `draw(g, w, h, t)`, `animate`, `beats`, `on_click(x, y)`; `g:line`, `g:rect`, `g:circle`, `g:polyline`, `g:polygon`, `g:text`, `g.pointer` |
 | `ui.scene` | `label`, `height`, `draw(s, t)`, `orbit`, `spin`, `camera { yaw, pitch, zoom }`, `animate`; `s:box`, `s:sphere`, `s:cylinder`, `s:line`, `s:grid` |
 | `ui.shader` | `label`, `height`, `code` (a Shadertoy `mainImage`, ≤ 6 KiB), `inputs { name = number }` (≤ 16), `animate`, `buffers { a..d = { code, channels } }`, `channels` (≤ 4 buffer names) |
 
@@ -144,6 +143,7 @@ value past a bound is refused with its line, except where a row says clamped.
 | `ui.canvas` | `height` | 40..640 pt (default 200) |
 | `ui.canvas` | `draw` | function(g, w, h, t), required |
 | `ui.canvas` | `animate` | true or false |
+| `ui.canvas` | `beats` | optional 1..32 {say, marks} pairs, one spoken line (1..256 characters) and its positive integer command count; cover the drawing exactly, at most 2000 commands, no animate or on_click |
 | `ui.canvas` | `on_click` | function(x, y) |
 | `ui.shader` | `label` | 1..60 characters, required |
 | `ui.shader` | `height` | 40..640 pt (default 240) |
@@ -266,9 +266,18 @@ void mainImage(out vec4 c, in vec2 p) {
 
 Not supported: textures, sound and the keyboard as channels, glTF models, a scene whose `draw` runs every frame.
 
+### Timing a drawing to speech
+
+On a static canvas, `beats = {{say = "Air enters.", marks = 2}, {say = "The valve closes.", marks = 1}}`
+assigns the first two draw commands to the first sentence and the third to the second. Write each `say`
+exactly as it appears in the reply. Keep the bottom 14% clear for the current caption. Keep the number
+and order of commands the same at every width: both the dry run and the viewer check the counts.
+The score neither requests speech nor supplies a clock. Without a matching playback position the
+viewer can draw the complete canvas. Keep the label and the spoken explanation meaningful on their own.
+
 ## The sandbox
 
-a gateway crate runs every script, on the gateway and on every frontend, with the same rules:
+The gateway's script crate runs every script, on the gateway and on every frontend, with the same rules:
 
 - **No I/O.** Luau with the table, string, math, utf8 and bit32 libraries only. There is no `require`, `loadstring`,
   `getfenv`/`setfenv`, `collectgarbage`, coroutines or debug library. Globals are read-only (Luau's sandbox) and
@@ -330,7 +339,7 @@ says to send a card.v1 instead.
 
 The session's observers are offered the visual whole even when the session's own frontend got its card
 (`RenderSend::observed`). An observer that did not declare `visual.v1` is sent the card (`ws::observe::observer_frame`).
-The panel kit (packages/vulpine-voice-ui-state) draws a `visual.v1` frame as its card if one arrives. It never declares
+The web panel kit draws a `visual.v1` frame as its card if one arrives. It never declares
 the kind (`KIT_UNDECLARED_FRAMES`), so the gateway never counts a card as a drawn visual.
 
 ## Drawing it (the conversation window)
@@ -338,7 +347,7 @@ the kind (`KIT_UNDECLARED_FRAMES`), so the gateway never counts a card as a draw
 - The tree in the card's look (the gateway's Admin crates): stacks, text, stats and tables natively, a chart as
   card.v1's chart block, controls as labeled chips (a slider steps), a canvas painted from its commands with its words
   as text. Every node is labeled.
-- **Off the main thread** (`src/visual_run.rs`). Each visual's script runs on its own thread. The window waits 12 ms
+- **Off the main thread**. Each visual's script runs on its own thread. The window waits 12 ms
   for a load or a control; a script answers in about 1 ms. A later answer draws the card with "running the script…".
   The window keeps drawing and asks again each frame, until the answer or its deadline ("stopped: time budget"). A
   canvas or scene draw waits up to its 60 ms budget plus the grace.

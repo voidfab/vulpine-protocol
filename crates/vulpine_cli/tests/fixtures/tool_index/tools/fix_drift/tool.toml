@@ -1,0 +1,15 @@
+# The tool-index.v1 fixture: the index records a sha256 this file does not have, so every reader
+# marks it unavailable (sha256_mismatch).
+schema = "vulpine.tool.v1"
+name = "fix_drift"
+version = "1.0.0"
+purpose = "Read the fixture's drifted thing"
+latency_budget_ms = 800
+
+[handler]
+kind = "pi_extension"
+
+[actions.get]
+summary = "one thing"
+approval = "free"
+args.id = { type = "string", min = 1, max = 40, required = true }

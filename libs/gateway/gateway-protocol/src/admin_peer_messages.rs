@@ -86,7 +86,7 @@ pub enum AdminPeerMessagesOp {
         a: String,
         b: String,
     },
-    /// /: vulpine sends a typed line or short voice note to the device bound to `to`, as `fox9`.
+    /// Vulpine sends a typed line or short voice note to the device bound to `to`, as the gateway.
     /// Exactly one of `text` or `voice` must be set.
     Send {
         to: String,
@@ -101,7 +101,7 @@ pub enum AdminPeerMessagesOp {
     Inbox,
 }
 
-/// A short voice note sent as `fox9` over the Admin socket (the caps:
+/// A short voice note sent as the gateway over the Admin socket (the caps:
 /// little-endian 16-bit mono PCM at 16/24/48 kHz, standard base64, <= 30 s, <= 1 MiB).
 #[derive(Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]

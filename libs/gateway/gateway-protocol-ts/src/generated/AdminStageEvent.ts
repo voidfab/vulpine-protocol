@@ -13,7 +13,7 @@ kind: string,
  */
 at: string,
 /**
- * The event's one line, when it carries one (/// a kept pane, `kept pane w3:p1: last pane of its workspace`), so the
+ * The event's one line, when it carries one (a kept pane, `kept pane w3:p1: last pane of its workspace`), so the
  * Admin's last-event line says why a pane is still open. One line of at
  * most 120 characters, the Admin's prose rule applied. Absent with no
  * note, and from an older gateway.

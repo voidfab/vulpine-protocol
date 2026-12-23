@@ -26,7 +26,7 @@ pub struct AdminLinkHealth {
     pub observe_skipped: u64,
 }
 
-/// /: named RFC 6455 private-range (44xx/4500) close codes the
+/// Named RFC 6455 private-range (44xx/4500) close codes the
 /// gateway sends when ending a frontend link, plus their classification into
 /// retryable vs fatal stand-down reasons (matching `libs/gateway/gateway-client-ts/src/closePolicy.ts`).
 pub mod link_close {

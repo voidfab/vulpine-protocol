@@ -41,7 +41,7 @@ path?: string,
  */
 rule?: string,
 /**
- * /: as [`AdminApprovalPending::hazard_class`], kept on the
+ * As [`AdminApprovalPending::hazard_class`], kept on the
  * decided row.
  */
 hazard_class?: string,

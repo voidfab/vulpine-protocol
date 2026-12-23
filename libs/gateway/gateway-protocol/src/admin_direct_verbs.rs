@@ -1,7 +1,7 @@
 //! The
 //! gateway's closed verbs as a list. A direct verb is a sentence the gateway runs itself with no brain turn ("sitrep",
 //! "say that again", "I wasn't talking to you"). Each row is one verb from the gateway's catalog
-//! (the gateway, bound to the grammar by its tests): what it does, phrases that run it,
+//! What it does, phrases that run it,
 //! whether it is on now, and how often it ran (the usage ledger's 30 days). The Admin's Tools section shows the rows;
 //! Vigil gets the same rows once at bind (`ServerEvent::DirectVerbs`, the `direct_verbs` hello feature).
 //!

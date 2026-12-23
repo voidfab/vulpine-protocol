@@ -164,7 +164,7 @@ test('reach keeps closed words and a fleet label, never an address', () => {
   // an unknown via or a bad rtt is dropped, the route kept
   expect(clientReach({ route: 'lan', via: 'teleport', rtt_ms: -3 })).toEqual({ route: 'lan' });
   // a label that is an address, a key or a mail is dropped
-  for (const from of ['10.20.0.64', 'someone@laptop', 'fe80::1', 'a'.repeat(33), 'ws://mini:8780']) {
+  for (const from of ['10.20.0.64', 'someone@laptop', 'fe80::1', 'a'.repeat(33), 'ws://host:8780']) {
     expect(clientReach({ route: 'iroh', from })).toEqual({ route: 'iroh' });
   }
   // the relay's tcp route and a row named by a known word pass

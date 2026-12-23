@@ -17,7 +17,7 @@ function adminRow(report: RigReport): AdminAvatarRig {
 describe('the one rig line (891)', () => {
   const thinking: RigReport = { kind: 'clip', manifestId: 'vulpi v4', state: 'thinking', decode: 'snapshots', decodeMs: 569, heldBytes: 4_900_000, scalePct: 25 };
 
-  test('BK5\'s five reports: the line a skin\'s report reads is the Admin row\'s line, word for word', () => {
+  test('five reports: the line a skin\'s report reads is the Admin row\'s line, word for word', () => {
     const cases: [RigReport, string][] = [
       [thinking, 'rig: vulpi v4 · clip · thinking · snapshots decoded in 569 ms · 4.9 MB held at 25%'],
       [{ kind: 'clip', manifestId: 'vulpi v4', state: 'idle', decode: 'img_under_pass', decodeMs: 12 }, 'rig: vulpi v4 · clip · idle · img under the pass (frames decoding)'],

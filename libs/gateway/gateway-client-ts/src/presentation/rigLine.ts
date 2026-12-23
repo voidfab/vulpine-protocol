@@ -34,7 +34,7 @@ export const RIG_DECODE_WORDS: Readonly<Record<string, string>> = {
 /** The decode paths that are not a frame decoder: the line prints no decode time for them. */
 const NOT_A_DECODER: readonly string[] = ['img', 'still', 'img_under_pass', 'table', 'text'];
 
-/**: the decoded frames' memory — "4.9 MB held at 25%" — the reliable number (the process's growth is noisy); null without a reading. */
+/** The decoded frames' memory — "4.9 MB held at 25%" — the reliable number (the process's growth is noisy); null without a reading. */
 export function rigMemory(heldBytes: unknown, scalePct: unknown): string | null {
   if (typeof heldBytes !== 'number' || !Number.isSafeInteger(heldBytes) || heldBytes <= 0) return null;
   const mb = heldBytes / 1_000_000;

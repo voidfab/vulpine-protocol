@@ -1,0 +1,12 @@
+schema = "vulpine.tool.v1"
+version = "1.0.0"
+purpose = "A fixture"
+latency_budget_ms = 500
+name = "error_code_invalid"
+[handler]
+kind = "pi_extension"
+[errors]
+codes = ["Not-Found"]
+[actions.get]
+summary = "x"
+approval = "free"

@@ -1,0 +1,13 @@
+# The tool-index.v1 fixture: a pi_extension tool whose recorded hashes match the disk.
+schema = "vulpine.tool.v1"
+name = "fix_ok"
+version = "1.0.0"
+purpose = "List the fixture's things"
+latency_budget_ms = 800
+
+[handler]
+kind = "pi_extension"
+
+[actions.list]
+summary = "every thing"
+approval = "free"

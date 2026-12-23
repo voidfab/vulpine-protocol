@@ -1,7 +1,7 @@
 import type { ClientControl, ClientOwnerReceipt } from '@voidfab/vulpine-protocol';
 import { hasUnsafeControlOrInvisible } from '#textBoundary';
 
-/** (NOT DONE): the gateway's bound on an observer's
+/** The gateway's bound on an observer's
  * answer (the gateway, MAX_OBSERVED_ANSWER_CHARS),
  * counted in characters as the gateway counts them. Exported for a skin's
  * own refusal (the TUI's `/answer`). */

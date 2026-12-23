@@ -15,7 +15,7 @@
 
 | what | rule |
 |---|---|
-| socket | a Unix socket at `<state>/admin/<socket_name>` (default `admin.sock`, under the vulpine state root; the gateway's Admin crates). Off by default: `[admin] enabled`. |
+| socket | a Unix socket at `<state>/admin/<socket_name>` (default `admin.sock`, under the vulpine state root; `libs/gateway/gateway-admin-socket/src/socket.rs`). Off by default: `[admin] enabled`. |
 | authority | the Admin directory is mode `0700`, and two `0600` marker files sit beside the socket: `.fox9-admin-owner` (exactly `fox9-admin-socket-v1` and a newline) and `.fox9-admin-endpoint` (the socket's basename). The gateway refuses to start the endpoint when either is missing or wrong, and never creates them (admin, "Authority and transport"). |
 | request | one `AdminRequest` as JSON plus a newline, then the client closes its write half. |
 | answer | one `AdminResponse` as JSON, read to end of stream, at most 256 KiB (`MAX_ADMIN_RESPONSE_BYTES`), within 30 s (`ADMIN_IO_TIMEOUT`). A client checks it with `admin_markers::bounds::validate_admin_response` before it shows anything. |

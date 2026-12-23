@@ -112,7 +112,7 @@ export function doorSupport(scope: typeof globalThis = globalThis): string[] {
   return missing;
 }
 
-/**: the passkey a browser was paired with. Public values only; the private key never leaves its authenticator. */
+/** The passkey a browser was paired with. Public values only; the private key never leaves its authenticator. */
 interface DoorPasskey {
   credentialId: Bytes;
   /** The passkey's public key, an uncompressed P-256 point. The gateway's row is named by its SHA-256. */
@@ -129,9 +129,9 @@ export interface DoorRecord {
   hosts: string[];
   /** The UDP port of the gateway's WebRTC door, when it serves one. */
   rtcPort: number | null;
-  /**: the passkey this browser proves, when it was paired with one; null when its own key is paired. */
+  /** The passkey this browser proves, when it was paired with one; null when its own key is paired. */
   passkey: DoorPasskey | null;
-  /**: the relay door the gateway named, dialed when its own addresses do not answer. */
+  /** The relay door the gateway named, dialed when its own addresses do not answer. */
   relay: DoorRelay | null;
 }
 
@@ -144,13 +144,13 @@ const DB = 'vulpine-reach-door';
 const STORE = 'door';
 const ED25519 = { name: 'Ed25519' } as const;
 const HELLO_TIMEOUT_MS = 5_000;
-/**: how long a person is given to confirm a passkey prompt; the helper's doors wait as long for the answer. */
+/** How long a person is given to confirm a passkey prompt; the helper's doors wait as long for the answer. */
 const PERSON_WAIT_MS = 60_000;
 /** How long one WebRTC dial is given to open its channels. */
 const RTC_WAIT_MS = 5_000;
 /** How long WebTransport is given to answer before the WebRTC door is dialed beside it. */
 const RTC_STAGGER_MS = 250;
-/**: how long the gateway's own addresses are given to answer before the relay door is dialed beside them. */
+/** How long the gateway's own addresses are given to answer before the relay door is dialed beside them. */
 const RELAY_STAGGER_MS = 500;
 const VOICE_HELLO_TIMEOUT_MS = 15_000;
 
@@ -244,7 +244,7 @@ async function keep(name: 'keys' | 'record' | 'way', value: CryptoKeyPair | Door
   }
 }
 
-/**: the way that won last, when one is kept whole. The dial has just read its key from the same store. */
+/** The way that won last, when one is kept whole. The dial has just read its key from the same store. */
 async function keptWay(): Promise<DoorWay | null> {
   const db = await database();
   try {
@@ -376,7 +376,7 @@ function encodeAssertionResponse(passkey: DoorPasskey, got: Credential | null): 
   return proof;
 }
 
-/**: the passkey's assertion for one hello's statement. The person confirms it; refused `passkey-canceled`. */
+/** The passkey's assertion for one hello's statement. The person confirms it; refused `passkey-canceled`. */
 async function assertion(passkey: DoorPasskey, statement: Bytes, signal?: AbortSignal): Promise<Bytes> {
   checkAborted(signal);
   const got = await requestAssertionCredential(passkey, statement, signal);
@@ -569,7 +569,7 @@ interface Dialed {
   transport: DoorTransport;
   pins: readonly Bytes[];
   via: DoorVia;
-  /**: the connection goes through the relay door. */
+  /** The connection goes through the relay door. */
   relayed: boolean;
   /** The one host that answered (what a browser may remember). */
   host: string;
@@ -1261,7 +1261,7 @@ export async function takeDoorLink(fragment: string, options: DoorOptions = {}):
   return record;
 }
 
-/**: whether `fragment` is a link whose invitation is for a passkey, so a page asks before it takes it. */
+/** Whether `fragment` is a link whose invitation is for a passkey, so a page asks before it takes it. */
 export function doorLinkAsksPasskey(fragment: string): boolean {
   const link = parseDoorLink(fragment);
   return link !== null && link.passkey !== null;
@@ -1417,7 +1417,7 @@ export class DoorVoice {
     readonly accept: VoiceAccept,
     /** Which door this session came in by. */
     readonly via: DoorVia,
-    /**: the session goes through the relay door. */
+    /** The session goes through the relay door. */
     readonly relayed: boolean,
   ) {
     this.replyEpoch = accept.epoch;

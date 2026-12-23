@@ -77,7 +77,7 @@ describe('estimatePitch', () => {
     const start = performance.now()
     for (let i = 0; i < runs; i += 1) estimatePitch(frame, 48_000)
     const each = (performance.now() - start) / runs
-    // measured 2026-11-20 on a build host: 0.05 ms at 48 kHz, 0.08 ms at 24 kHz; the bound leaves room for a busy CI host
+    // measured 2026-11-20: 0.05 ms at 48 kHz, 0.08 ms at 24 kHz; the bound leaves room for a busy CI host
     expect(each).toBeLessThan(1)
   })
 })

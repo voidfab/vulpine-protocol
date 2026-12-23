@@ -4,7 +4,7 @@ import { voiceEventDiagnosticData } from '../src/index';
 import { initialToolActivity, reduceToolActivity } from '../src/presentation';
 import { createBoundClient, flushHarnessTick, installHarnessGlobals, restoreHarnessGlobals } from './clientHarness';
 
-// (the eighth ten, row 2): the gateway answers a cancelled or
+// The gateway answers a cancelled or
 // superseded page fetch with a typed error naming the fetch's request id, and
 // a `stop` that found no open read with an inactive progress echoing the
 // stop's. These are the EXACT wire shapes the gateway lane sends; the

@@ -1,4 +1,4 @@
-//! (docs/contracts/capture.v1.md): the manifest round-trips in its closed shape, the attachment rides
+//! See docs/contracts/capture.v1.md: the manifest round-trips in its closed shape, the attachment rides
 //! `text_utterance` only when present, and the image header reader names PNG and JPEG sizes.
 
 use super::*;

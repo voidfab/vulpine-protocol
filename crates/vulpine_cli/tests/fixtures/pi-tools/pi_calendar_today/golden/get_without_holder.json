@@ -1,0 +1,1 @@
+{"call": {"action": "get", "args": {"range": "today"}}, "expect": {"ok": false, "error": {"code": "unavailable"}}}

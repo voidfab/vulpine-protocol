@@ -1,0 +1,9 @@
+schema = "vulpine.tool.v1"
+name = "latency_budget_missing"
+version = "1.0.0"
+purpose = "A fixture"
+[handler]
+kind = "pi_extension"
+[actions.get]
+summary = "x"
+approval = "free"

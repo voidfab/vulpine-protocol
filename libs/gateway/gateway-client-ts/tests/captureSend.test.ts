@@ -4,7 +4,7 @@ import type { CaptureAttachment } from '@voidfab/vulpine-protocol';
 import { OFFERED_FIELDS } from '../src/index';
 import { createBoundClient, installHarnessGlobals, restoreHarnessGlobals } from './clientHarness';
 
-// (docs/contracts/capture.v1.md): a capture rides the typed turn as
+// See docs/contracts/capture.v1.md: a capture rides the typed turn as
 // `text_utterance { capture }`, and only to a gateway whose hello offers
 // `capture_attachment` (an older one would drop the member and run the words
 // alone). These fakes are a socket, not a gateway.

@@ -52,7 +52,7 @@ services: Array<AdminFleetService>, listeners: number, herdr_present: boolean, h
  */
 herdr_server: boolean, agents: Array<AdminFleetAgent>,
 /**
- * (b): what the coding CLIs on the host say about their own
+ * What the coding CLIs on the host say about their own
  * quota, from the files they keep (Claude Code's usage cache, Codex's
  * session rollouts). Each row is stamped with when the CLI learned it.
  */

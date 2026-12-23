@@ -3,7 +3,7 @@ import type { AdminDecimalU64 } from "./AdminDecimalU64";
 import type { AdminOperatorFrictionCue } from "./AdminOperatorFrictionCue";
 
 /**
- * (Decision 7): friction records counted from the
+ * Friction records counted from the
  * private `friction-<YYYYMMDD>.jsonl` files beside the receipt (UTC days).
  */
 export type AdminOperatorFriction = {

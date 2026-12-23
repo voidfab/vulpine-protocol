@@ -29,7 +29,7 @@ pub struct UnreachedPolicy {
 }
 
 impl UnreachedPolicy {
-    /// 's numbers: 5 s doubling to 5 min, stop after an hour. The jitter is the crate's default.
+    /// The quiet schedule: 5 s doubling to 5 min, stop after an hour. The jitter is the crate's default.
     pub fn quiet() -> Self {
         Self {
             backoff: BackoffPolicy {

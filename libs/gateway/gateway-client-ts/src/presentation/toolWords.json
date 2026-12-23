@@ -1,5 +1,5 @@
 {
-  "_doc": "The plain words a tool chip shows, one source for every frontend: the Client Core's turn log (turnLog.ts toolLabel) imports it and the freya conversation window (apps/convo-freya) embeds it. A name the map lacks takes its family's word (longest prefix first), else the fallback. Raw tool names never reach the screen.",
+  "_doc": "The plain words a tool chip shows, one source for every frontend: the Client Core's turn log (turnLog.ts toolLabel) imports it and the desktop conversation window embeds it. A name the map lacks takes its family's word (longest prefix first), else the fallback. Raw tool names never reach the screen.",
   "tools": {
     "approval_wait": "waiting for approval",
     "bash": "run a command",

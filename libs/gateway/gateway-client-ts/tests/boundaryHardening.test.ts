@@ -69,11 +69,21 @@ import {
   type PushRegistration,
   type VoiceClientEvent,
 } from '../src/index';
+import {
+  computeReferencePlayoutStamp,
+  findReferenceOwner,
+  mixPlaybackReferenceWindow,
+  type PlaybackHistoryEntry,
+} from '../src/audioPipeline';
+import { MAX_TIMER_DELAY_MS, brainUiEvent, normalizePersonas } from '../src/observedEvents';
 import { observedAnswerControl } from '../src/observedAnswer';
 import {
   avatarReceipt,
   avatarReceiptControl,
   avatarRigLine,
+  deviceAudioReportControl,
+  estimateBands,
+  estimateMouth,
   footprintReportControl,
   initialHerdrAttention,
   initialIdleLife,
@@ -81,6 +91,7 @@ import {
   initialToolActivity,
   initialTurnLog,
   malformedRenderReceipt,
+  mediaRouteReportControl,
   parseRenderFrame,
   readToolActivity,
   reduceHerdrAttention,
@@ -90,11 +101,14 @@ import {
   rigReportControl,
   rigReportLine,
   sameAvatarVocabulary,
+  screenContextReportControl,
   seededRng,
+  sidecarReportControl,
   stepIdleLife,
   stepRigClock,
   toolLabel,
 } from '../src/presentation';
+import { parseStateSnapshotEvent } from '../src/wireBounds';
 import { MicEncoder, OPUS_FRAME_SAMPLES, ReplyDecoder, opusSupport } from '../src/reach/doorOpus';
 import { rememberedFirst, usableWay, type DoorWay } from '../src/reach/doorRemember';
 import {
@@ -1627,5 +1641,268 @@ describe('liveSessions, sessionFacts, and presentation boundary hardening', () =
     } finally {
       Object.defineProperty(globalThis, 'WebSocket', { configurable: true, value: origWs });
     }
+  });
+});
+
+describe('websocket teardown, audio bounds, malformed frames, and sparse/prototype safety', () => {
+  test('VoiceGatewayClient detaches WebSocket handlers on disconnect, restartSession, and retirement', async () => {
+    class MockWs {
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSING = 2;
+      static CLOSED = 3;
+      readyState = MockWs.OPEN;
+      binaryType = 'arraybuffer';
+      onopen: ((ev: Event) => void) | null = null;
+      onmessage: ((ev: MessageEvent) => void) | null = null;
+      onerror: ((ev: Event) => void) | null = null;
+      onclose: ((ev?: CloseEvent) => void) | null = null;
+      sent: string[] = [];
+      closes: Array<[number | undefined, string | undefined]> = [];
+      constructor(public readonly url: string) { sockets.push(this); }
+      send(data: string) { this.sent.push(data); }
+      close(code?: number, reason?: string) {
+        this.closes.push([code, reason]);
+        this.readyState = MockWs.CLOSED;
+      }
+    }
+    const sockets: MockWs[] = [];
+    const origWs = globalThis.WebSocket;
+    Object.defineProperty(globalThis, 'WebSocket', { configurable: true, value: MockWs });
+    try {
+      const client = new VoiceGatewayClient({
+        url: 'ws://127.0.0.1:28780',
+        clientId: 'test-client',
+        agent: 'vulpine',
+        ownerStore: { load: () => null, save: () => {}, clear: () => {} },
+        livenessProbeIdleMs: 0,
+        helloTimeoutMs: 0,
+      });
+      client.connect();
+      const first = sockets[0]!;
+      expect(first.onmessage).not.toBeNull();
+      client.disconnect();
+      expect(first.onopen).toBeNull();
+      expect(first.onmessage).toBeNull();
+      expect(first.onerror).toBeNull();
+      expect(first.onclose).toBeNull();
+
+      client.connect();
+      const second = sockets[1]!;
+      second.onopen?.(new Event('open'));
+      second.onmessage?.(new MessageEvent('message', {
+        data: JSON.stringify({ type: 'hello', protocol_version: 999, binary_audio: true, features: [] }),
+      }));
+      for (let i = 0; i < 8; i += 1) await Promise.resolve();
+      expect(second.onopen).toBeNull();
+      expect(second.onmessage).toBeNull();
+      expect(second.onerror).toBeNull();
+      expect(second.onclose).toBeNull();
+
+      client.dispose();
+    } finally {
+      Object.defineProperty(globalThis, 'WebSocket', { configurable: true, value: origWs });
+    }
+  });
+
+  test('audioPipeline helpers, estimateBands, and estimateMouth fail closed on non-finite and malformed inputs', () => {
+    const validEntry: PlaybackHistoryEntry = {
+      startAt: 0,
+      endAt: 1,
+      sampleRate: 8,
+      samples: new Float32Array([0.5, Number.NaN, Number.POSITIVE_INFINITY, -0.5, 0.25, 0, 0, 0]),
+      turnId: 't1',
+      playbackId: '0',
+      mediaStartSeconds: Number.NaN,
+      chunkIndex: -3,
+    };
+    const badEntry: PlaybackHistoryEntry = {
+      startAt: Number.NaN,
+      endAt: 1,
+      sampleRate: 0,
+      samples: new Float32Array([1, 1]),
+      turnId: 't2',
+      playbackId: '1',
+    };
+    expect(mixPlaybackReferenceWindow([validEntry], 0, 1, 8, -4).length).toBe(0);
+    expect(mixPlaybackReferenceWindow([validEntry], 0, 1, 8, Number.NaN).length).toBe(0);
+    expect(Array.from(mixPlaybackReferenceWindow([validEntry], 0, 1, Number.NaN, 4))).toEqual([0, 0, 0, 0]);
+    const mixed = mixPlaybackReferenceWindow([badEntry, validEntry], 0, 1, 8, 8);
+    expect(Array.from(mixed).every((s) => Number.isFinite(s))).toBe(true);
+    expect(mixed[0]).toBeCloseTo(0.5);
+    expect(mixed[1]).toBe(0);
+    expect(mixed[2]).toBe(0);
+
+    expect(findReferenceOwner([badEntry, validEntry], Number.NaN, true, 0.5)).toBeUndefined();
+    expect(findReferenceOwner([badEntry, validEntry], 0.5, true, -1)).toBeUndefined();
+    expect(findReferenceOwner([badEntry, validEntry], 0.5, true, 0.5)?.turnId).toBe('t1');
+
+    expect(computeReferencePlayoutStamp([validEntry], validEntry, Number.NaN)).toEqual({});
+    expect(computeReferencePlayoutStamp([validEntry], validEntry, 0.5)).toEqual({ playedMs: 500, mediaChunks: 1 });
+
+    expect(estimateBands(new Float32Array(2048), Number.MIN_VALUE)).toBeNull();
+    const mouth = estimateMouth(
+      new Float32Array(128),
+      new Float32Array(64),
+      24_000,
+      /* SAFETY: testing runtime rejection of malformed prior state */ null as never,
+    );
+    expect(mouth.reading.open).toBe(0);
+    expect(Number.isFinite(mouth.state.peak)).toBe(true);
+  });
+
+  test('StreamingAudioPlayer clamps resumeTimeoutMs, clears resume timer on stop, and rejects non-finite buffers', async () => {
+    const timers = new Map<number, number>();
+    let nextId = 1;
+    const origSetTimeout = globalThis.setTimeout;
+    const origClearTimeout = globalThis.clearTimeout;
+    const origAudioContext = globalThis.AudioContext;
+    let resumeCount = 0;
+
+    class MockAudioContext {
+      state: AudioContextState = 'suspended';
+      currentTime = 0;
+      sampleRate = 48_000;
+      destination = {};
+      resume() {
+        resumeCount += 1;
+        return new Promise<void>(() => {});
+      }
+      close() {
+        this.state = 'closed';
+        return Promise.resolve();
+      }
+      createAnalyser() {
+        return {
+          fftSize: 256,
+          frequencyBinCount: 128,
+          smoothingTimeConstant: 0,
+          connect() {},
+          getByteTimeDomainData() {},
+          getFloatTimeDomainData() {},
+          getFloatFrequencyData(buf: Float32Array) { buf.fill(10_000); },
+        };
+      }
+      createBuffer(_ch: number, len: number, sr: number) {
+        const data = new Float32Array(len);
+        return { length: len, sampleRate: sr, duration: len / sr, getChannelData: () => data };
+      }
+      decodeAudioData() {
+        return Promise.resolve({
+          length: 4,
+          sampleRate: 48_000,
+          duration: Number.NaN,
+          getChannelData: () => new Float32Array([Number.NaN, 0.25, Number.POSITIVE_INFINITY, -0.25]),
+        });
+      }
+      createBufferSource() {
+        return { buffer: null, onended: null, connect() {}, start() {}, stop() {} };
+      }
+    }
+
+    Object.defineProperty(globalThis, 'AudioContext', { configurable: true, value: MockAudioContext });
+    Object.defineProperty(globalThis, 'setTimeout', {
+      configurable: true,
+      value: (_fn: () => void, ms?: number) => {
+        const id = nextId;
+        nextId += 1;
+        timers.set(id, ms ?? 0);
+        return id;
+      },
+    });
+    Object.defineProperty(globalThis, 'clearTimeout', {
+      configurable: true,
+      value: (id: number) => { timers.delete(id); },
+    });
+
+    try {
+      const player = new StreamingAudioPlayer({ resumeTimeoutMs: Number.MAX_SAFE_INTEGER });
+      const pending = player.enqueueBase64Wav('AAAA', 't1', '0');
+      for (let i = 0; i < 6; i += 1) await Promise.resolve();
+      expect(resumeCount).toBe(1);
+      expect([...timers.values()]).toEqual([MAX_TIMER_DELAY_MS]);
+      player.stop();
+      await pending;
+      expect(timers.size).toBe(0);
+
+      // Running context: NaN-duration decoded WAV is ignored without poisoning nextPlaybackStartAt; huge dB spectrum stays finite.
+      class RunningMockAudioContext extends MockAudioContext {
+        override state: AudioContextState = 'running';
+      }
+      Object.defineProperty(globalThis, 'AudioContext', { configurable: true, value: RunningMockAudioContext });
+      const player2 = new StreamingAudioPlayer();
+      const scheduled = await player2.enqueueBase64Wav('AAAA', 't2', '0');
+      expect(scheduled).toBeUndefined();
+      const reading = player2.getMouth();
+      expect(Number.isFinite(reading.open)).toBe(true);
+      expect(Number.isFinite(reading.form)).toBe(true);
+      player2.close();
+      player.close();
+    } finally {
+      Object.defineProperty(globalThis, 'AudioContext', { configurable: true, value: origAudioContext });
+      Object.defineProperty(globalThis, 'setTimeout', { configurable: true, value: origSetTimeout });
+      Object.defineProperty(globalThis, 'clearTimeout', { configurable: true, value: origClearTimeout });
+    }
+  });
+
+  test('brainUiEvent, state snapshot, liveSessions, personas, and report builders block prototype and sparse-array pollution', () => {
+    const cleanReq = brainUiEvent({
+      type: 'brain_ui_request',
+      method: 'confirm',
+      title: '\u001b]0;evil\u0007Send \u202ereply?',
+      options: ['\u001b[31myes\u001b[0m', '\u200b', ...Array.from({ length: 40 }, (_, i) => `opt-${i}`)],
+      timeout_ms: Number.MAX_SAFE_INTEGER,
+    });
+    expect(cleanReq).not.toBeNull();
+    if (cleanReq?.type === 'brain_ui_request') {
+      expect(cleanReq.title).toBe('Send reply?');
+      expect(cleanReq.options.length).toBeLessThanOrEqual(32);
+      expect(cleanReq.options[0]).toBe('yes');
+      expect(cleanReq.timeoutMs).toBe(MAX_TIMER_DELAY_MS);
+    }
+    expect(brainUiEvent({ type: 'brain_ui_request', method: 'confirm', title: '\u001b]0;only\u0007\u200b' })).toBeNull();
+
+    // Sparse-array hole must not inherit from Array.prototype[0]
+    Object.defineProperty(Array.prototype, 0, {
+      configurable: true,
+      writable: true,
+      value: {
+        session_id: 'polluted',
+        phase: 'idle',
+        id: 'polluted',
+        display_name: 'Polluted',
+        voices: [],
+        kind: 'radio',
+        text_key: 'polluted',
+        tone: 'info',
+        turn_id: null,
+        ttl_ms: 1000,
+        seq: 1,
+      },
+    });
+    try {
+      const sparse: unknown[] = [];
+      sparse.length = 2;
+      const snap = parseStateSnapshotEvent(
+        { presence: null, chips: sparse, mood_current: null, features: sparse, seq: 1, at_ms: 1 },
+        () => {},
+      );
+      expect(snap?.chips).toEqual([]);
+      expect(snap?.features).toEqual([]);
+      expect(liveSessionsEvent({
+        type: 'live_sessions',
+        sessions: /* SAFETY: testing runtime sparse-array resilience */ sparse as never,
+      }).sessions).toEqual([]);
+      expect(normalizePersonas(sparse)).toEqual([]);
+    } finally {
+      Reflect.deleteProperty(Array.prototype, 0);
+    }
+
+    // Prototype-inherited report payloads are rejected fail-closed.
+    expect(deviceAudioReportControl(Object.create({ class: 'laptop', path: 'builtin' }))).toBeNull();
+    expect(mediaRouteReportControl(Object.create({ route: 'microphone', generation: 1, state: 'active', selection: 'default' }))).toBeNull();
+    expect(sidecarReportControl(Object.create({ name: 'convo', state: 'running', restarts: 0, restartLimit: 2 }))).toBeNull();
+    expect(screenContextReportControl(Object.create({ bundleId: 'com.apple.Safari', category: 'browser', idleS: 5 }))).toBeNull();
+    expect(rigReportControl(Object.create({ kind: 'portrait', state: 'idle' }))).toBeNull();
   });
 });

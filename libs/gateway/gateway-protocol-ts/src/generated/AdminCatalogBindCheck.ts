@@ -2,7 +2,7 @@
 import type { AdminDecimalU64 } from "./AdminDecimalU64";
 
 /**
- * (CAT-02): the gateway re-checks, at every loadout
+ * The gateway re-checks, at every loadout
  * bind, the Catalog packages the session loads against the index beside
  * them, and refuses per its `[catalog] bind_check` mode.
  */

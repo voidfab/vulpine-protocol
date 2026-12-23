@@ -1,11 +1,11 @@
 # tool-pack.v1 — the unit a user downloads: one strict tar.gz, its pack.json, and the signed tools index
 
-- Status: **accepted** with, version 1.0. `vulpine tool pack` builds a pack
-  and `vulpine tool verify` checks one (the vulpine CLI, `pack_verify.rs`, `pack_verbs.rs`,
+- Status: **accepted**, version 1.0. `vulpine tool pack` builds a pack
+  and `vulpine tool verify` checks one (`crates/vulpine_cli/src/pack.rs`, `pack_verify.rs`, `pack_verbs.rs`,
   `ustar.rs`). The gateway's pack manager installs a pack's helper and engine archives, behind `[packs] enabled =
   false` ([extension-pack.v1](extension-pack.v1.md)). The signed first-party index is not published yet.
 - Scope: what a pack holds, how its bytes are checked, and the index that says which packs exist. Who may call an
-  installed tool is tool-index.v1 and its policy file. How a tool answers is tool.v1.
+  installed tool is [tool-index.v1](tool-index.v1.md) and its policy file. How a tool answers is [tool.v1](tool.v1.md).
 
 ## The archive
 
@@ -103,8 +103,8 @@ Unknown keys are refused.
    goldens). Its handler must be `cli`, with `exec` inside the pack and listed with `handler.digest`'s sha256
    (`manifest_mismatch`).
 4. It hashes every file, writes pack.json, and checks it with the same validator verify uses.
-5. It writes the archive to a hidden sibling, reads it back through the verifier's archive layer, and renames it into
-   place.
+5. It writes the archive to a hidden sibling, reads it back through the verifier's archive layer (`archive_invalid`
+   as verify gives it), and renames it into place.
 6. It prints `vulpine.tool-pack.v1`: the archive's name, sha256 and size, the pack.json, and the `index_entry` CI adds
    to the index.
 
@@ -129,13 +129,12 @@ Exit codes: 0 built, 1 refused, 2 I/O, 64 usage.
   `extension-pack.json` record. An older reader ignores it. Its entries and checks are
   [extension-pack.v1](extension-pack.v1.md)'s.
 - **Signing.** `ssh-keygen -Y sign -n vulpine-tools-index -f <key> tools-index.v1.json` writes
-  `tools-index.v1.json.sig`. The key lives on the operator's hardware: a 1Password SSH key behind biometrics, or a
-  YubiKey `sk-ssh-ed25519` key. CI never holds it.
-- **The allowed-signers file.** The app pins it, one line per key:
-  `release-primary@vulpine namespaces="vulpine-tools-index" ssh-ed25519 AAAA…`. The pins are
-  the vulpine CLI, embedded in the CLI: the 1Password key as
-  `release-primary@vulpine` and the YubiKey as `release-backup@vulpine`. `vulpine tool verify` uses them when
-  `--allowed-signers` is not given.
+  `tools-index.v1.json.sig`. The key lives on its owner's hardware (an `ssh-ed25519` or
+  `sk-ssh-ed25519` key). CI never holds it.
+- **The allowed-signers file.** One line per key you trust:
+  `<principal> namespaces="vulpine-tools-index" ssh-ed25519 AAAA…`. `--allowed-signers` names the file; without it
+  `vulpine tool verify` reads the one compiled in, `crates/vulpine_cli/pins/tools-index.allowed_signers`, which pins no
+  key in this repository, so a signed index is refused. A Gateway install's own build pins its publisher's keys.
 - **Verifying.** `/usr/bin/ssh-keygen -Y find-principals` names the signer, then `-Y verify -n vulpine-tools-index -I
   <principal>` checks the bytes. The environment is cleared. The index's bytes are read once and piped in, so the
   bytes verified are the bytes parsed.
@@ -147,15 +146,16 @@ Exit codes: 0 built, 1 refused, 2 I/O, 64 usage.
 
 - **Defaults.** The host's os and arch, and team `JJN98M2477`.
 - **Order.** The checks run in the order below and stop at the first refusal. Later checks read `not_reached`.
-- **Without an index.** Without `--index`, checks 1, 2 and 4 are `skipped` and the report says so. The three index
-  flags go together.
+- **Without an index.** Without `--index`, checks 1, 2 and 4 are `skipped`. The pack is then checked for being whole
+  and well formed, and nothing says who made it: the report's first line reads `verified (no index: not authenticated)`
+  and `authenticated` is false. The three index flags go together.
 - **Exit codes.** 0 verified, 1 refused, 2 the archive does not open, 64 usage.
 
 | # | check | refuses with |
 |---|---|---|
 | 1 | `index_signature` | `index_unreadable`, `index_signature_invalid` (an unlisted key, an edited index, the wrong namespace), `index_invalid` |
 | 2 | `archive_sha256` | `not_in_index`, `archive_sha256_mismatch` (sha256 or size) |
-| 3 | `files` | `archive_invalid`, `pack_json_invalid`, `layout_invalid`, `file_missing`, `file_unlisted`, `file_sha256_mismatch`, `index_mismatch` (pack.json's name, version, kind, os, arch or team is not the entry's) |
+| 3 | `files` | `archive_invalid` (also a file of a darwin pack with the universal Mach-O magic and an architecture count of 0 or of 20 and more), `pack_json_invalid`, `layout_invalid`, `file_missing`, `file_unlisted`, `file_sha256_mismatch`, `index_mismatch` (pack.json's name, version, kind, os, arch or team is not the entry's) |
 | 4 | `revoked` | `revoked`, with the index's reason |
 | 5 | `platform` | `os_mismatch`, `arch_mismatch` (pack.json, or a Mach-O without the host's cpu type, fat files read slice by slice), `gateway_too_old` |
 | 6 | `code_signature` | `team_id_mismatch` (pack.json or codesign's TeamIdentifier), `codesign_failed` (`codesign --verify --strict`), `hardened_runtime_missing`, `scratch_unwritable` |
@@ -164,9 +164,18 @@ Exit codes: 0 built, 1 refused, 2 I/O, 64 usage.
 How the code signature is checked:
 
 - Each Mach-O outside a bundle, and each `.app` bundle holding one, is extracted to a 0700 scratch folder (under
-  the system temp folder) and hashed again against pack.json.
+  the system temp folder) and hashed again against pack.json. It comes with the top-level folder it is in, and nothing
+  else of the pack is unpacked.
+- Before the extraction, a missing `codesign` is refused as `codesign_failed`, and a scratch volume without room for
+  those files and 256 MiB more as `scratch_unwritable`.
 - Codesign then reads exactly the verified bytes. The scratch folder is removed before verify answers.
 - A pack without a Mach-O passes this check on its pack.json alone, and the report says so.
+- The loader runs a universal Mach-O whatever its header counts, so one this verifier cannot read is refused (check 3)
+  and never taken for a file with no code. A Java class file starts with the same bytes and is refused with it: a pack
+  that needs one carries a `.jar`.
+
+`vulpine tool verify` reads at most 8 GiB of unpacked files and refuses more as `archive_invalid`, by the size a file's
+header gives, before it reads that file. This is a limit of the command, not a rule of the archive.
 
 Verify runs nothing from the pack. The golden calls run when the pack is built, and the tool manager reruns them as
 its preflight. The report, `vulpine.tool-verify.v1`, has these fields:
@@ -174,6 +183,8 @@ its preflight. The report, `vulpine.tool-verify.v1`, has these fields:
 - the archive's file name, its sha256 and size;
 - the pack's identity;
 - the signer's principal;
+- `authenticated`: true when a signed index vouches for the archive and no check refused it. `ok` alone says only that
+  no check refused;
 - one line per check, `{check, status, detail}`;
 - `refused {check, reason, detail}`.
 

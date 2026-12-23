@@ -84,7 +84,7 @@ fn a_gateway_below_the_client_floor_is_named_with_the_gateway_app() {
 #[test]
 fn absent_or_unreadable_fields_are_no_floor() {
     let table = floors(&[("glyph", "0.1.4")]);
-    // A hello with no client_version (every client before).
+    // A hello with no client_version (an older client).
     assert_eq!(floor_verdict("0.1.0", &table, None), None);
     // A product the gateway names no floor for.
     let mut phone = glyph("0.0.1", None);

@@ -93,7 +93,7 @@ id = "porch-light"
 kind = "webhook"
 hooks = ">= 1.0, < 2"                      # the contract range it speaks
 boundaries = ["session.end.after"]
-url = "http://127.0.0.1:8123/api/webhook/fox9-listening"
+url = "http://127.0.0.1:8123/api/webhook/vulpine-listening"
 secret_env = "VULPINE_HOOK_PORCH_LIGHT_SECRET"
 deadline_ms = 2000                         # the default; 1 to 10000
 capabilities = ["house"]                   # closed set
@@ -169,14 +169,14 @@ and never an error of the session.
 
 ## The sample
 
-the brain's catalog is a `script` consumer on both live boundaries: `bin/on-event` appends each event line to
+The sample is a `script` consumer on both live boundaries: `bin/on-event` appends each event line to
 `session-log.jsonl` in `VULPINE_HOOK_STATE_DIR`. A loadout turns it on with `"session.start.after" =
 ["admin_receipt", "catalog:session-log"]` and the same for `"session.end.after"`. The Admin's Hook consumers card
 shows its deliveries and switches it off.
 
 ## Compatibility
 
-Versioned under. A minor may add a boundary, a consumer kind, an optional event field or a reason value,
+A minor version may add a boundary, a consumer kind, an optional event field or a reason value,
 and may widen a bound. It never removes or renames a boundary or a field, never changes when a boundary fires, and
 never adds a required field. A deprecated boundary keeps firing for two minor releases or 90 days, whichever is
 longer.

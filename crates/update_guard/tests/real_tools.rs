@@ -154,7 +154,7 @@ fn serve(dir: PathBuf) -> String {
 
 /// A scratch root whose real path is off `/Volumes/`: `hdiutil attach` of an image on an external disk is refused
 /// ("Permission denied") in an ssh session without the removable-volumes grant, which a cargo target on an external
-/// disk (or a lane target symlinked to one, 11-09 sweep on a build host) hit.
+/// disk (or a target folder symlinked to one) hits.
 fn off_volume_scratch() -> PathBuf {
     let candidates = [
         std::env::temp_dir(),

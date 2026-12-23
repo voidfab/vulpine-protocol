@@ -13,9 +13,11 @@
  *   out 0.5–1.25 s after playback ends, dropped at once on a cancel;
  * - reduced motion: everything is zero.
  *
- * Mechanisms after the talking-head vet (2026-09-25): chrome-on-aituber's
- * idleGaze.ts and mochi (MIT, adapted); YUI's timer beats (PolyForm-NC —
- * mechanism only, no code).
+ * The idle gaze is adapted from idleGaze.ts of
+ * https://github.com/shinshin86/chrome-on-aituber
+ * (Copyright (c) 2026 Yuki Shindo, MIT) and changed: a seeded reducer, on a
+ * spring. Ideas only, no code: mochi's slow
+ * breath and sway (MIT).
  */
 
 export type IdleBeat = 'deep_thinking' | 'done' | 'fidget' | null

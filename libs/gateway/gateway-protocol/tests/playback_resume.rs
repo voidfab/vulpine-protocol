@@ -54,7 +54,7 @@ fn the_playback_received_frame_round_trips_and_refuses_a_partial_one() {
 }
 
 /// The wire shapes are insta snapshots, committed under `tests/snapshots/`: a serde change shows as a
-/// snapshot diff to review, never a hand-edited fixture (docs/verification.md, "Snapshot tests").
+/// snapshot diff to review, never a hand-edited fixture.
 #[test]
 fn the_resume_answers_carry_the_cursor_and_a_closed_reason() {
     let resumed = ServerEvent::PlaybackResumed {

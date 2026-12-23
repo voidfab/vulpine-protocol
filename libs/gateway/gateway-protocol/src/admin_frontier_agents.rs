@@ -22,7 +22,7 @@ pub const FRONTIER_CONNECTOR_STATES: [&str; 4] = ["serving", "stale", "not_runni
 /// The scopes a linked agent may hold; `where` (the operator's room in `vulpine_status`) is
 /// granted only when the operator names it.
 pub const FRONTIER_SCOPES: [&str; 6] = ["status", "announce", "show", "ask", "inbox", "where"];
-/// (-1): how a linked agent reaches the connector: `http` (a grant over the web connector),
+/// How a linked agent reaches the connector: `http` (a grant over the web connector),
 /// `stdio` (the operator's `link --local` approval, MCP over ssh), or `both`.
 pub const FRONTIER_TRANSPORTS: [&str; 3] = ["http", "stdio", "both"];
 /// The tools a call count may name (closed set).
@@ -102,11 +102,11 @@ pub struct AdminFrontierAgent {
     pub calls_today: Vec<AdminFrontierToolCalls>,
     pub inbox_depth: u32,
     pub open_asks: Vec<AdminFrontierAsk>,
-    /// (-1): one of `FRONTIER_TRANSPORTS` when it is linked; absent from a connector that predates it.
+    /// One of `FRONTIER_TRANSPORTS` when it is linked; absent from a connector that predates it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub transport: Option<String>,
-    /// (-1): when a stdio session of it last answered a call (the web connector's `served_ms` says nothing
+    /// When a stdio session of it last answered a call (the web connector's `served_ms` says nothing
     /// about an agent linked over ssh).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]

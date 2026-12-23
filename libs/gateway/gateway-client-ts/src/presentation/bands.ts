@@ -70,6 +70,8 @@ function fft(re: Float64Array, im: Float64Array): void {
 /** The 16 band energies (0..1, low band first) of the newest 2048 samples of `frame` at `sampleRate`: zeros when silent, null when the frame is short or the rate is no rate. */
 export function estimateBands(frame: Float32Array, sampleRate: number): Float32Array | null {
   if (!Number.isFinite(sampleRate) || sampleRate <= 0 || frame.length < BAND_WINDOW) return null
+  const binHz = sampleRate / BAND_WINDOW
+  if (!Number.isFinite(binHz) || binHz <= 0) return null
   const from = frame.length - BAND_WINDOW
   let energy = 0
   for (let i = 0; i < BAND_WINDOW; i += 1) {
@@ -90,7 +92,6 @@ export function estimateBands(frame: Float32Array, sampleRate: number): Float32A
   // half amplitude make the power sum 1.5 A^2, divided out below
   const scale = (4 / BAND_WINDOW) ** 2
   const power = (k: number) => (re[k] * re[k] + im[k] * im[k]) * scale
-  const binHz = sampleRate / BAND_WINDOW
   const top = BAND_WINDOW / 2 - 1
   for (let i = 0; i < BAND_COUNT; i += 1) {
     const first = Math.max(1, Math.ceil(bandEdgeHz(i) / binHz))

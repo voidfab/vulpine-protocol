@@ -1,0 +1,27 @@
+# A native tool: the gateway answers it. The answer carries rings_on (where a due alarm rings).
+schema = "vulpine.tool.v1"
+name = "brain_alarm_list"
+version = "2.1.0"
+purpose = "The Gateway's alarm schedule and the last day's alarms"
+tags = ["alarm", "timer", "wake"]
+# One call on the brain's Gateway mutation socket, which keeps the connection up to 35 s.
+latency_budget_ms = 40000
+guide = "guide.md"
+guide_pinned = false
+
+[handler]
+kind = "native"
+
+[capabilities]
+set = ["house"]
+
+# Outcome words and counts only: never a note, an objective, a label, a line, a path or pane text.
+[receipt]
+fields = ["ok", "state", "reason", "legacy_action"]
+
+[errors]
+codes = ["unavailable"]
+
+[actions.list]
+summary = "the scheduled alarms soonest first, the last day's fired and cancelled, and their ids"
+approval = "free"

@@ -1,0 +1,5 @@
+# The allowed-signers file `vulpine tool verify --index --sig` reads when --allowed-signers names no other file.
+# This build pins no signer: the line below is a placeholder, not a key, so a signed index is refused until you name
+# your own file or put your own keys here. Format: ssh-keygen(1), ALLOWED SIGNERS. Public keys only.
+#
+# release@example.com namespaces="vulpine-tools-index" ssh-ed25519 <your public key>

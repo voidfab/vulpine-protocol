@@ -1,4 +1,4 @@
-//! (docs/contracts/frontend.v5.md "laughter"): the room laughed shortly after a reply, appended
+//! See docs/contracts/frontend.v5.md "laughter": the room laughed shortly after a reply, appended
 //! within protocol 5. Numbers and a flag only.
 
 use serde_json::json;

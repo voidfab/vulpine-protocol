@@ -19,11 +19,11 @@ import {
 type JsonValue = string | number | boolean | null | undefined | readonly JsonValue[] | { [key: string]: JsonValue };
 type JsonRecord = Record<string, JsonValue>;
 
-// (ledgers 717 and 720): the Rust `OwnerStore` file format
+// The Rust `OwnerStore` file format
 // read in TypeScript (the TUI's `--observe-owner` reads the Glyph's export
 // with it), and the Core's `offersControl` read the TUI's `/answer` asks
 // before it sends. The fixture is the one the Glyph's Rust
-// export test writes byte for byte (benchmarks/fixtures/README.md).
+// export test writes byte for byte.
 
 const FIXTURE = path.join(import.meta.dir, 'fixtures', 'owner-store-file.v1.json');
 const fixtureText = await readFile(FIXTURE, 'utf8');

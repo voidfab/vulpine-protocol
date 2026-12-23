@@ -23,7 +23,7 @@
  * skipped: the live state shows at once (vulpi v4 has no waking clip, so a
  * bind and leaving sleep show the live state directly).
  *
- * (vulpi v4): roam is the travel pose. A rig with a roam clip
+ * Roam is the travel pose. A rig with a roam clip
  * (`options.roam`) that has stood idle with nothing changing for
  * `roam.afterMs` crosses the stage once: the clock carries the travel (from,
  * to, start, end) on a -1 (left) … 1 (right) axis, the renderer moves the art
@@ -54,7 +54,7 @@ export type RigInput = {
   outcome: 'running' | 'success' | 'error' | null
 }
 
-/**: the travel pose's pacing; absent, the rig never roams. */
+/** The travel pose's pacing; absent, the rig never roams. */
 export type RigRoam = {
   /** Idle with nothing changing this long (since the last change or the last travel), the rig crosses the stage. */
   afterMs: number
@@ -67,11 +67,11 @@ export type RigOptions = {
   oneShotMs: Partial<Record<RigOneShot, number>>
   /** Idle this long → sleeping; 0 never dozes. */
   sleepAfterMs?: number
-  /**: the rig has a roam clip; absent, it never roams. */
+  /** The rig has a roam clip; absent, it never roams. */
   roam?: RigRoam
 }
 
-/**: one crossing on the stage axis (-1 left … 1 right). */
+/** One crossing on the stage axis (-1 left … 1 right). */
 export type RigTravel = { from: number; to: number; startedAt: number; until: number }
 
 export type RigClock = {
@@ -87,11 +87,11 @@ export type RigClock = {
   /** The rig dozed off on its own (not the asleep phase). */
   dozing: boolean
   prior: RigInput | null
-  /**: where the rig rests on the stage axis (-1 left … 1 right; 0 the center). */
+  /** Where the rig rests on the stage axis (-1 left … 1 right; 0 the center). */
   x?: number
-  /**: the crossing under way (state `roam`), or null. */
+  /** The crossing under way (state `roam`), or null. */
   travel?: RigTravel | null
-  /**: when the last travel ended (ms), so the next roam waits its full `afterMs`. */
+  /** When the last travel ended (ms), so the next roam waits its full `afterMs`. */
   travelEndedAt?: number
 }
 
@@ -166,7 +166,7 @@ function travelProgress(travel: RigTravel, nowMs: number): number {
   return span > 0 ? Math.min(1, Math.max(0, (nowMs - travel.startedAt) / span)) : 1
 }
 
-/**: where a travel stands at `nowMs` (linear from `from` to `to`). */
+/** Where a travel stands at `nowMs` (linear from `from` to `to`). */
 function travelX(travel: RigTravel, nowMs: number): number {
   const from = clampAxis(travel.from, 0)
   const to = clampAxis(travel.to, from)
@@ -178,7 +178,7 @@ function validRoam(roam: RigRoam | undefined): RigRoam | null {
   return positiveFinite(roam.afterMs) > 0 && positiveFinite(roam.unitMs) > 0 ? roam : null
 }
 
-/**: when the next roam is due on an idle rig (0: it never roams). */
+/** When the next roam is due on an idle rig (0: it never roams). */
 export function rigRoamDueAt(clock: RigClock, options: Pick<RigOptions, 'roam'>): number {
   const roam = validRoam(options.roam)
   if (!roam) return 0

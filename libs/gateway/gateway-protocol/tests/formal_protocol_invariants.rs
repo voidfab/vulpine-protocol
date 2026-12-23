@@ -31,7 +31,7 @@ impl SplitMix64 {
 }
 
 #[test]
-fn fv110_svg_xss_bypasses_are_rejected_and_inert_svgs_pass() {
+fn svg_xss_bypasses_are_rejected_and_inert_svgs_pass() {
     let valid_svg = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><g><use xlink:href="#g1"/></g></svg>"##;
     assert!(template_svg_ok(valid_svg));
     let valid_xml_svg = format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n{valid_svg}");
@@ -75,7 +75,7 @@ fn fv110_svg_xss_bypasses_are_rejected_and_inert_svgs_pass() {
 }
 
 #[test]
-fn fv110_deep_template_data_count_never_overflows_stack() {
+fn deep_template_data_count_never_overflows_stack() {
     let mut val = json!(42);
     for _ in 0..5_000 {
         val = Value::Array(vec![val]);
@@ -84,7 +84,7 @@ fn fv110_deep_template_data_count_never_overflows_stack() {
 }
 
 #[test]
-fn fv110_capture_jpeg_fuzz_and_bundle_path_sanitization() {
+fn capture_jpeg_fuzz_and_bundle_path_sanitization() {
     let mut rng = SplitMix64::new(0xf110_c4a7_0002);
     for _ in 0..500 {
         let len = rng.usize_below(64);
@@ -132,7 +132,7 @@ fn fv110_capture_jpeg_fuzz_and_bundle_path_sanitization() {
 }
 
 #[test]
-fn fv110_decision_nan_and_probe_gate_invariants() {
+fn decision_nan_and_probe_gate_invariants() {
     let mut probs = BTreeMap::new();
     probs.insert("yes".to_string(), f64::NAN);
     probs.insert("no".to_string(), 0.2);
@@ -184,7 +184,7 @@ fn fv110_decision_nan_and_probe_gate_invariants() {
 }
 
 #[test]
-fn fv110_file_page_reach_pack_chart_and_peer_voice_bounds() {
+fn file_page_reach_pack_chart_and_peer_voice_bounds() {
     let sha = "a".repeat(64);
     let bad_file = FileSpec {
         title: "Report".into(),

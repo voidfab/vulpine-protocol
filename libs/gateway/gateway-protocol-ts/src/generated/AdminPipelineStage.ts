@@ -24,14 +24,14 @@ dispute: string | null,
  */
 note: string | null,
 /**
- * The agent kind the stage launched with (
- * pins `kind` to the one that started): `pi | codex | claude |
+ * The agent kind the stage launched with
+ * (the one that started): `pi | codex | claude |
  * opencode`. Absent on another word, and from an older gateway.
  */
 agent?: string,
 /**
- * The path the stage's report took (
- * `carrier`): `mcp` (the agent called the tool), `stop-hook` (the
+ * The path the stage's report took
+ * (`carrier`): `mcp` (the agent called the tool), `stop-hook` (the
  * harness's Stop hook, a REPORT: line or the fallback), `hook-spool`
  * (advance read a REPORT: line from the spool). Absent for a pi
  * report, a stage with no report, and from an older gateway.
@@ -60,7 +60,7 @@ held_by?: string,
  */
 stall_signal?: string,
 /**
- * (cadence): the kinds the last start passed over and why
+ * The kinds the last start passed over and why
  * (`quota | unavailable`); never the detail. At most three. Absent
  * when none was, and from an older gateway.
  */
@@ -72,13 +72,13 @@ kind_skipped?: Array<AdminKindSkipped>,
  */
 fence_refused?: number,
 /**
- * (report-now): the one "report now" prompt advance sent this
+ * The one "report now" prompt advance sent this
  * start: when, and whether herdr took it. Absent when none went, and
  * from an older gateway.
  */
 report_now?: AdminReportNow,
 /**
- * (NOT DONE): `kinds`, the stage's start order (its own
+ * `kinds`, the stage's start order (its own
  * kind or per-stage list, then the call's fallbacks): two or three
  * agent kinds, distinct. Absent with one kind, when any word is outside
  * the kinds, and from an older gateway. Appended.

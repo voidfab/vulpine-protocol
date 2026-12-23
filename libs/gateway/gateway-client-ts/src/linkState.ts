@@ -1,5 +1,5 @@
 /**
- * (ledgers 862, 863, 884): what the link to the gateway is
+ * What the link to the gateway is
  * doing, as the Client Core says it, for a skin to show ("linked", or
  * "reconnecting · attempt 3, next in 8 s") and to name a connection failure
  * apart from a refusal.
@@ -34,7 +34,7 @@ export type LinkState = {
   scheduledAtMs: number | null;
   /** The last connection failure since the last bind (null: none). */
   reason: LinkFailureReason | null;
-  /**: set while stood down after consecutive refusals, superseded, or fatal protocol mismatch. */
+  /** Set while stood down after consecutive refusals, superseded, or fatal protocol mismatch. */
   refused?: LinkRefusedReason;
 };
 

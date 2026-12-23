@@ -2,7 +2,7 @@
 import type { AdminSetupConnectionFact } from "./AdminSetupConnectionFact";
 
 /**
- * (docs/contracts/connector.v1.md): one connector, a third-party account linked on the gateway's
+ * See docs/contracts/connector.v1.md: one connector, a third-party account linked on the gateway's
  * host (WhatsApp, Gmail, the Dot). It joins the census row with the same `id`, which carries its state, why and
  * next step; this adds what connecting it unlocks, the one action, and the "Show me how" steps read from the README
  * that walks it. The Admin's Setup section and the Glyph's welcome window draw one row per connection, so a
@@ -35,6 +35,6 @@ guide: string,
 steps: Array<string>,
 /**
  * What it does once connected and what its adapter last said, as labeled facts
- * (`Cadence`, `Reads aloud`, `Sources`, `Last fetched`); absent from a gateway before.
+ * (`Cadence`, `Reads aloud`, `Sources`, `Last fetched`); absent from an older gateway.
  */
 facts?: Array<AdminSetupConnectionFact>, };

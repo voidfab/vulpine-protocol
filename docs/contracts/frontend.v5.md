@@ -221,7 +221,7 @@ family with its own contract is linked; that contract is the authority for its f
 
 | `type` | what | gate / contract |
 |---|---|---|
-| `invoke_tool` | run one Brain tool directly, through the loadout's gates | answered `tool_receipt`; tool.v1 |
+| `invoke_tool` | run one Brain tool directly, through the loadout's gates | answered `tool_receipt`; [tool.v1](tool.v1.md) |
 | `frontend_tool_result` | the result of a `frontend_tool_call` | |
 | `herdr_pane_focus_confirmation` | the operator's answer to a pane-focus confirmation | |
 | `herdr_command_confirmation` | the operator's answer to a herdr command confirmation | |
@@ -347,7 +347,7 @@ family with its own contract is linked; that contract is the authority for its f
 
 | `type` | what | gate / contract |
 |---|---|---|
-| `tool_receipt` | the outcome of one `invoke_tool` | tool.v1 |
+| `tool_receipt` | the outcome of one `invoke_tool` | [tool.v1](tool.v1.md) |
 | `frontend_tools_negotiated` | the frontend tools the session admitted | |
 | `frontend_tool_call` | run one frontend tool; answer with `frontend_tool_result` | |
 | `frontend_tool_rejected` | a frontend tool call the gateway refused | |

@@ -1,0 +1,1 @@
+Read the Gateway's alarm schedule: what is scheduled (soonest first) and what fired or was cancelled in the last day, with the exact alarm ids brain_alarm_cancel needs, and rings_on: where a due alarm rings (the frontend, its room, gateway_output = the gateway machine's default output). Use it for "which speaker do alarms use".

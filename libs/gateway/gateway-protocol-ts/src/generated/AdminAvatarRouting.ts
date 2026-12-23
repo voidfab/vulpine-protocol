@@ -6,7 +6,7 @@ import type { AdminMotionPlanState } from "./AdminMotionPlanState";
 import type { AvatarVocabulary } from "./AvatarVocabulary";
 
 /**
- * (avatar-action.v1): one session's avatar routing on its Admin
+ * One session's avatar routing on its Admin
  * row. `routed` and `refused` count since the frontend bound; `last` is the
  * latest action either way.
  */

@@ -22,7 +22,7 @@ describe('shared presentation layer', () => {
 
   test('a blocked pane and a settled job reach the readings', () => {
     let states = reducePlugins(initialPluginStates, session)
-    states = reducePlugins(states, /* SAFETY: test fixture narrows runtime value to asserted type */ { type: 'herdr_agent_lifecycle', continuityId: 'c1', target: 'fox9', paneId: 'p4', status: 'blocked', observerGeneration: 1, observedAtMs: 10, fresh: true, terminal: false } as VoiceClientEvent)
+    states = reducePlugins(states, /* SAFETY: test fixture narrows runtime value to asserted type */ { type: 'herdr_agent_lifecycle', continuityId: 'c1', target: 'home', paneId: 'p4', status: 'blocked', observerGeneration: 1, observedAtMs: 10, fresh: true, terminal: false } as VoiceClientEvent)
     states = reducePlugins(states, /* SAFETY: test fixture narrows runtime value to asserted type */ { type: 'background_work_settled', eventId: 'e1', workId: 'sweep', continuityId: 'c1', state: 'completed', generation: 1, settledAtMs: 20, payloadRetained: false } as VoiceClientEvent)
     const readings = readPlugins(states)
     expect(readings.herdr.count).toBe(1)

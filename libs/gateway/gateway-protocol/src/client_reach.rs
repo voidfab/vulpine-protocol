@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-/// The route words a hello may name (route words; `tcp` since). A relay route listed by a
+/// The route words a hello may name (`REACH_ROUTES`). A relay route listed by a
 /// row's own name is sent under one of these: the row's name when it is one, else the row's kind.
 pub const REACH_ROUTES: &[&str] = &[
     "lan",
@@ -139,7 +139,7 @@ mod tests {
             "10.20.0.64",
             "someone@laptop",
             "fe80::1",
-            "ws://mini:8780",
+            "ws://host:8780",
             &"a".repeat(33),
         ] {
             assert_eq!(

@@ -1,7 +1,7 @@
 //! The span layer for Vulpine's Rust components, on fastrace 0.7.19.
 //!
 //! A span is one guard-bound object: it starts when it is made and ends when it drops, so a stage's start and end
-//! cannot drift apart the way two hand-paired clock reads do . The hot path only pushes onto a
+//! cannot drift apart the way two hand-paired clock reads do. The hot path only pushes onto a
 //! per-thread queue; fastrace's own background thread hands the finished spans to the reporter installed here.
 //!
 //! - [`install`] (an application's `main` calls it once; the gateway does from its `[spans]` section) installs a [`JsonlReporter`]: one row per
@@ -233,7 +233,7 @@ fn closed_device_kind(kind: Option<&str>) -> &'static str {
     match kind {
         Some("puck") => "puck",
         Some("satellite") => "satellite",
-        Some("hub1") => "hub1",
+        Some("mini") => "mini",
         _ => "none",
     }
 }

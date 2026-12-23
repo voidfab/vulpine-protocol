@@ -5,10 +5,11 @@ description = "What a loopback speech-to-text shim shares: the STT worker wire's
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 
 # What every loopback shim shares. The STT worker wire's frames, the loopback-only upstream
 # rule (ws:// and http://), a streaming 24 kHz to 16 kHz resampler, the shared WebSocket carrier behind ShimMapper, and
-# the worker-wire replay client. The Realtime, mynah-asr, and OpenAI-speech shims link it; the gateway does not.
+# the worker-wire replay client.
 
 [lib]
 name = "stt_shim_wire"

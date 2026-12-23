@@ -1,4 +1,4 @@
-//! (plan): gateway ops in the Admin protocol. The Controls page's new presses: restart the
+//! Gateway ops in the Admin protocol. The Controls page's new presses: restart the
 //! gateway, switch a hardpoint's implementation, reconnect the brain or retire a pooled pi, restart a supervised
 //! adapter or reset its backoff; plus the admin relay's `service` frame for Stop and Start (the gateway's launchd label
 //! only), which never travels the gateway's own socket.

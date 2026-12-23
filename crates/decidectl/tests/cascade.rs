@@ -2,7 +2,7 @@
 //! cascade advances only past a rejected model, one deadline covers the whole
 //! cascade, a tripped model is skipped for the cooldown and reopened by ONE
 //! probe, identical in-flight calls share one request, and every skip names
-//! its reason.
+//! its reason. The shape is YunusPi's decision client.
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -679,7 +679,7 @@ fn a_config_refuses_what_it_cannot_speak() {
     );
 }
 
-// the mirror — a named entry asked beside the cascade on the same
+// The mirror — a named entry asked beside the cascade on the same
 // request, so two models answer one turn and the answers pair.
 
 fn names(list: &[&str]) -> Vec<String> {

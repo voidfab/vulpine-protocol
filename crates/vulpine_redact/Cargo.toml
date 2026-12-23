@@ -5,6 +5,7 @@ description = "Secret redaction for text a program writes: provider keys, tokens
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 
 [lib]
 name = "vulpine_redact"

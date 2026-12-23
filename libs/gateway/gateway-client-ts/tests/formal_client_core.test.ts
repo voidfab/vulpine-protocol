@@ -342,7 +342,7 @@ describe('formal client-core property invariants', () => {
     installHarnessGlobals();
     try {
       const { client, socket, events } = await createBoundClient({
-        clientId: 'fv99',
+        clientId: 't99',
         clientOptions: { agent: 'fox' },
         features: [],
         owner: {

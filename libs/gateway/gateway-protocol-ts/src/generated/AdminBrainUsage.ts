@@ -7,7 +7,7 @@ import type { AdminDecimalU64 } from "./AdminDecimalU64";
  * Counts and micro-dollars only; never text. `last_*` is the most recent
  * turn that carried usage, `session_*` the sum since the gateway started.
  * Field names avoid "token": the admin socket sanitizer aliases any key
- * containing it to `redacted-id-N` (measured on v389). All counts are
+ * containing it to `redacted-id-N`. All counts are
  * tokens.
  */
 export type AdminBrainUsage = { turns: AdminDecimalU64, last_at_ms: AdminDecimalU64,

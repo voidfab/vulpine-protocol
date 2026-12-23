@@ -9,7 +9,7 @@ import {
   restoreHarnessGlobals,
 } from './clientHarness';
 
-// /: the optional protocol-5 control
+// The optional protocol-5 control
 // `dictation_hold { state: pressed | released, literal: true }` and the
 // `dictation_partial` frame the gateway streams back while the key is held.
 

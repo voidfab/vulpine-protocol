@@ -43,6 +43,22 @@ export function nonnegativeInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 }
 
+export function collectOwnBounded<T>(
+  raw: unknown,
+  max: number,
+  parse: (item: unknown) => T | null,
+): T[] {
+  if (!Array.isArray(raw)) return [];
+  const limit = Math.min(raw.length, max);
+  const out: T[] = [];
+  for (let i = 0; i < limit; i += 1) {
+    if (!Object.hasOwn(raw, i)) continue;
+    const item = parse(raw[i]);
+    if (item !== null) out.push(item);
+  }
+  return out;
+}
+
 export const MAX_APPROVAL_ID_BYTES = 128;
 const MAX_APPROVAL_NONCE_BYTES = 256;
 const MAX_APPROVAL_SIG_BYTES = 4096;
@@ -622,13 +638,12 @@ export function parseStateSnapshotEvent(
     trace('state_invalid');
     return null;
   }
-  const chips = shape.rawChips
-    .slice(0, MAX_INBOUND_STATE_CHIPS)
-    .map(parseFrontendChip)
-    .filter((chip): chip is StateSnapshot['chips'][number] => chip !== null);
-  const features = shape.rawFeatures
-    .slice(0, MAX_INBOUND_STATE_FEATURES)
-    .filter((f): f is string => isSafePassthroughId(f, 64, 128));
+  const chips = collectOwnBounded(shape.rawChips, MAX_INBOUND_STATE_CHIPS, parseFrontendChip);
+  const features = collectOwnBounded(
+    shape.rawFeatures,
+    MAX_INBOUND_STATE_FEATURES,
+    (f) => (isSafePassthroughId(f, 64, 128) ? f : null),
+  );
   const cleanState: StateSnapshot = {
     // SAFETY: presence verified null or plain object above; callers read partial or full AdminPresenceState.
     presence: shape.presence as StateSnapshot['presence'],

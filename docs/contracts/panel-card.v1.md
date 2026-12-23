@@ -134,6 +134,28 @@ refuse:
   {"label": "host three", "state": "bad", "detail": "not answering"}]}]}}
 ```
 
+### Edge lists
+
+An optional presentation convention, not a new wire kind. For a directed graph, send a single `table.v1` block
+inside `card.v1`. Use **exactly** `Agent flow · from`, `Workflow · from`, `Architecture · from` or
+`Relationship · from` for the first heading and `To` for the second. Each row is one directed connection.
+Keep the finding in `summary`, not just in the geometry. For example:
+
+```json
+{
+  "title": "How the answer gets here",
+  "summary": "Listen feeds Search. Search feeds Reply.",
+  "blocks": [
+    {"type": "table.v1", "columns": ["Agent flow · from", "To"], "rows": [["Listen", "Search"], ["Search", "Reply"]]}
+  ]
+}
+```
+
+Conversation can make these rows explorable. It accepts up to eight distinct labels and ten distinct edges, no
+self-loops. Use 1–22 ASCII letters, digits, spaces, hyphens or underscores per label, with no surrounding spaces.
+There is no Mermaid, URL or action field. If a valid table cannot be projected faithfully, it stays a table.
+Readers that do not implement this convention need no changes.
+
 ## The frame
 
 A card rides the `render` frame, with one optional field appended:
@@ -165,6 +187,19 @@ older gateway ignores the block ids. The gateway then sends a card:
 3. else nowhere: `render_dropped {reason: undeclared}`, as for any kind. Nothing is lost: the reply says the
    summary.
 
+**Timing tables** use existing `table.v1` cells, not a new kind.
+The columns, in order, are `Phase`, `p50`, `p90`, `p50 budget`, `p90 budget`, `Samples`.
+Durations are unsigned whole milliseconds with a ` ms` suffix. A dash `—` replaces an
+unmeasured percentile, never a measured `0 ms`. The last column counts samples for
+that phase, not the whole card. A zero count requires both readings to be absent.
+The entire table must match: a different header, unit or invalid pair leaves the
+ordinary table handling intact. Percentiles across replies do not describe the
+stages of any one reply and must not be added together.
+
+When this is the only block, a text substitute uses the spoken summary rather
+than the number of rows. A table-only client gets a phase per row with both
+percentiles and their budgets labeled in the value. The visual never queues a second utterance.
+
 Downsampling: a `line`, `area` or `step` chart block with no `x` and 121 to 600 values per series is reduced to
 120 by LTTB. The kept positions are chosen on the first series and every series keeps the same ones; `highlight`
 and `forecast_from` move to the kept position at or before theirs. A bar block, or any series with `x`, over 120 is
@@ -173,7 +208,7 @@ refused.
 ### A reply and the replies before it
 
 “Why was that last reply so slow?” concerns **one measured reply**, not the
-percentile report. The gateway keeps the last eleven accepted playback
+percentile table above. The gateway keeps the last eleven accepted playback
 records for the current owner and session when this route is enabled. The
 clock starts at final transcription. Progress speech and acknowledgments
 are not first text. The first audio must belong to the answer's own speech
@@ -193,6 +228,12 @@ block intact. Add only the available earlier totals, newest first. With no
 earlier measurement, change just the summary. The new speech belongs to the
 new turn. There is no patch or executable instruction on the wire.
 
+Conversation draws the earlier totals from oldest to newest, ending with
+the original reply on the right. That pin is not necessarily the maximum.
+The timeline above keeps its own scale. The moving light follows playback
+of the measured phrase only, inside the recorded interval. Neither its position
+nor its brightness contributes data to the finding.
+
 Table-only clients get [these labeled rows](../../benchmarks/fixtures/reply-timing-table.v1.json).
 A text-only card preserves the waits, any prefetch offset and the earlier
 totals. A missing renderer still gets the spoken finding. A lookalike table
@@ -201,6 +242,17 @@ current revision does. Replacement, refusal, dismissal, expiry (120 seconds)
 or loss of the owner ends the reference. A guide request can point to Brain
 prewarm only for a first-text finding and an opted-in native client. It never
 operates the switch.
+
+When the Mac routes a timing card to the Conversation window, a successful
+write of `show` is not a draw. The shell waits for the window's
+local paint ticket for that exact measurement.
+Switching tabs, hiding the window or scrolling the card away retires a
+visible reference. The overlay never duplicates a window receipt.
+
+On the orb, the latest timing card needs a paint of its own revision too.
+It cannot authorize follow-ups behind Operations. The glass pane waits for
+the updated panel texture, not just the panel window’s first layout.
+Closing an older card in the stack does not withdraw the current card.
 
 Routing is off by default. After the actual decision build passes the
 held-out routing evaluation, the
@@ -322,8 +374,13 @@ cards in `benchmarks/fixtures/panel-card.v1/templates/`. The tools send the nati
 ## Which frontends get panels
 
 `pi_show_render` is allowed in the loadouts that any frontend with a screen binds: `vigil.toml` (Vigil binds `vigil`
-by default), `laptop.toml` and `loadout.toml`, the `default` loadout. A frontend that binds `default` and declares no render kinds (a satellite, the TUI) gets the tool's "the panel here
+by default), `laptop.toml` and `loadout.toml`, the `default` loadout. A frontend that binds `default` and declares no render kinds (a satellite, the TUI without `--tables`) gets the tool's "the panel here
 cannot show that" answer at once.
+
+With `--tables`, both terminal hosts offer `table.v1`
+only. They acknowledge the complete table after it appears, never a clipped
+subset. If the same reply changes twice before paint, only the latest revision
+can earn a receipt. Escape or loss of room withdraws a visible reply reference.
 
 Vigil draws cards with the panel kit. Its hello declares `card.v1` and its block kinds by default
 (`VIGIL_DECLARED_KINDS` in the web frontend); `?declare=card` changes nothing. The `table.v1` and

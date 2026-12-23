@@ -1,0 +1,10 @@
+schema = "vulpine.tool.v1"
+name = "purpose_long"
+version = "1.0.0"
+purpose = "A purpose line that runs on and on past the hundred characters a slim declaration may carry, far too long"
+latency_budget_ms = 500
+[handler]
+kind = "pi_extension"
+[actions.get]
+summary = "x"
+approval = "free"

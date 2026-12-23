@@ -37,7 +37,7 @@ pub fn final_text(text: &str, utterance_id: u32) -> String {
     json!({ "type": "final", "text": text, "utteranceId": utterance_id }).to_string()
 }
 
-/// A `flushed` frame (after): the answer to the gateway's `flush`. Every final the flush produced
+/// A `flushed` frame: the answer to the gateway's `flush`. Every final the flush produced
 /// went out before it, so no final of the audio sent so far is still coming.
 #[must_use]
 pub fn flushed() -> String {

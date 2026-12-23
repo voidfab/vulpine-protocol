@@ -1,5 +1,5 @@
 /**
- * (lane, the gemma-chat vet line): the browser STT fallback.
+ * The browser STT fallback.
  *
  * When the gateway's recogniser is lost but the session stays up
  * (`stt_error {recoverable: true}` under `[stt] on_fault = "text_only"`), a

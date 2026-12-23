@@ -7,7 +7,7 @@ import { fixtureLines, replayThroughCore, type Stamped } from './turnLogReplay'
 type JsonValue = string | number | boolean | null | undefined | readonly JsonValue[] | { [key: string]: JsonValue };
 type JsonRecord = Record<string, JsonValue>;
 
-// //: real Core socket admission/normalization, then the pure presentation reducer.
+// Real Core socket admission/normalization, then the pure presentation reducer.
 // Synthetic delivered frames only: no Gateway, network, media, tool execution or scratch-output writes.
 const bound = fixtureLines().find((line) => line.in?.type === 'session_started')!
 const owner = String(bound.in?.session_id)
@@ -69,7 +69,7 @@ function rotated() {
   ]
 }
 
-describe('F1: presence order and duplicate suppression', () => {
+describe('presence order and duplicate suppression', () => {
   test('the exact cached lag snapshot cannot invent a second invocation or inferred job', async () => {
     const snapshot = start('one', 10)
     const { log, core, sent } = await replay([
@@ -151,7 +151,7 @@ describe('F1: presence order and duplicate suppression', () => {
   })
 })
 
-describe('F2: settlement duplicate memory outlives visible history', () => {
+describe('settlement duplicate memory outlives visible history', () => {
   test('a stripped retry after turn/job eviction cannot consume a newer inferred start', async () => {
     const frames: JsonRecord[] = [watching(), observed(start('old', 10)), observed(end('old', 11)), observed(settlement())]
     for (let i = 0; i < TURN_LOG_MAX; i += 1) frames.push(observed(begin(`readout-${i}`)), observed(complete(`readout-${i}`)))
@@ -280,7 +280,7 @@ describe('F2: settlement duplicate memory outlives visible history', () => {
   })
 })
 
-describe('F3: an observed wrapper requires an active admitted string identity', () => {
+describe('an observed wrapper requires an active admitted string identity', () => {
   test('null and other malformed or inactive wrappers are dropped by the actual Core', async () => {
     const identities: unknown[] = [null, undefined, '', 'wrong', 0, {}, [], 'bad/session']
     const { log, core, sent } = await replay(identities.map((identity) => observed(text('injected', 'Unadmitted observed text.'), identity)))

@@ -1,0 +1,17 @@
+# The tool-index.v1 fixture: a cli tool. Its path is the executable, and both hashes match the disk.
+schema = "vulpine.tool.v1"
+name = "fix_cli"
+version = "1.0.0"
+purpose = "Count the fixture's things"
+latency_budget_ms = 800
+
+[handler]
+kind = "cli"
+exec = "bin/fix_cli.sh"
+timeout_ms = 2000
+env = []
+digest = "sha256:494597048fb1e6df2a48c8675a6fc2869679a5c7a2908085d2598fa8f394ad24"
+
+[actions.list]
+summary = "every thing"
+approval = "free"

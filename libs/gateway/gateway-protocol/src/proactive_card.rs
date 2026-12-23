@@ -1,4 +1,4 @@
-//! (split of lib.rs): proactive-card.v1, moved out of `lib.rs` unchanged.
+//! proactive-card.v1, moved out of `lib.rs` unchanged.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

@@ -8,10 +8,12 @@
  *   dB below a decaying peak (so a quiet reply still moves the mouth), above
  *   an adaptive noise floor: 3 dB under the peak is fully open, 18 dB under is
  *   shut. It follows each syllable within a poll both ways; the face's frame
- *   hold is the smoothing. Tuned on vulpine's own played TTS voice, see
- *   (the web frontend
- *   mouthReplay.ts). Shapes after the talking-head vet's donors
- *   (wawa-lipsync, aiavatarkit, yume, Meuxe), all MIT/Apache.
+ *   hold is the smoothing. Tuned on vulpine's own played TTS voice, measured
+ *   in the web frontend. The decaying-peak envelope is adapted from lipsync.js of
+ *   https://github.com/HoshiyoShiro/yume
+ *   (Copyright (c) 2026 Hoshy, MIT) and changed: decibels, a noise floor and
+ *   the timing. Ideas only from other projects
+ *   (wawa-lipsync, aiavatarkit, Meuxe; MIT or Apache-2.0).
  * - form 0..1: round (0) to wide (1), from Kokoro-Engine's band ratio — the
  *   1500–4000 Hz band's energy against the 200–800 Hz band's, in dB, mapped
  *   from FORM_ROUND_DB (round) to FORM_WIDE_DB (wide) and smoothed per poll.
@@ -121,10 +123,11 @@ export function estimateMouth(
   sampleRate: number,
   prior: MouthEstimatorState,
 ): { reading: MouthReading; state: MouthEstimatorState } {
-  const priorOpen = clamp(prior.open, 0, 1)
-  const priorForm = Number.isFinite(prior.form) ? clamp(prior.form, 0, 1) : NEUTRAL_FORM
-  const priorPeak = Number.isFinite(prior.peak) && prior.peak >= MIN_PEAK ? prior.peak : MIN_PEAK
-  const priorFloor = Number.isFinite(prior.floor) && prior.floor >= 0 ? prior.floor : 0
+  const safePrior = prior && typeof prior === 'object' ? prior : initialMouthState()
+  const priorOpen = clamp(safePrior.open, 0, 1)
+  const priorForm = Number.isFinite(safePrior.form) ? clamp(safePrior.form, 0, 1) : NEUTRAL_FORM
+  const priorPeak = Number.isFinite(safePrior.peak) && safePrior.peak >= MIN_PEAK ? safePrior.peak : MIN_PEAK
+  const priorFloor = Number.isFinite(safePrior.floor) && safePrior.floor >= 0 ? safePrior.floor : 0
   const rms = rmsOf(frame, sampleRate)
   const floor = rms < priorFloor ? rms : priorFloor + (rms - priorFloor) * FLOOR_RISE
   const gate = Math.max(GATE, floor * 2)

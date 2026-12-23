@@ -154,13 +154,14 @@ export function sanitizeDiagnosticString(value: string): string {
 
 export function sanitizeVoiceDiagnosticUrl(value: string): string {
   if (typeof value !== 'string') return '';
+  const cleaned = stripUnsafeEscapesAndInvisibles(value);
   try {
-    const parsed = new URL(value);
+    const parsed = new URL(cleaned);
     if (!ALLOWED_DIAGNOSTIC_URL_PROTOCOLS.has(parsed.protocol)) return '[redacted-url]';
-    return boundDiagnosticString(sanitizeDiagnosticUrlLiteral(value));
+    return boundDiagnosticString(sanitizeDiagnosticUrlLiteral(cleaned));
   } catch {
     // REASON: unparseable diagnostic URLs fall back to generic string sanitization.
-    return sanitizeDiagnosticString(value);
+    return sanitizeDiagnosticString(cleaned);
   }
 }
 

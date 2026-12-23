@@ -29,7 +29,7 @@ last_minutes?: AdminLastMinutes,
  */
 operator_affect?: AdminOperatorAffect,
 /**
- * (ambient room note): the room note's Admin row —
+ * The room note's Admin row —
  * `[ambient]`'s mode and master switch, the last committed turn's note
  * as closed words, and today's counts. Absent from a gateway that
  * predates it. Boxed: the events response is the largest Admin
@@ -37,7 +37,7 @@ operator_affect?: AdminOperatorAffect,
  */
 ambient_note?: AdminAmbientNote,
 /**
- * (enrolled gate): the real-voice enrollment from the
+ * The real-voice enrollment from the
  * Glyph mic, as the Audio section's Enrollment row shows it: the
  * switch, the state, the windows embedded, when, and the mic channel.
  * Never the embedding, a path or any audio. Absent from a gateway that
@@ -46,7 +46,7 @@ ambient_note?: AdminAmbientNote,
  */
 speaker_enrollment?: AdminSpeakerEnrollment,
 /**
- * (ledgers 637, 638): the Brain section — the pooled
+ * The Brain section — the pooled
  * pis with their continuity, start and last close report, and every
  * lane's launches and close outcomes counted apart (pooled, background,
  * tidy, warmup). Counts, closed words, ids and the model name; never

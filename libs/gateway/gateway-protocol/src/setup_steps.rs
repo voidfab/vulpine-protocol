@@ -202,6 +202,10 @@ pub const ROWS_OUTSIDE_SETUP: &[(&str, &str)] = &[
         "helper:*",
         "a house adapter's helper, added as an expansion",
     ),
+    (
+        "network:*",
+        "the link traffic leaves by and the providers' connection times; a NOTE, nothing setup can change",
+    ),
     ("herdr*", "the herdr ops expansion"),
     ("loadout*", "the brain's loadouts, read once Pi runs"),
     ("room*", "the room speakers expansion"),

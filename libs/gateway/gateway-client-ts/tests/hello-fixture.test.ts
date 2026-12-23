@@ -213,7 +213,7 @@ describe('hello-capability.v1 fixture', () => {
       expect(built.features).not.toContain(name);
     }
 
-    // ADR-0024: every client explicitly requests an owner. With an empty
+    // Every client explicitly requests an owner. With an empty
     // store this sender requests fresh admission; a saved receipt resumes.
     expect(frame.owner).toEqual({ mode: 'fresh' });
     expect(clientHello.owner.mode).toBe('resume');

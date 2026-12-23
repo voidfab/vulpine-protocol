@@ -1,12 +1,11 @@
 # turn-budget.v1: each turn leg's millisecond budget (docs/contracts/turn-budget.v1.md).
 #
-# The gateway compiles this file in (the gateway) and the Admin's Turn budget row shows
-# each leg's p50/p90 over its last `window_turns` samples against these numbers; reads
-# the same file over traces. A change that adds X ms to a leg names the leg that gives X ms back, and a budget moves
+# The gateway compiles this file in and the Admin's Turn budget row shows
+# each leg's p50/p90 over its last `window_turns` samples against these numbers. A change that adds X ms to a leg names the leg that gives X ms back, and a budget moves
 # only in the commit that carries the receipt measuring it.
 #
 # basis = "measured": the newest real p50/p90 (nearest rank) rounded up to the next
-# 50 ms; `measured` is that read (the gateway host, 110 commits 2026-10-28 04:22Z .. 2026-10-30 18:00Z).
+# 50 ms; `measured` is that read (a gateway host, 110 commits, 2026-10-28 to 2026-10-30).
 # basis = "design": fewer than 30 measured samples; the budget is a design bound until a read has 30.
 
 schema = "vulpine.turn-budget/v1"
@@ -116,13 +115,12 @@ basis = "design"
 measured = { n = 0 }
 traced_by = "the continuous session's stats (the phone app), through the `session_measures` line each turn writes to ~/Library/Logs/Glyph/glyph-native-session.log (client)"
 
-# Chain legs (epic): the turn chain's legs from the wake to the task done that the seven
-# legs above do not cover, read over traces by (and copied off a host with
-# `trace_rows.py copy --profile chain`). They sit in their own table like the reach and client legs: the gateway's
+# Chain legs: the turn chain's legs from the wake to the task done that the seven
+# legs above do not cover, read over traces. They sit in their own table like the reach and client legs: the gateway's
 # compiled leg list and the Admin's Turn budget row read `legs` only. A budget is set only from a measured read of at
 # least 30 samples (basis = "measured", p50/p90 nearest rank rounded up to the next 50 ms); every other leg is
-# `budget = "unset"` with a note, never an invented number. Receipt: (the
-# mini, 62 commits 2026-12-13 04:44Z .. 18:28Z).
+# `budget = "unset"` with a note, never an invented number. Read on a
+# gateway host: 62 commits on 2026-12-13.
 [[chain_legs]]
 leg = "wake_to_speech_start"
 title = "the wake detector's row to the speech start, when the operator spoke after the wake"
@@ -177,7 +175,7 @@ traced_by = "brain_first_token thinking_ms (the gateway's first BrainFrame::Thin
 leg = "thinking_to_first_text"
 title = "the brain's first thinking frame to its first text"
 budget = "unset"
-note = "no samples yet (the gateway); thinking tokens come from brain_usage.reasoning, 0 on all 55 turns of 2026-12-13"
+note = "no samples yet; thinking tokens come from brain_usage.reasoning, 0 on all 55 turns of 2026-12-13"
 measured = { n = 0 }
 traced_by = "brain_first_token thinking_ms"
 

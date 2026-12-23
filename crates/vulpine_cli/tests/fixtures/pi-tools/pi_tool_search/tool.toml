@@ -1,0 +1,24 @@
+# The guide fetcher (get and search). Its guide stays in the prefill, so the manifest names no guide file: its description is the guide.
+schema = "vulpine.tool.v1"
+name = "pi_tool_search"
+version = "1.1.0"
+purpose = "Find and load a tool not loaded yet, or read a tool's guide"
+tags = ["deferred", "find", "tools"]
+latency_budget_ms = 50
+
+[handler]
+kind = "pi_extension"
+
+[receipt]
+fields = ["limit", "ok", "found"]
+
+[actions.get]
+summary = "each named tool's guide and args; loads a deferred one for the session"
+approval = "free"
+args.names = { type = "list", of = { type = "string", max = 64 }, max_items = 8, required = true, doc = "catalog tool names" }
+
+[actions.search]
+summary = "deferred tools matching a few words, loaded for this turn"
+approval = "free"
+args.words = { type = "string", min = 1, max = 200, required = true, doc = "what you need a tool for" }
+args.limit = { type = "integer", min = 1, max = 5, doc = "at most this many (default 3)" }

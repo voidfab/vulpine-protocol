@@ -8,7 +8,7 @@ import {
 } from '../src/dictation';
 import { createBoundClient, installHarnessGlobals, restoreHarnessGlobals } from './clientHarness';
 
-// (the delivery race, 2026-10-04): the screen agent refuses the
+// The screen agent refuses the
 // hold's insert at the moment of typing; the client relays the refusal as
 // `dictation_inserted { refused }` only to a gateway that offers to read it.
 

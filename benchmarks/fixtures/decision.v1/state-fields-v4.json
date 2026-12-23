@@ -28,7 +28,7 @@
   }
  },
  {
-  "case": "an answer 600 ms after fox9's question",
+  "case": "an answer 600 ms after Vulpine's question",
   "raw": {
    "ended_ms_ago": 1430,
    "speech_ms": 830,
@@ -56,7 +56,7 @@
   }
  },
  {
-  "case": "speech that began while fox9 was audible",
+  "case": "speech that began while Vulpine was audible",
   "raw": {
    "ended_ms_ago": 0,
    "speech_ms": 1240,
@@ -84,7 +84,7 @@
   }
  },
  {
-  "case": "fox9 silent but no recent line: no gap",
+  "case": "Vulpine silent but no recent line: no gap",
   "raw": {
    "ended_ms_ago": 9000,
    "speech_ms": 700,
@@ -112,7 +112,7 @@
   }
  },
  {
-  "case": "fox9 never spoke: no gap",
+  "case": "Vulpine never spoke: no gap",
   "raw": {
    "ended_ms_ago": null,
    "speech_ms": 500,

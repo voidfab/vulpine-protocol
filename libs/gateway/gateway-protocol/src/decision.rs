@@ -1,4 +1,4 @@
-//! (split of lib.rs): the decision.v1 wire, moved out of `lib.rs` unchanged.
+//! The decision.v1 wire, moved out of `lib.rs` unchanged.
 #![allow(
     unexpected_cfgs,
     reason = "cargo kani enables cfg(kani) for formal proof harnesses"

@@ -65,8 +65,7 @@ fn a_pack_without_questions_is_refused() {
 
 /// A state carrying the devices in view and the speaker's room
 /// opens the home stage, and `device_pick`'s options are built per request
-/// from those devices — exactly as `request_of` builds them for a home-v1 row
-/// (`tests/fixtures/vulpine_make_synthetic.py`).
+/// from those devices — exactly as `request_of` builds them for a home-v1 row.
 #[test]
 fn the_home_stage_matches_the_python_builder_for_home_rows() {
     let pack = pack();
@@ -116,7 +115,7 @@ fn without_devices_the_home_stage_stays_closed_and_its_ids_are_named() {
 /// can read "this is my own echo" from the words; a state without it (every
 /// corpus row today) is built exactly as before.
 #[test]
-fn the_state_carries_what_fox9_last_said_and_omits_it_when_there_is_none() {
+fn the_state_carries_what_vulpine_last_said_and_omits_it_when_there_is_none() {
     let pack = pack();
     let mut state = DecisionState::partial("in tanzania at about");
     state.assistant_last_said = Some(AssistantLastSaid {

@@ -461,7 +461,7 @@ export type { AdminMediaRouteState } from './generated/AdminMediaRouteState';
 export type { AdminScreenCategory } from './generated/AdminScreenCategory';
 export type { AdminMotionPlanState } from './generated/AdminMotionPlanState';
 export type { AdminScreenContext } from './generated/AdminScreenContext';
-// (docs/contracts/capture.v1.md): a capture on a typed turn, its echo and its Admin row.
+// See docs/contracts/capture.v1.md: a capture on a typed turn, its echo and its Admin row.
 export type { AdminCaptureLast } from './generated/AdminCaptureLast';
 export type { CaptureAttachment } from './generated/CaptureAttachment';
 export type { CaptureFrame } from './generated/CaptureFrame';
@@ -489,14 +489,14 @@ export type { RenderReceiptReason } from './generated/RenderReceiptReason';
 export type { RenderRefusal } from './generated/RenderRefusal';
 export type { RenderStatus } from './generated/RenderStatus';
 export type { TableSpec } from './generated/TableSpec';
-// (card.v1, docs/contracts/panel-card.v1.md): the panel card and its blocks.
+// The panel card and its blocks.
 export type { CardSpec } from './generated/CardSpec';
-// (docs/contracts/visual.v1.md): the body of `visual.v1`.
+// See docs/contracts/visual.v1.md: the body of `visual.v1`.
 export type { VisualSpec } from './generated/VisualSpec';
 export type { FileSpec } from './generated/FileSpec';
 // one file a find's chooser offers (`FileSpec.choices`).
 export type { FileChoice } from './generated/FileChoice';
-// (docs/contracts/page.v1.md): the body of `page.v1`, a named web page from the gateway's registry.
+// See docs/contracts/page.v1.md: the body of `page.v1`, a named web page from the gateway's registry.
 export type { PageSpec } from './generated/PageSpec';
 export type { PanelBlock } from './generated/PanelBlock';
 export type { PanelBlockKind } from './generated/PanelBlockKind';
@@ -578,7 +578,7 @@ export type { InteractionModeReceipt } from './generated/InteractionModeReceipt'
 import { ADMIN_PROTOCOL_VERSION, MIN_PROTOCOL_VERSION, OFFERED_CONTROLS, OFFERED_FIELDS, PROTOCOL_VERSION } from './wire';
 export { ADMIN_PROTOCOL_VERSION, MIN_PROTOCOL_VERSION, OFFERED_CONTROLS, OFFERED_FIELDS, PROTOCOL_VERSION };
 
-/** (render frame): one row per render component kind, in the
+/** One row per render component kind, in the
  * Rust registry's order (`RenderComponentKind::ALL`). The Record makes a
  * kind added to the generated union without a row here a type error. */
 const RENDER_KIND_ROWS: Record<RenderComponentKind, true> = {
@@ -588,21 +588,23 @@ const RENDER_KIND_ROWS: Record<RenderComponentKind, true> = {
   'line.v1': true,
   'heatmap.v1': true,
   'card.v1': true,
-  // (docs/contracts/visual.v1.md): a script visual.
+  // See docs/contracts/visual.v1.md: a script visual.
   'visual.v1': true,
-  // (docs/contracts/file.v1.md): a file the gateway shows from its own disk.
+  // See docs/contracts/file.v1.md: a file the gateway shows from its own disk.
   'file.v1': true,
-  // (docs/contracts/page.v1.md): a web page the gateway names from its own registry.
+  // See docs/contracts/page.v1.md: a web page the gateway names from its own registry.
   'page.v1': true,
   'links.v1': true,
 };
 /** Every render component kind the protocol knows. */
-export const RENDER_COMPONENT_KINDS = /* SAFETY: object keys come from typed record definition */ Object.keys(RENDER_KIND_ROWS) as readonly RenderComponentKind[];
+export const RENDER_COMPONENT_KINDS = Object.freeze(
+  /* SAFETY: object keys come from typed record definition */ Object.keys(RENDER_KIND_ROWS) as RenderComponentKind[],
+);
 export function isRenderComponentKind(value: unknown): value is RenderComponentKind {
-  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(RENDER_KIND_ROWS, value);
+  return typeof value === 'string' && Object.hasOwn(RENDER_KIND_ROWS, value);
 }
 
-/** (card.v1): one row per panel block kind, in the Rust registry's order
+/** One row per panel block kind, in the Rust registry's order
  * (`PanelBlockKind::ALL`). A frontend lists the block kinds it draws in
  * `render_kinds` beside the frame kinds; a card's undeclared block reaches it
  * as `text.v1`. The Record makes a block kind added to the generated union
@@ -623,9 +625,11 @@ const PANEL_BLOCK_KIND_ROWS: Record<PanelBlockKind, true> = {
   'template.v1': true,
 };
 /** Every panel block kind the protocol knows. */
-export const PANEL_BLOCK_KINDS = /* SAFETY: object keys come from typed record definition */ Object.keys(PANEL_BLOCK_KIND_ROWS) as readonly PanelBlockKind[];
+export const PANEL_BLOCK_KINDS = Object.freeze(
+  /* SAFETY: object keys come from typed record definition */ Object.keys(PANEL_BLOCK_KIND_ROWS) as PanelBlockKind[],
+);
 export function isPanelBlockKind(value: unknown): value is PanelBlockKind {
-  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(PANEL_BLOCK_KIND_ROWS, value);
+  return typeof value === 'string' && Object.hasOwn(PANEL_BLOCK_KIND_ROWS, value);
 }
 
 const INTERACTION_PHASES: Record<InteractionPhase, true> = {
@@ -642,7 +646,7 @@ export function isInteractionPhase(value: unknown): value is InteractionPhase {
   return typeof value === 'string' && Object.hasOwn(INTERACTION_PHASES, value);
 }
 
-// The short names the old @voidfab/vulpine-protocol re-export carried before the fold.
+// The short names the old @voidfab/vulpine-protocol re-export carried.
 export { PROTOCOL_VERSION as VERSION, MIN_PROTOCOL_VERSION as MIN_VERSION };
 export {
   ADMIN_OP_COMMANDS,

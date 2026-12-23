@@ -1,4 +1,4 @@
-//! (the sheet's Persona and Voice picks on the native session): `set_profile` changes the persona
+//! `set_profile` changes the persona
 //! and voice the next `start_session` asks for, with nothing dropped or dialed by itself; the pick's `end_session` and
 //! `reconnect` then make the gateway start the session with them.
 
@@ -108,7 +108,7 @@ async fn a_picked_persona_and_voice_ride_the_next_start_session_and_nothing_is_d
     let (dialer, mut net) = net();
     net.open.store(true, Ordering::Relaxed);
     let mut config = ClientConfig::ui(URL, "profile");
-    config.session = Some(SessionRequest::agent("fox9"));
+    config.session = Some(SessionRequest::agent("home"));
     let (client, mut streams) = GatewayClient::spawn_with_dialer(config, dialer).unwrap();
     let mut ws = within("first bind", net.bind(1)).await;
     within("bound", until_bound(&mut streams.events)).await;
@@ -133,11 +133,11 @@ async fn a_picked_persona_and_voice_ride_the_next_start_session_and_nothing_is_d
     assert_eq!(second["type"], "start_session");
     assert_eq!(second["persona"], "alex-grant");
     assert_eq!(second["voice"], "onyx-daniel");
-    assert_eq!(second["agent"], "fox9", "the rest of the request stands");
+    assert_eq!(second["agent"], "home", "the rest of the request stands");
     client.shutdown().unwrap();
 }
 
-/// (after): a failover's `model_changed` (`sticky: false`), or an older gateway's with no
+/// A failover's `model_changed` (`sticky: false`), or an older gateway's with no
 /// `sticky`, never becomes the model a reconnect asks for: this client keeps only what its caller set (Client Core's
 /// `failoverPin.test.ts` cases, which pin the model in TypeScript; there is no pin to fix here, and this keeps it so).
 #[tokio::test(start_paused = true)]
@@ -164,7 +164,7 @@ async fn a_model_changed_never_moves_the_model_a_reconnect_asks_for() {
         let mut config = ClientConfig::ui(URL, "stk1");
         config.session = Some(SessionRequest {
             model: explicit.map(str::to_owned),
-            ..SessionRequest::agent("fox9")
+            ..SessionRequest::agent("home")
         });
         let (client, mut streams) = GatewayClient::spawn_with_dialer(config, dialer).unwrap();
         let mut ws = within("first bind", net.bind(1)).await;

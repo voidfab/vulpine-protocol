@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { INITIAL_LINK_STATE, linkFailureLine, linkWord, nextDialInSeconds, reduceLinkState, type LinkState } from '../src/index';
 
-// (ledgers 863, 884): the link's state and words a skin shows:
+// The link's state and words a skin shows:
 // the "Link" row ("linked", "reconnecting · attempt k, next in N s") and the
 // status line for a connection failure, which never borrows the refusal words.
 

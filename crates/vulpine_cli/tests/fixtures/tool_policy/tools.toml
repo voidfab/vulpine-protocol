@@ -1,0 +1,10 @@
+# The tools-policy fixture: the file tests/run.rs and tests/mcp_serve.rs read. fix_cli, from ../tool_index/, is switched off; the index
+# fixture's tools are local, so local is allowed; the mcp door exposes only fix_ok.
+schema = "vulpine.tools-policy.v1"
+path_discovery = "list"
+allowed_origins = ["bundled", "pack", "local"]
+enabled = []
+disabled = ["fix_cli"]
+
+[doors]
+mcp = ["fix_ok"]

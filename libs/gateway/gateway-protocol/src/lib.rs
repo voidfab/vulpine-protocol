@@ -66,17 +66,17 @@ pub enum AdminRequest {
     GetEvents,
     GetPresentation,
     GetVoiceSnapshot,
-    /// /: the embodiment presence projection
+    /// The embodiment presence projection
     /// (owner-local only, read-only).
     GetPresence,
-    /// /: the home bridge projection — latest typed
+    /// The home bridge projection — latest typed
     /// state per vulpine home subject (`kitchen/player`) and the recent flips,
     /// as the events-in adapter reported them (owner-local, read-only).
     GetHome,
     /// The room-speaker route's recent outcomes (owner-local,
     /// read-only).
     GetRoomSpeakers,
-    /// /: the announcement governor's projection —
+    /// The announcement governor's projection —
     /// queue, budget, per-source counters and the recent decisions
     /// (owner-local, read-only).
     GetAnnouncements,
@@ -92,7 +92,7 @@ pub enum AdminRequest {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         owner_id: Option<String>,
     },
-    /// / contract 3: one verb on one home subject
+    /// One verb on one home subject
     /// ("office/light" `on`, "living-room/player" `volume` 30). Owner-local
     /// only. The gateway runs the events-in adapter's `act` with its policy
     /// and answers with the receipt; every outcome is traced and projected.
@@ -125,7 +125,7 @@ pub enum AdminRequest {
     /// rate and the bleed share — over the recent asks and per session.
     /// Never the words (owner-local, read-only).
     GetDecisionShadow,
-    /// /: the operator's calendar for `days` days from
+    /// The operator's calendar for `days` days from
     /// local midnight (1-14), read through the grant holder on their machine.
     /// Owner-local only; the events are the operator's own and travel no
     /// further than this socket and the brain.
@@ -155,9 +155,9 @@ pub enum AdminRequest {
     /// interval, still at most once a second. `subject` (a
     /// thumbnail's own refresh) narrows a forced read's Ring press to that one
     /// camera; absent, a forced read presses every cloud camera, as before.
-    /// with `wait_ms`, the answer is held until a camera event newer than `after_event_ms` has its picture
+    /// With `wait_ms`, the answer is held until a camera event newer than `after_event_ms` has its picture
     /// on disk (`last_event` names it) or the wait ends, so a thumbnail changes with the event, not at the next poll.
-    /// a watch that names `after_refresh_ms` also answers every refresh press that ended after that moment
+    /// A watch that names `after_refresh_ms` also answers every refresh press that ended after that moment
     /// (`ended`, each with its `at_ms`), at once when one already has, so an end is never missed between two
     /// watches. `large` names one camera whose frame is fetched at full size for the Admin's large picture
     /// (`<subject>-large.jpg`, named in the answer's `large`); nothing else is asked of the cameras for it.
@@ -310,7 +310,7 @@ pub enum AdminRequest {
         #[ts(optional = nullable)]
         reason: Option<SttErrorReason>,
     },
-    /// /: the Catalog projection — every package the
+    /// The Catalog projection — every package the
     /// Catalog index lists, with its validation state (owner-local, read-only;
     /// the gateway reads, never writes it).
     GetCatalog,
@@ -463,7 +463,7 @@ pub enum AdminRequest {
     ProbeDecision {
         text: String,
     },
-    /// (addendum 2026-11-07): restart the gateway (R2), plan then apply. Owner-local; refused
+    /// Restart the gateway (R2), plan then apply. Owner-local; refused
     /// while a roll holds the gateway and unless `[admin] controls = "all"`. Answers `Op`.
     GatewayOp {
         op: AdminGatewayOp,
@@ -751,7 +751,7 @@ pub struct AdminLatencyMetric {
 /// Counts and micro-dollars only; never text. `last_*` is the most recent
 /// turn that carried usage, `session_*` the sum since the gateway started.
 /// Field names avoid "token": the admin socket sanitizer aliases any key
-/// containing it to `redacted-id-N` (measured on v389). All counts are
+/// containing it to `redacted-id-N`. All counts are
 /// tokens.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
@@ -917,7 +917,7 @@ pub struct AdminEventRecord {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub frame: Option<String>,
-    /// (enrolled gate): the channel the request came through,
+    /// The channel the request came through,
     /// on the enrolled gate's request rows. Absent for every other event and
     /// from a gateway that predates it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -925,7 +925,7 @@ pub struct AdminEventRecord {
     pub channel: Option<AdminEventChannel>,
 }
 
-/// (enrolled gate): a request's channel as the Admin shows
+/// A request's channel as the Admin shows
 /// it — closed words and a room label, never the owner id. `kind` and `role`
 /// are the hello's `FrontendCapabilities` words (`overlay`, `vigil`,
 /// `satellite`; `full`, `mic`, `speaker`, `ui`), `room` its label (32
@@ -973,7 +973,7 @@ pub struct AdminEventSnapshot {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub operator_affect: Option<AdminOperatorAffect>,
-    /// (ambient room note): the room note's Admin row —
+    /// The room note's Admin row —
     /// `[ambient]`'s mode and master switch, the last committed turn's note
     /// as closed words, and today's counts. Absent from a gateway that
     /// predates it. Boxed: the events response is the largest Admin
@@ -981,7 +981,7 @@ pub struct AdminEventSnapshot {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub ambient_note: Option<Box<AdminAmbientNote>>,
-    /// (enrolled gate): the real-voice enrollment from the
+    /// The real-voice enrollment from the
     /// Glyph mic, as the Audio section's Enrollment row shows it: the
     /// switch, the state, the windows embedded, when, and the mic channel.
     /// Never the embedding, a path or any audio. Absent from a gateway that
@@ -990,7 +990,7 @@ pub struct AdminEventSnapshot {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub speaker_enrollment: Option<Box<AdminSpeakerEnrollment>>,
-    /// (ledgers 637, 638): the Brain section — the pooled
+    /// The Brain section — the pooled
     /// pis with their continuity, start and last close report, and every
     /// lane's launches and close outcomes counted apart (pooled, background,
     /// tidy, warmup). Counts, closed words, ids and the model name; never
@@ -1047,7 +1047,7 @@ pub struct AdminBrainSnapshot {
     /// The pooled pis, the most recently started first; at most 32 (the
     /// oldest stopped row ages out first).
     pub pis: Vec<AdminBrainPi>,
-    /// Ledger 638: launches and close outcomes per lane, in the fixed order
+    /// Launches and close outcomes per lane, in the fixed order
     /// `pooled`, `background`, `tidy`, `warmup`.
     pub lanes: Vec<AdminBrainLane>,
 }
@@ -1084,7 +1084,7 @@ pub struct AdminBrainPi {
     pub during_work: Option<AdminBrainDuringWork>,
 }
 
-/// (ledgers 517, 518, 637): a close report as the Brain section shows it.
+/// A close report as the Brain section shows it.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[ts(export)]
@@ -1118,8 +1118,7 @@ pub struct AdminBrainLane {
 
 // AdminOperatorAffect and effort histogram types live in admin_operator_affect.rs.
 
-/// (ambient room note, design
-///): the room note as
+/// The room note as
 /// the Admin's Audio section shows it. Closed words, a room label and
 /// counts only: never the note's prose line, a score, a window list or a
 /// turn's text.
@@ -1389,20 +1388,20 @@ pub struct AdminPresentationSession {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub stt_fault: Option<AdminSttFault>,
-    /// (2026-10-04): the session's tool-door runs — present once
+    /// The session's tool-door runs — present once
     /// the session has run (or been refused) a door call since its
     /// connection opened; absent before that and from an older gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub door_runs: Option<AdminDoorRuns>,
-    /// (2026-10-08): the room's noise floor at the session's last
+    /// The room's noise floor at the session's last
     /// capture (a hold's release or a spoken turn's commit) — present once a
     /// capture found a floor; absent before that and from an older gateway.
     /// A measurement only: nothing reads it to decide.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub noise_floor: Option<AdminNoiseFloor>,
-    /// (2026-10-08): the client recogniser behind the session's
+    /// The client recogniser behind the session's
     /// last client-transcribed turn (`"browser"`: Vigil's in-browser
     /// dictation) — set by a `text_utterance` that names its `stt_source`,
     /// cleared by the next spoken turn the gateway's own STT commits. Absent
@@ -1411,7 +1410,7 @@ pub struct AdminPresentationSession {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub stt_source: Option<String>,
-    /// (2026-10-11): the owner-scoped readiness this
+    /// The owner-scoped readiness this
     /// session's typed `readiness` events carry (slice item 4),
     /// mirrored on its own row — present once either owner (the wake
     /// detector, speech output) changed state on this connection; absent
@@ -1419,7 +1418,7 @@ pub struct AdminPresentationSession {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub readiness: Option<AdminSessionReadiness>,
-    /// (avatar-action.v1, 2026-10-14): the session's avatar
+    /// The session's avatar
     /// routing — its published vocabulary, the actions routed and refused
     /// since the frontend bound, and the last one. Present once the frontend
     /// declared its capabilities; absent before that and from an older
@@ -1427,7 +1426,7 @@ pub struct AdminPresentationSession {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub avatar_routing: Option<AdminAvatarRouting>,
-    /// (render frame, 2026-10-14): the session's render
+    /// The session's render
     /// routing — the kinds the frontend declared at bind and the renders
     /// sent and dropped since. Present once the frontend declared its
     /// capabilities; absent before that and from an older gateway.
@@ -1530,7 +1529,7 @@ pub struct AdminPresentationSession {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub screen_context: Option<AdminScreenContext>,
-    /// (docs/contracts/capture.v1.md): the last capture this session
+    /// See docs/contracts/capture.v1.md: the last capture this session
     /// sent with a typed turn, or refused: counts and bytes only. Absent
     /// before a capture and from an older gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1874,7 +1873,7 @@ impl AdminSidecarState {
     }
 }
 
-/// (render frame): one session's render routing on its Admin
+/// One session's render routing on its Admin
 /// row. `kinds` are the declared `RenderComponentKind` ids the gateway knows
 /// (unknown names are not shown); `sent` and `dropped` count since the
 /// frontend bound; `last_kind` / `last_dropped` describe the latest render
@@ -1912,8 +1911,8 @@ pub struct AdminRenderRouting {
     #[ts(optional = nullable)]
     pub last_producer: Option<String>,
     /// The brain's `pi_show_render` calls the gateway
-    /// closed with no result because their turn ended or was cut
-    /// . Absent until the first close and from an older
+    /// closed with no result because their turn ended or was cut.
+    /// Absent until the first close and from an older
     /// gateway.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
@@ -1956,7 +1955,7 @@ pub struct AdminRenderReceipts {
     pub last_reason: Option<String>,
 }
 
-/// (avatar-action.v1): one session's avatar routing on its Admin
+/// One session's avatar routing on its Admin
 /// row. `routed` and `refused` count since the frontend bound; `last` is the
 /// latest action either way.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, TS)]
@@ -2327,7 +2326,7 @@ pub enum AdminAvatarOutcome {
     Refused,
 }
 
-/// (avatar-action.v1 "Refusals"): why the gateway refused an
+/// Why the gateway refused an
 /// avatar action.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
@@ -2356,7 +2355,7 @@ impl AvatarRefusalReason {
     }
 }
 
-/// (2026-10-08): one capture's room reading on its Admin row.
+/// One capture's room reading on its Admin row.
 /// `floor_dbfs` is the 10th percentile of the microphone's frame level over
 /// the trailing `window_s` (at most 60 s); `snr_db` the capture's peak over
 /// that floor (a lower bound on its SNR), absent when the capture had no
@@ -2379,7 +2378,7 @@ pub struct AdminNoiseFloor {
     pub window_s: f32,
 }
 
-/// (2026-10-04): one session's tool-door runs on its Admin row.
+/// One session's tool-door runs on its Admin row.
 /// `open` counts the runs in flight — typed `invoke_tool` calls and the read
 /// verb's page fetches, at most the door's four-run cap; `busy_refused`
 /// counts the calls that cap answered `busy` since the session bound.
@@ -2441,7 +2440,7 @@ pub enum AdminSttOnFault {
     TextOnly,
 }
 
-/// /: which lane produced the presence's current turn.
+/// Which lane produced the presence's current turn.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
@@ -2478,7 +2477,7 @@ pub enum BrainToolOutcome {
     Error,
 }
 
-/// (vulpine §3.2): the radio procedure words, closed
+/// The radio procedure words, closed
 /// table plus the alias and the spoken cancel. Nothing free-form crosses
 /// the wire. `niner_over` is reserved; the closer is not yet reported.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
@@ -2513,7 +2512,7 @@ pub enum ProcedureOutcome {
     Blocked,
 }
 
-/// (vulpine §3.4): a gateway-owned chip. One live chip per
+/// A gateway-owned chip. One live chip per
 /// kind; a newer one of the same kind supersedes the older.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
@@ -2576,7 +2575,7 @@ pub struct FrontendChip {
     pub action: Option<ChipAction>,
 }
 
-/// (vulpine §3.3): who chose the current mood — the brain's
+/// Who chose the current mood — the brain's
 /// reply-opening tag, or (reserved) a per-render override.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
@@ -2735,7 +2734,7 @@ pub struct DictationFocus {
     pub bundle_id: Option<String>,
 }
 
-/// /: who settled a `dictation_text`, which decides
+/// Who settled a `dictation_text`, which decides
 /// who types it. `hold` = the hold-to-talk capture; the CLIENT inserts the
 /// words at its own caret and answers with `dictation_inserted`. `verb` =
 /// the spoken "type this" verb; the gateway's screen route typed the words
@@ -3113,7 +3112,7 @@ pub enum AdminResponse {
     Home {
         home: AdminHomeSnapshot,
     },
-    /// /: the announcement governor projection.
+    /// The announcement governor projection.
     Announcements {
         announcements: AdminAnnouncementsSnapshot,
     },
@@ -3128,7 +3127,7 @@ pub enum AdminResponse {
     SelectionWrite {
         selection_write: AdminSelectionWrite,
     },
-    /// /: the operator's calendar read.
+    /// The operator's calendar read.
     Calendar {
         calendar: AdminCalendar,
     },
@@ -3297,7 +3296,7 @@ pub enum AdminResponse {
     },
 }
 
-/// /: one Catalog package as the index lists it.
+/// One Catalog package as the index lists it.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[ts(export)]
@@ -3320,8 +3319,7 @@ pub struct AdminCatalogPackage {
     pub valid: bool,
 }
 
-/// One typed validation failure (
-/// "Validation contract").
+/// One typed validation failure.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[ts(export)]
@@ -3337,7 +3335,7 @@ pub struct AdminCatalogFailure {
     pub by: String,
 }
 
-/// /: the Catalog projection. Read-only: the gateway
+/// The Catalog projection. Read-only: the gateway
 /// reads the index file at request time and keeps no state.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
@@ -3351,11 +3349,11 @@ pub struct AdminCatalogSnapshot {
     /// `sha256:<hex>` over every package's kind, id and digest; null when the
     /// index could not be read.
     pub inputs_digest: Option<String>,
-    /// The `catalog/` namespace exists ('s move has happened).
+    /// The `catalog/` namespace exists (the move to it has happened).
     pub migrated: bool,
     pub packages: Vec<AdminCatalogPackage>,
     pub failures: Vec<AdminCatalogFailure>,
-    /// (CAT-02): the bind-time Catalog check — its mode
+    /// The bind-time Catalog check — its mode
     /// and what the binds since the gateway started found. The packages a
     /// bind found drifted or unindexed are `failures` with `by: "bind"`.
     /// Absent from an older gateway.
@@ -3364,7 +3362,7 @@ pub struct AdminCatalogSnapshot {
     pub bind_check: Option<AdminCatalogBindCheck>,
 }
 
-/// (CAT-02): the gateway re-checks, at every loadout
+/// The gateway re-checks, at every loadout
 /// bind, the Catalog packages the session loads against the index beside
 /// them, and refuses per its `[catalog] bind_check` mode.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
@@ -3382,9 +3380,9 @@ pub struct AdminCatalogBindCheck {
     pub last_at_ms: Option<AdminDecimalU64>,
 }
 
-/// /: one vulpine home subject (`kitchen/player`,
+/// One vulpine home subject (`kitchen/player`,
 /// `office/light`, `camera-1/car`) as the bridge last saw it. The subject
-/// is fox9-owned; what the upstream calls it lives in the adapter's map.
+/// is Vulpine's own; what the upstream calls it lives in the adapter's map.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[ts(export)]
@@ -4049,7 +4047,7 @@ pub struct AdminToolCatalogSnapshot {
     pub usage: Option<AdminUsageSnapshot>,
 }
 
-/// / contract 3: one verb on one home subject, as the
+/// One verb on one home subject, as the
 /// adapter's receipt reported it. Subjects, kinds and verbs are vulpine's
 /// vocabulary; `before`/`after` are the receipt's state summaries rendered
 /// as text ("on, 40%"); the upstream's ids never appear.
@@ -4138,7 +4136,8 @@ pub struct AdminHomeAction {
 
 /// One write into the operator's focused element. Counts and
 /// the verification only — the words never cross the socket back.
-/// /: one calendar read through the grant holder.
+///
+/// One calendar read through the grant holder.
 /// Titles and times are the operator's own: this shape exists for the
 /// owner-local Admin socket and the brain tool behind it, nothing else.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, TS)]
@@ -4537,7 +4536,7 @@ pub struct AdminFleetHost {
     /// A herdr server answered `api snapshot` on the host.
     pub herdr_server: bool,
     pub agents: Vec<AdminFleetAgent>,
-    /// (b): what the coding CLIs on the host say about their own
+    /// What the coding CLIs on the host say about their own
     /// quota, from the files they keep (Claude Code's usage cache, Codex's
     /// session rollouts). Each row is stamped with when the CLI learned it.
     #[serde(default)]
@@ -4601,7 +4600,7 @@ pub struct AdminFleetLogin {
     pub since: String,
 }
 
-/// (b): one quota window of one coding CLI on a fleet host —
+/// One quota window of one coding CLI on a fleet host —
 /// `claude 7d 45 %`, `codex 5h 12 %` — read from the CLI's own files.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
@@ -4669,7 +4668,7 @@ pub struct AdminFleetAgent {
     /// it from the pane pty's foreground process group (`herdr pane
     /// process-info`): `claude`, `codex`, `pi`, `shell`, `cargo`, … — a
     /// program word, never its arguments. Absent when herdr could not
-    /// answer, and on fox9-hook rows (the hook knows no pane).
+    /// answer, and on a session hook's rows (the hook knows no pane).
     #[serde(default)]
     pub foreground: Option<String>,
     /// The CI state of the agent's branch, copied from the fleet
@@ -4880,7 +4879,7 @@ pub struct AdminApprovalPending {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub rule: Option<String>,
-    /// / (enrolled gate): the hazard class of a
+    /// The hazard class of a
     /// signed-only request — `H1` (the lock's unlock), `H2` (a hazard home
     /// subject on its on or open verb) or `H3` (an agent permission answer,
     /// `pi_herdr_answer` on a permission prompt, read off its rule). Absent for
@@ -4927,7 +4926,7 @@ pub struct AdminApprovalRecord {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub rule: Option<String>,
-    /// /: as [`AdminApprovalPending::hazard_class`], kept on the
+    /// As [`AdminApprovalPending::hazard_class`], kept on the
     /// decided row.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
@@ -5141,7 +5140,7 @@ pub struct AdminFleetSnapshot {
     #[ts(optional)]
     pub rolls: Option<AdminRollReceipts>,
     /// Each host's route (`lan` or `fallback`) and its
-    /// fallback socket's state, from `fleetctl hosts-doctor --json` (/// the paths doctor in Rust, the same JSON) run on the gateway's host
+    /// fallback socket's state, from `fleetctl hosts-doctor --json` run on the gateway's host
     /// (cached, refreshed every minute). Absent before the first run, and
     /// from a gateway that predates it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -5627,7 +5626,7 @@ pub enum ClientControl {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         #[ts(optional = nullable)]
         utterance_id: Option<String>,
-        /// (docs/contracts/capture.v1.md): a capture the turn
+        /// See docs/contracts/capture.v1.md: a capture the turn
         /// carries to the brain: the bundle's manifest and up to eight
         /// annotated keyframes as images. Sent only to a gateway that offers
         /// `capture_attachment` (an older one would drop it and run the words
@@ -5780,7 +5779,7 @@ pub enum ClientControl {
     /// Additive; a client that never sends it simply gets "nothing to
     /// scratch".
     ///
-    /// (2026-10-04): the agent can refuse at the moment of
+    /// The agent can refuse at the moment of
     /// typing (the operator switched apps after the settle). The client then
     /// sends `refused` instead of `proof`, only to a gateway whose hello
     /// offers `dictation_insert_refused`. Both are optional (protocol 5): a
@@ -5856,7 +5855,7 @@ pub enum ClientControl {
         turn_id: String,
         playback_id: String,
         active: bool,
-        /// (stage 2a): how far into the turn's reply
+        /// How far into the turn's reply
         /// audio the client's output clock had reached, in milliseconds
         /// cumulative over the reply's chunks, at the capture end of the
         /// microphone frame this heartbeat follows — mapped through
@@ -5960,7 +5959,7 @@ pub enum ClientControl {
     ApprovalDeny {
         id: String,
     },
-    /// (enrolled gate): the Glyph opens an inject span before
+    /// The Glyph opens an inject span before
     /// the first chunk of `glyphctl inject-audio` PCM and closes it after the
     /// last, so the gateway marks the speech between as `source: inject` on
     /// the enrolled gate's rows and the verb tier rows (evidence only; it
@@ -5996,7 +5995,7 @@ pub enum ClientControl {
         #[ts(optional = nullable)]
         session_id: Option<String>,
     },
-    /// (answer-card.v1 addendum 2): what the frontend did
+    /// What the frontend did
     /// with one `render`: `drawn`, `refused` (its registry would not draw
     /// the body: `reason` names why) or `dropped` (it never showed it). The
     /// gateway counts it on the session's Admin row, traces it
@@ -6128,7 +6127,7 @@ pub enum ClientControl {
         #[ts(optional = nullable)]
         gpu_reason: Option<String>,
     },
-    /// (NOT DONE): what the frontend did with one `avatar_action`
+    /// What the frontend did with one `avatar_action`
     /// it was sent, by the event's `action_id`: `drawn`, or `refused` with
     /// its closed reason. `verb` is the action's verb as the frontend read
     /// it (one of the five, or `unknown`). The gateway counts it on the
@@ -6274,13 +6273,13 @@ pub enum ClientControl {
         #[ts(optional = nullable)]
         reason: Option<String>,
     },
-    /// (`wake_relay.rs`): a phone's signed registration for the wake relay, for the gateway to carry.
+    /// A phone's signed registration for the wake relay, for the gateway to carry.
     WakeRelay(WakeRelayForward),
-    /// (`peer_message.rs`): a message for another paired device. Feature `peer_messages`.
+    /// A message for another paired device. Feature `peer_messages`.
     PeerMessageSend(PeerMessageSend),
     /// The recipient's `delivered`, `read` or `heard` for one `peer_message`.
     PeerMessageAck(PeerMessageAck),
-    /// (`needs_you.rs`): answer a `needs_you` ask row: `option` (0-based), or none to skip. Feature
+    /// Answer a `needs_you` ask row: `option` (0-based), or none to skip. Feature
     /// `needs_you`; answered by `needs_you_answered`.
     NeedsYouAnswer {
         id: String,
@@ -6291,7 +6290,7 @@ pub enum ClientControl {
     /// The ScreenContext presence feed — the operator's front app on the frontend's machine as typed
     /// brain input: its bundle id, a coarse category (`editor`, `browser`, `terminal`, `chat`, `media`, `other`) and
     /// the seconds since the last keyboard or pointer input. Sampled by the Glyph on change (never faster than 1 Hz)
-    /// while its Operations > Brain switch "Share the front app with the brain" is on (the default since); an
+    /// while its Operations > Brain switch "Share the front app with the brain" is on (the default); an
     /// absent `context` is the switch turned off, and the gateway drops what it held. Never a window title, never text,
     /// never pixels. The gateway holds the latest and attaches it to each brain turn as `screen_context` (the trace's
     /// `presence_context_attached`, source `presence`; the Admin row's last attached context). Never answered: an
@@ -6304,8 +6303,7 @@ pub enum ClientControl {
         context: Option<ScreenContextFeed>,
     },
     /// The frontend's motion-plan switch (the Glyph's
-    /// Operations > Look > "Fox follows replies"). Since the owner's ruling of
-    /// 2026-10-22 the gateway asks the decision model's `motion_plan`
+    /// Operations > Look > "Fox follows replies"). The gateway asks the decision model's `motion_plan`
     /// question after every finished reply (`[decision_shadow] motion_plan`,
     /// on by default): `on: false` stops it for this session, `on: true`
     /// asks again. The station's config stays the ceiling (a config that is
@@ -6318,7 +6316,7 @@ pub enum ClientControl {
     MotionPlanSwitch {
         on: bool,
     },
-    /// (docs/contracts/file.v1.md): the bytes of a file this connection was shown (a
+    /// See docs/contracts/file.v1.md: the bytes of a file this connection was shown (a
     /// `file.v1` render to its own session or to the session it observes), by the SHA-256 the render named. Answered
     /// with `file_chunk` frames in order, or one `file_fetch_refused`.
     FileFetch {
@@ -6359,7 +6357,7 @@ pub enum ClientControl {
         #[ts(optional = nullable)]
         cohort_id: Option<u32>,
     },
-    /// (`steer_queue.rs`): queue `text` for the running brain turn: a steering message (taken in
+    /// Queue `text` for the running brain turn: a steering message (taken in
     /// after the turn's current tool calls), or with `follow_up` one taken in once the turn ends. At most
     /// `QUEUE_STEER_CHARS` characters; nothing is queued while no brain runs. Answered by the next `queue_update`;
     /// additive within protocol 5 behind the hello feature `steer_queue`.
@@ -6519,7 +6517,7 @@ pub struct FrontendCapabilities {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub room: Option<String>,
-    /// /: who owns each speech stage for this client.
+    /// Who owns each speech stage for this client.
     /// Absent = the gateway owns everything (today's Glyph).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
@@ -6529,13 +6527,13 @@ pub struct FrontendCapabilities {
     /// are ignored; the gateway sends only what was declared.
     #[serde(default)]
     pub features: Vec<String>,
-    /// (avatar-action.v1): the names the rig can draw, per
+    /// The names the rig can draw, per
     /// verb. Absent = verbs are checked by name only; a present list is
     /// closed (the gateway refuses any other argument `unknown_argument`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub avatar_vocabulary: Option<AvatarVocabulary>,
-    /// (answer-card.v1 addendum, 2026-10-14): the render
+    /// The render
     /// component kinds this frontend can draw (`RenderComponentKind` ids,
     /// `bar.v1` ...). Absent or empty = none: the gateway sends a `render`
     /// event only for a declared kind and drops the rest (`render_dropped`).
@@ -6561,7 +6559,7 @@ pub struct FrontendCapabilities {
     pub speech_offer: Option<Box<SpeechCapabilityOffer>>,
 }
 
-/// (avatar-action.v1): a rig's published names. A verb whose
+/// A rig's published names. A verb whose
 /// list is absent is unconstrained by name; `set_state` and `focus` take
 /// closed arguments and need no list.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default, TS)]
@@ -7001,7 +6999,7 @@ pub enum ServerEvent {
     Phase {
         phase: InteractionPhase,
     },
-    /// /: the embodiment presence — one event per real
+    /// The embodiment presence — one event per real
     /// transition, additive at protocol 3 (a client that does not know the
     /// type ignores it). `reason` is the transition's event name
     /// (`interrupted` for a barge-in); `seq` is the store generation, so a
@@ -7038,7 +7036,7 @@ pub enum ServerEvent {
         #[ts(optional)]
         brain_tool_panel: Option<PanelShape>,
     },
-    /// (vulpine §3.7): the snapshot a reconnecting client (or
+    /// The snapshot a reconnecting client (or
     /// the panel) redraws from — the presence, the live chips, the current
     /// mood key and the features this connection agreed on. Answers
     /// `ClientControl::GetState`; `presence` is `null` while the projection
@@ -7193,7 +7191,7 @@ pub enum ServerEvent {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         #[ts(optional = nullable)]
         utterance_id: Option<String>,
-        /// (docs/contracts/capture.v1.md): the capture the typed turn
+        /// See docs/contracts/capture.v1.md: the capture the typed turn
         /// carried, as counts and its id (no image, no word). Absent on every
         /// other turn and from an older gateway.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -7226,7 +7224,7 @@ pub enum ServerEvent {
     Error {
         code: String,
         message: String,
-        /// / (2026-10-04): the client command this
+        /// The client command this
         /// error answers, when it answers one by id — `read_fetch_cancelled`
         /// and `read_fetch_superseded` carry the cancelled page fetch's
         /// `start_read` `request_id`. Absent on every other error (optional:
@@ -7266,7 +7264,7 @@ pub enum ServerEvent {
         /// echoing its `request_id`. Absent on the progress the read emits by
         /// itself at each segment boundary — without it a client waiting on
         /// its own answer settles on whichever segment happened to land first
-        /// and reports the wrong position (seen live on v367).
+        /// and reports the wrong position.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         #[ts(optional = nullable)]
         request_id: Option<String>,
@@ -7298,7 +7296,7 @@ pub enum ServerEvent {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         #[ts(optional = nullable)]
         segment: Option<String>,
-        /// / (2026-10-04): `false` on the progress
+        /// `false` on the progress
         /// that answers a `reading_control stop` which found no read open
         /// (it cancelled a pending page fetch, or there was nothing to stop):
         /// no read is open, and the other fields carry no read (`entry_id`
@@ -7327,7 +7325,7 @@ pub enum ServerEvent {
         #[ts(optional = nullable, type = "number")]
         stable_chars: Option<u32>,
     },
-    /// /: the settled words of one dictation —
+    /// The settled words of one dictation —
     /// the hold's at release, or the spoken verb's. `source` says who
     /// types them (see `DictationSource`). `request_id` is the key the
     /// client's `dictation_inserted` and the gateway's `erase_last_insert`
@@ -7370,7 +7368,7 @@ pub enum ServerEvent {
         request_id: String,
         text: String,
         guard: DictationTidyGuard,
-        /// /: the style word the tidy applied
+        /// The style word the tidy applied
         /// (`clean`, `email`, `chat`, `code`) after the request → config →
         /// built-in resolution. Optional; an older gateway omits it.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -7524,7 +7522,7 @@ pub enum ServerEvent {
         failure: Option<String>,
         payload_retained: bool,
     },
-    /// (answer-card.v1 addendum, 2026-10-14): one typed visual
+    /// One typed visual
     /// component for the frontend's render panel, sent only to a frontend
     /// that declared `kind` in `render_kinds`. `render_id` is minted by the
     /// gateway; a later render with the same id replaces the earlier one in
@@ -7670,13 +7668,13 @@ pub enum ServerEvent {
     WebPushKey {
         key: String,
     },
-    /// (`wake_relay.rs`): the relay's answer to one `wake_relay`.
+    /// The relay's answer to one `wake_relay`.
     WakeRelayAnswer(WakeRelayAnswer),
-    /// (`peer_message.rs`): one message for this device, from another paired device.
+    /// One message for this device, from another paired device.
     PeerMessage(PeerMessage),
     /// Where one message this device sent is now (queued, delivered, read, heard, expired, refused).
     PeerMessageReceipt(PeerMessageReceipt),
-    /// (`needs_you.rs`): the whole list of agents waiting on the operator, at session start and on
+    /// The whole list of agents waiting on the operator, at session start and on
     /// every change, only to a frontend whose hello declared `needs_you`.
     NeedsYou {
         rows: Vec<NeedsYouRow>,
@@ -7686,7 +7684,7 @@ pub enum ServerEvent {
         id: String,
         outcome: String,
     },
-    /// (docs/contracts/frontend.v5.md "announce_cue"): the gateway has an announcement for the
+    /// See docs/contracts/frontend.v5.md "announce_cue": the gateway has an announcement for the
     /// operator and a frontend that asked for the cue is on the session that releases it. Textless, like the push and
     /// `announce_ready`: the announcement's `id`, its governor `source` (a closed snake_case word: `herdr_lifecycle`,
     /// `camera_event`, `alarm`, ...), whether it is `critical` (it breaks quiet hours) and whether it is spoken
@@ -7726,7 +7724,7 @@ pub enum ServerEvent {
         #[ts(optional = nullable)]
         text_end: Option<u32>,
     },
-    /// (docs/contracts/file.v1.md): one piece of a fetched file, `data` base64 of the bytes at
+    /// See docs/contracts/file.v1.md: one piece of a fetched file, `data` base64 of the bytes at
     /// `offset`; the file is whole at `offset + bytes == total`, and the receiver checks its SHA-256.
     FileChunk {
         sha256: String,
@@ -7741,7 +7739,7 @@ pub enum ServerEvent {
         sha256: String,
         reason: String,
     },
-    /// (docs/contracts/avatar-action.v1.md "Word timings for the mouth"): the `n`-th segment's last
+    /// See docs/contracts/avatar-action.v1.md "Word timings for the mouth": the `n`-th segment's last
     /// audio shipped; `audio_ms` is the PCM shipped for it. Sent as `tts_segment_started` is, after it.
     TtsSegmentShipped {
         turn_id: String,
@@ -7774,7 +7772,7 @@ pub enum ServerEvent {
     OrbStyle {
         style: String,
     },
-    /// (`steer_queue.rs`): the brain's queue for the running turn changed: its steering messages
+    /// The brain's queue for the running turn changed: its steering messages
     /// and follow-ups, in order, each bounded (`bounded_queue`). Both empty once the queue drains or is cleared. Only
     /// to a client whose hello declared `steer_queue` (and to an observer that declared it, inside `observed`);
     /// additive within protocol 5.
@@ -7886,7 +7884,7 @@ pub use admin_plain_fault::*;
 // the usage ledger's Admin projection.
 mod admin_usage;
 pub use admin_usage::*;
-// /: the room speakers' Admin projection (routed speaks, ambience plays).
+// The room speakers' Admin projection (routed speaks, ambience plays).
 mod admin_room_speakers;
 pub use admin_room_speakers::*;
 mod admin_camera_announce;
@@ -8011,7 +8009,7 @@ pub use proactive_card::*;
 #[cfg(feature = "json-schema")]
 pub mod json_schema; // docs/contracts/schema/, one JSON Schema per wire.
 #[cfg(feature = "roots")]
-pub mod roots; // the XDG roots, moved from admin_markers (which re-exports them).
+pub mod roots; // the XDG roots.
 
 /// The body of `bar.v1`, `sparkline.v1` and `line.v1`.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, TS)]
@@ -8108,7 +8106,7 @@ pub mod render_limits {
     pub const HEATMAP_COLUMNS_MAX: usize = 48;
     pub const HEATMAP_ROWS_MAX: usize = 24;
     pub const HEATMAP_CELLS_MAX: usize = 600;
-    /// (`card.v1`): the card's slots.
+    /// The card's slots.
     pub const CARD_BLOCKS_MAX: usize = 4;
     pub const SUMMARY_MAX: usize = 160;
     pub const SUBTITLE_MAX: usize = 80;
@@ -8152,7 +8150,7 @@ pub mod render_limits {
     /// The projections: a block's one line, and the table's rows.
     pub const BLOCK_TEXT_MAX: usize = 160;
     pub const CARD_TABLE_PROJECTION_ROWS: usize = 50;
-    /// (`template.v1`): a template's folder name, the
+    /// A template's folder name, the
     /// block's one line, each compiled SVG's bytes and its side in points.
     pub const TEMPLATE_NAME_MAX: usize = 40;
     pub const TEMPLATE_TEXT_MAX: usize = 160;
@@ -8224,9 +8222,9 @@ mod render_tests;
 mod rig_report_tests;
 
 /// The Glyph's footprint report and the
-/// appended Admin fields (rows 595, 535`stage.kinds`): optional,
+/// appended Admin fields (`stage.kinds` among them): optional,
 /// absent on an older wire, never serialized when unset.
-/// the gpu orb's probe result rides the footprint
+/// The gpu orb's probe result rides the footprint
 /// report and the Admin's kept report, appended and optional.
 #[cfg(test)]
 mod gpu_probe_tests;

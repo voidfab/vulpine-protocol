@@ -1,5 +1,4 @@
-//! [`render_card`] against the page's own vectors
-//! (packages/vulpine-voice-ui-state/tests/frameCard.test.ts), so the native
+//! [`render_card`] against the page's own vectors, so the native
 //! overlay draws every kind with the words the page drew.
 
 use serde_json::{json, Value};

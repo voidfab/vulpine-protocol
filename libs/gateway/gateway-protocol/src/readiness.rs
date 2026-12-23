@@ -41,7 +41,7 @@ pub enum ReadinessReason {
     QualificationFailed,
 }
 
-/// (2026-10-11): an Admin session row's owner readiness,
+/// An Admin session row's owner readiness,
 /// one slot per [`ReadinessOwner`]; a slot is absent until that owner's
 /// first change on the connection (an owner never changed is ready).
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq, Eq, TS)]

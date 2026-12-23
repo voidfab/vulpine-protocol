@@ -1,5 +1,5 @@
 {
- "_doc": "llama-server b12359 (b1b770d90) /completion reply to benchmarks/fixtures/decision.v1/golden/systemone-request.json as tools/verbs/logprob_server.py sends it (qev-labels-v2, thinking off, n_probs 256, temperature 0), OneJev1.6-0.8B.Q8_0.gguf @ mradermacher/OneJev1.6-0.8B-GGUF 54f205a5, laptop, 2026-11-15. Trimmed to the fields the adapter reads.",
+ "_doc": "llama-server b12359 (b1b770d90) /completion reply to benchmarks/fixtures/decision.v1/golden/systemone-request.json as a small decision.v1 shim sends it (qev-labels-v2, thinking off, n_probs 256, temperature 0), OneJev1.6-0.8B.Q8_0.gguf @ mradermacher/OneJev1.6-0.8B-GGUF 54f205a5, laptop, 2026-11-15. Trimmed to the fields the adapter reads.",
  "slot_ids": [
   32,
   33,

@@ -229,6 +229,36 @@ export function readValidOutputTimestamp(ctx: AudioContext): { contextTime: numb
   return { contextTime, performanceTime };
 }
 
+function isValidPlaybackHistoryEntry(entry: PlaybackHistoryEntry): boolean {
+  return Number.isFinite(entry.startAt)
+    && Number.isFinite(entry.endAt)
+    && entry.endAt > entry.startAt
+    && Number.isFinite(entry.sampleRate)
+    && entry.sampleRate > 0
+    && entry.samples instanceof Float32Array;
+}
+
+function mixEntryIntoWindow(
+  output: Float32Array,
+  entry: PlaybackHistoryEntry,
+  windowStart: number,
+  captureAt: number,
+  sampleRate: number,
+) {
+  const overlapStart = Math.max(windowStart, entry.startAt);
+  const overlapEnd = Math.min(captureAt, entry.endAt);
+  if (overlapStart >= overlapEnd) return;
+  const firstOutput = Math.max(0, Math.floor((overlapStart - windowStart) * sampleRate));
+  const lastOutput = Math.min(output.length, Math.ceil((overlapEnd - windowStart) * sampleRate));
+  for (let outputIndex = firstOutput; outputIndex < lastOutput; outputIndex += 1) {
+    const at = windowStart + outputIndex / sampleRate;
+    const sourceIndex = Math.floor((at - entry.startAt) * entry.sampleRate);
+    if (sourceIndex < 0 || sourceIndex >= entry.samples.length) continue;
+    const sample = entry.samples[sourceIndex];
+    if (Number.isFinite(sample)) output[outputIndex] += sample;
+  }
+}
+
 export function mixPlaybackReferenceWindow(
   history: readonly PlaybackHistoryEntry[],
   windowStart: number,
@@ -236,20 +266,14 @@ export function mixPlaybackReferenceWindow(
   sampleRate: number,
   historySamples: number,
 ): Float32Array {
+  if (!Number.isSafeInteger(historySamples) || historySamples <= 0) return new Float32Array(0);
   const output = new Float32Array(historySamples);
+  if (!Number.isFinite(windowStart) || !Number.isFinite(captureAt) || !Number.isFinite(sampleRate) || sampleRate <= 0 || windowStart >= captureAt) {
+    return output;
+  }
   for (const entry of history) {
-    const overlapStart = Math.max(windowStart, entry.startAt);
-    const overlapEnd = Math.min(captureAt, entry.endAt);
-    if (overlapStart >= overlapEnd) continue;
-    const firstOutput = Math.max(0, Math.floor((overlapStart - windowStart) * sampleRate));
-    const lastOutput = Math.min(output.length, Math.ceil((overlapEnd - windowStart) * sampleRate));
-    for (let outputIndex = firstOutput; outputIndex < lastOutput; outputIndex += 1) {
-      const at = windowStart + outputIndex / sampleRate;
-      const sourceIndex = Math.floor((at - entry.startAt) * entry.sampleRate);
-      if (sourceIndex >= 0 && sourceIndex < entry.samples.length) {
-        output[outputIndex] += entry.samples[sourceIndex];
-      }
-    }
+    if (!isValidPlaybackHistoryEntry(entry)) continue;
+    mixEntryIntoWindow(output, entry, windowStart, captureAt, sampleRate);
   }
   return output;
 }
@@ -260,10 +284,14 @@ export function findReferenceOwner(
   active: boolean,
   echoTailSeconds: number,
 ): PlaybackHistoryEntry | undefined {
+  if (!Number.isFinite(captureAt) || !Number.isFinite(echoTailSeconds) || echoTailSeconds < 0) return undefined;
   return history
-    .filter((entry) => (active
-      ? captureAt >= entry.startAt && captureAt < entry.endAt
-      : captureAt >= entry.endAt && captureAt < entry.endAt + echoTailSeconds))
+    .filter((entry) => {
+      if (!Number.isFinite(entry.startAt) || !Number.isFinite(entry.endAt) || entry.endAt < entry.startAt) return false;
+      return active
+        ? captureAt >= entry.startAt && captureAt < entry.endAt
+        : captureAt >= entry.endAt && captureAt < entry.endAt + echoTailSeconds;
+    })
     .sort((left, right) => (active ? right.startAt - left.startAt : right.endAt - left.endAt))[0];
 }
 
@@ -272,15 +300,29 @@ export function computeReferencePlayoutStamp(
   owner: PlaybackHistoryEntry | undefined,
   captureAt: number,
 ): { playedMs?: number; mediaChunks?: number } {
-  if (!owner) return {};
+  if (!owner || !Number.isFinite(captureAt)) return {};
   const sounded = history
-    .filter((entry) => entry.turnId === owner.turnId && entry.startAt <= captureAt)
+    .filter((entry) => entry.turnId === owner.turnId
+      && Number.isFinite(entry.startAt)
+      && Number.isFinite(entry.endAt)
+      && entry.endAt >= entry.startAt
+      && entry.startAt <= captureAt)
     .sort((left, right) => right.startAt - left.startAt)[0];
   if (!sounded) return {};
   const within = Math.min(Math.max(captureAt - sounded.startAt, 0), sounded.endAt - sounded.startAt);
+  const mediaStart = typeof sounded.mediaStartSeconds === 'number'
+    && Number.isFinite(sounded.mediaStartSeconds)
+    && sounded.mediaStartSeconds >= 0
+    ? sounded.mediaStartSeconds
+    : 0;
+  const chunkIndex = typeof sounded.chunkIndex === 'number'
+    && Number.isSafeInteger(sounded.chunkIndex)
+    && sounded.chunkIndex >= 0
+    ? sounded.chunkIndex
+    : 0;
   return {
-    playedMs: ((sounded.mediaStartSeconds ?? 0) + within) * 1000,
-    mediaChunks: (sounded.chunkIndex ?? 0) + 1,
+    playedMs: (mediaStart + within) * 1000,
+    mediaChunks: chunkIndex + 1,
   };
 }
 
@@ -640,8 +682,9 @@ export class MicrophonePcmStreamer {
     ) {
       const out = new Float32Array(this.pendingSamples.splice(0, this.sendChunkSamples));
       const frameCaptureEndTime = captureEndTime - this.pendingSamples.length / this.sampleRate;
-      const capturedAtPerformanceMs =
-        performance.now() - (this.audioContext.currentTime - frameCaptureEndTime) * 1000;
+      const nowMs = performance.now();
+      const rawCapturedAt = nowMs - (this.audioContext.currentTime - frameCaptureEndTime) * 1000;
+      const capturedAtPerformanceMs = Number.isFinite(rawCapturedAt) ? rawCapturedAt : nowMs;
       const frameLevel = finiteRmsLevel(out);
       this.chunksSent += 1;
       this.onAudioFrameCb?.({
@@ -754,8 +797,9 @@ export class MicrophonePcmStreamer {
 
   getInputVolume(): number {
     if (!this.analyser || !this.listening) return 0;
-    const data = new Uint8Array(this.analyser.frequencyBinCount);
-    if (data.length === 0) return 0;
+    const binCount = this.analyser.frequencyBinCount;
+    if (!Number.isSafeInteger(binCount) || binCount <= 0) return 0;
+    const data = new Uint8Array(binCount);
     this.analyser.getByteFrequencyData(data);
     let sum = 0;
     for (let i = 0; i < data.length; i += 1) sum += data[i];

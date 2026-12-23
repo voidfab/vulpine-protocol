@@ -1,4 +1,4 @@
-//! (docs/contracts/hooks.v1.md): the Hook consumers card. One row per `hook_consumer`
+//! See docs/contracts/hooks.v1.md: the Hook consumers card. One row per `hook_consumer`
 //! Catalog entry under the runtime root (the brain's catalog): its kind, the boundaries it declares,
 //! its admission (or the closed refusal reason), its switch (`enabled`, the one write: `SetHookConsumer`), whether a
 //! session bound it since the gateway started, its deliveries counted by disposition and its newest receipts. Ids,

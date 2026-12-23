@@ -8,13 +8,13 @@ fn fresh_dir(tag: &str) -> std::path::PathBuf {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_nanos();
-    let dir = std::env::temp_dir().join(format!("fv113-upd-{tag}-{}-{nonce}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("test-upd-{tag}-{}-{nonce}", std::process::id()));
     fs::create_dir_all(&dir).unwrap();
     dir
 }
 
 #[test]
-fn fv113_gate_cache_key_binds_offer_url() {
+fn gate_cache_key_binds_offer_url() {
     let gate = Gate::default();
     let running = Running {
         version: "99".into(),
@@ -49,7 +49,7 @@ fn fv113_gate_cache_key_binds_offer_url() {
 }
 
 #[test]
-fn fv113_single_app_treats_app_extension_case_insensitively() {
+fn single_app_treats_app_extension_case_insensitively() {
     let dir = fresh_dir("apps");
     fs::create_dir_all(dir.join("Good.app")).unwrap();
     fs::create_dir_all(dir.join("Extra.APP")).unwrap();

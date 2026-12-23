@@ -1,10 +1,9 @@
-//! (packs), the slice's first RED: design §4's three manifests and 's ten tampered variants,
-//! with the same refusal words, in the same order, as the prototype printed
-//! (the prototype leaves the tree with this slice).
+//! The design's three example manifests and ten tampered variants of them,
+//! with the same refusal words, in the same order, as the first prototype printed.
 //!
 //! The fixtures are the design's examples verbatim except each inline file's sha256: the design hashed today's repo
 //! files (which change weekly), the fixtures hash a stand-in (`<component>/<path> stand-in\n`) so the parity does not
-//! break when someone edits fox9-report. The bundled catalog is a fixed set of ids the prototype read from the repo.
+//! break when someone edits a bundled tool. The bundled catalog is a fixed set of ids the prototype read from the repo.
 
 use std::collections::BTreeMap;
 

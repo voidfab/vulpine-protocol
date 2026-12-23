@@ -3,8 +3,9 @@ name = "vulpine-gateway-client"
 version = "0.1.0"
 description = "The shell-neutral Rust client of the Voice Gateway: the WebSocket worker, the owner bind, backoff, the receive-silence watchdog, binary PCM and the pending-request map"
 edition.workspace = true
-license = "MIT OR Apache-2.0"
-repository = "https://github.com/voidfab/vulpine-protocol"
+license.workspace = true
+repository.workspace = true
+publish = false
 
 # The dependency rule: this crate depends on libs/gateway/gateway-protocol and the async transport only. No
 # UI crate, no gateway crate: a GPUI shell, a TUI and an iOS FFI link it and cannot reach gateway-owned

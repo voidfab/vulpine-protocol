@@ -1,4 +1,4 @@
-//! (docs/contracts/frontend.v5.md "panel_control"): the brain shows, hides or closes the
+//! See docs/contracts/frontend.v5.md "panel_control": the brain shows, hides or closes the
 //! conversation panel on the frontend that asked, appended within protocol 5. Two closed words and nothing else.
 
 use serde_json::json;

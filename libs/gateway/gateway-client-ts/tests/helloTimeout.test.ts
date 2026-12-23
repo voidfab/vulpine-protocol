@@ -11,7 +11,7 @@ import {
   type HarnessJsonRecord as JsonRecord,
 } from './clientHarness';
 
-// (ledgers 862, 863, 884; IDEAS and NOT DONE): the
+// The
 // link tells the truth. A socket that is accepted and never says hello is timed
 // out (`helloTimeoutMs`, default 5 s) and redialed on the backoff, not held
 // unlinked; a connection failure before any session is a typed `error`

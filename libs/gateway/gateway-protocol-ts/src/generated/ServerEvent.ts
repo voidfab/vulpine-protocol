@@ -172,7 +172,7 @@ replaces?: TranscriptRevision | null,
  */
 utterance_id?: string | null,
 /**
- * (docs/contracts/capture.v1.md): the capture the typed turn
+ * See docs/contracts/capture.v1.md: the capture the typed turn
  * carried, as counts and its id (no image, no word). Absent on every
  * other turn and from an older gateway.
  */
@@ -183,7 +183,7 @@ capture?: CaptureSummary | null, } | { "type": "turn_completed", turn_id: string
  */
 asked_question: boolean, } | { "type": "audio_reset", reason: string | null, } | { "type": "audio_chunk", turn_id: string, index: string, byte_len: number, sample_rate_hz: number, channels: number, } | { "type": "error", code: string, message: string,
 /**
- * / (2026-10-04): the client command this
+ * The client command this
  * error answers, when it answers one by id — `read_fetch_cancelled`
  * and `read_fetch_superseded` carry the cancelled page fetch's
  * `start_read` `request_id`. Absent on every other error (optional:
@@ -208,7 +208,7 @@ action_id?: string | null, } | { "type": "frontend_tools_negotiated", tools: Arr
  * echoing its `request_id`. Absent on the progress the read emits by
  * itself at each segment boundary — without it a client waiting on
  * its own answer settles on whichever segment happened to land first
- * and reports the wrong position (seen live on v367).
+ * and reports the wrong position.
  */
 request_id?: string | null,
 /**
@@ -232,7 +232,7 @@ position: string,
  */
 segment?: string | null,
 /**
- * / (2026-10-04): `false` on the progress
+ * `false` on the progress
  * that answers a `reading_control stop` which found no read open
  * (it cancelled a pending page fetch, or there was nothing to stop):
  * no read is open, and the other fields carry no read (`entry_id`
@@ -279,7 +279,7 @@ expected_bundle_id?: string | null,
  */
 actual_bundle_id?: string | null, } | { "type": "dictation_tidy", request_id: string, text: string, guard: DictationTidyGuard,
 /**
- * /: the style word the tidy applied
+ * The style word the tidy applied
  * (`clean`, `email`, `chat`, `code`) after the request → config →
  * built-in resolution. Optional; an older gateway omits it.
  */

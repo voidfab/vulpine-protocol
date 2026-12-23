@@ -15,7 +15,7 @@ import {
   restoreHarnessGlobals,
 } from './clientHarness';
 
-// / /: the settle, the review frames and
+// The settle, the review frames and
 // the insert / erase round trip, all optional protocol-5 frames.
 
 describe('server frames by shape', () => {

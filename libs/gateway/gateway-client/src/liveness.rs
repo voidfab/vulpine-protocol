@@ -1,4 +1,4 @@
-//! The receive-silence watchdog ('s rule, the same numbers as the
+//! The receive-silence watchdog (the same rule and numbers as the
 //! TypeScript Client Core): every frame received stamps the clock; after 5 s
 //! with nothing received the client sends `get_state` (any frame answers it),
 //! and when nothing arrives within 15 s of that probe the socket is closed

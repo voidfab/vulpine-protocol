@@ -3,7 +3,7 @@ import type { AdminRenderCallsClosed } from "./AdminRenderCallsClosed";
 import type { AdminRenderReceipts } from "./AdminRenderReceipts";
 
 /**
- * (render frame): one session's render routing on its Admin
+ * One session's render routing on its Admin
  * row. `kinds` are the declared `RenderComponentKind` ids the gateway knows
  * (unknown names are not shown); `sent` and `dropped` count since the
  * frontend bound; `last_kind` / `last_dropped` describe the latest render
@@ -31,8 +31,8 @@ receipts?: AdminRenderReceipts | null,
 last_producer?: string | null,
 /**
  * The brain's `pi_show_render` calls the gateway
- * closed with no result because their turn ended or was cut
- * . Absent until the first close and from an older
+ * closed with no result because their turn ended or was cut.
+ * Absent until the first close and from an older
  * gateway.
  */
 calls_closed?: AdminRenderCallsClosed | null, };

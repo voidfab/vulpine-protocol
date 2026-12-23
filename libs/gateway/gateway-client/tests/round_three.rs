@@ -1,5 +1,5 @@
 //! The client crate's round 3 against a fake gateway over
-//! the in-memory pipe (the dialer seam). live check of the observe mode
+//! the in-memory pipe (the dialer seam): a live check of the observe mode
 //! (a phone shell following the Glyph's session) as a fixture: the observer
 //! binds as role ui, asks to observe once per bind, draws the observed turn
 //! and dialog as marked lines, and answers the dialog with the observed

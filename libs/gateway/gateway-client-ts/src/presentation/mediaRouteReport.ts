@@ -8,6 +8,7 @@
  * generation asked for the system default or a chosen device.
  */
 import type { ClientControl } from '@voidfab/vulpine-protocol';
+import { isPlainObject, ownProp } from '#textBoundary';
 
 /** The hello feature both sides name. */
 export const MEDIA_ROUTE_REPORT_FEATURE = 'media_route_report';
@@ -39,16 +40,21 @@ export type MediaRouteHealth = {
 export const MEDIA_ROUTE_MAX_GENERATION = 0xffff_ffff;
 
 const known = <T extends string>(words: readonly T[], value: unknown): value is T =>
-  typeof value === 'string' && (/* SAFETY: runtime contract guarantees narrowed type at this boundary */ words as readonly string[]).includes(value);
+  typeof value === 'string' && words.some((word) => word === value);
 
 /** The `media_route_report` control for `health`, or null when it is outside the gateway's bounds (a word it does not
  * know, a generation below 1 or past the wire's u32). */
 export function mediaRouteReportControl(health: MediaRouteHealth | null | undefined): ClientControl | null {
-  if (!health || typeof health !== 'object' || Array.isArray(health)) return null;
-  const { route, generation, state, selection } = health;
+  if (!isPlainObject(health)) return null;
+  const route = ownProp(health, 'route');
+  const generation = ownProp(health, 'generation');
+  const state = ownProp(health, 'state');
+  const selection = ownProp(health, 'selection');
   if (!known(MEDIA_ROUTES, route) || !known(MEDIA_ROUTE_STATES, state) || !known(MEDIA_ROUTE_SELECTIONS, selection)) {
     return null;
   }
-  if (!Number.isInteger(generation) || generation < 1 || generation > MEDIA_ROUTE_MAX_GENERATION) return null;
+  if (typeof generation !== 'number' || !Number.isInteger(generation) || generation < 1 || generation > MEDIA_ROUTE_MAX_GENERATION) {
+    return null;
+  }
   return { type: 'media_route_report', route, generation, state, selection };
 }

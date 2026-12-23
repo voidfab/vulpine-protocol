@@ -1,0 +1,26 @@
+# A read tool's manifest: the call is get {range}.
+schema = "vulpine.tool.v1"
+name = "pi_calendar_today"
+version = "2.0.0"
+purpose = "The operator's own calendar: today, tomorrow or the next seven days"
+tags = ["agenda", "calendar", "schedule"]
+latency_budget_ms = 3000
+guide = "guide.md"
+guide_pinned = false
+
+[handler]
+kind = "pi_extension"
+
+[capabilities]
+set = ["files"]
+
+[receipt]
+fields = ["range", "ok", "count", "reason", "legacy_action"]
+
+[errors]
+codes = ["no_calendar_grant"]
+
+[actions.get]
+summary = "the events in a range: titles, times and calendar names"
+approval = "free"
+args.range = { type = "enum", values = ["today", "tomorrow", "week"], doc = "which days (default today)" }

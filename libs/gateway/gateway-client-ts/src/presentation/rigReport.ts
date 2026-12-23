@@ -7,7 +7,7 @@
  * it took).
  */
 import type { AvatarRigDecode, AvatarRigKind, ClientControl } from '@voidfab/vulpine-protocol';
-import { isBoundedSingleLineWord } from '#textBoundary';
+import { isBoundedSingleLineWord, isPlainObject, ownProp } from '#textBoundary';
 
 /** The rig as a skin reports it (Vigil's `rigReport`). */
 export type RigReport = {
@@ -16,13 +16,13 @@ export type RigReport = {
   state?: string | null;
   decode?: AvatarRigDecode | null;
   decodeMs?: number | null;
-  /**: the bytes the drawn clip's decoded frames hold. */
+  /** The bytes the drawn clip's decoded frames hold. */
   heldBytes?: number | null;
-  /**: the snapshot scale in percent (25, 50, 100). */
+  /** The snapshot scale in percent (25, 50, 100). */
   scalePct?: number | null;
-  /**: what a face rig painted for the state when its art folds it (`sleepy` drawn as `sad`). */
+  /** What a face rig painted for the state when its art folds it (`sleepy` drawn as `sad`). */
   drawnAs?: string | null;
-  /**: a face rig's mood layer: the gateway's mood and the emotion the rig folds it onto. */
+  /** A face rig's mood layer: the gateway's mood and the emotion the rig folds it onto. */
   mood?: { name: string; foldsTo: string } | null;
 };
 
@@ -43,7 +43,7 @@ const RIG_DECODES: readonly AvatarRigDecode[] = ['img', 'still', 'image_decoder'
  */
 export const RIG_FACE_FEATURE = 'rig_face';
 
-/**: the gateway's bound on the held bytes (4 GiB). */
+/** The gateway's bound on the held bytes (4 GiB). */
 export const RIG_HELD_BYTES_MAX = 2 ** 32;
 
 /**
@@ -55,7 +55,7 @@ export const RIG_HELD_BYTES_MAX = 2 ** 32;
  */
 export const RIG_DECODE_UNDER_PASS_FEATURE = 'rig_decode_under_pass';
 
-/**: the report as this gateway reads it: `img_under_pass` is `img` to a gateway that does not offer the word. */
+/** The report as this gateway reads it: `img_under_pass` is `img` to a gateway that does not offer the word. */
 export function rigReportForGateway(control: ClientControl | null, features: ReadonlySet<string>): ClientControl | null {
   if (!control || control.type !== 'rig_report') return control;
   // a face report goes only to a gateway that reads the face words.
@@ -69,55 +69,66 @@ export const RIG_WORD_MAX_CHARS = 64;
 /** The gateway's bound on a decode time (ms). */
 export const RIG_DECODE_MAX_MS = 600_000;
 
-function rigWord(word: string | null | undefined): string | null | false {
+function rigWord(word: unknown): string | null | false {
   if (word === null || word === undefined) return null;
   return isBoundedSingleLineWord(word, RIG_WORD_MAX_CHARS) ? word : false;
 }
 
-/**: the decoded memory and its scale; outside the gateway's bounds they are left off, not the report. */
-function rigMemoryWire(report: RigReport): { held_bytes?: number; scale_pct?: number } {
-  const heldBytes = report.heldBytes;
+/** The decoded memory and its scale; outside the gateway's bounds they are left off, not the report. */
+function rigMemoryWire(report: object): { held_bytes?: number; scale_pct?: number } {
+  const heldBytes = ownProp(report, 'heldBytes');
   if (typeof heldBytes !== 'number' || !Number.isSafeInteger(heldBytes) || heldBytes <= 0 || heldBytes > RIG_HELD_BYTES_MAX) return {};
-  const scalePct = report.scalePct;
+  const scalePct = ownProp(report, 'scalePct');
   const scaled = typeof scalePct === 'number' && Number.isInteger(scalePct) && scalePct >= 1 && scalePct <= 100;
   return scaled ? { held_bytes: heldBytes, scale_pct: scalePct } : { held_bytes: heldBytes };
 }
 
-/**: a face rig's mood layer; one outside the rig word rule is left off, not the report. */
-function rigMoodWire(mood: RigReport['mood']): { mood?: { name: string; folds_to: string } } {
-  if (!mood) return {};
-  const name = rigWord(mood.name);
-  const foldsTo = rigWord(mood.foldsTo);
+/** A face rig's mood layer; one outside the rig word rule is left off, not the report. */
+function rigMoodWire(mood: unknown): { mood?: { name: string; folds_to: string } } {
+  if (!isPlainObject(mood)) return {};
+  const name = rigWord(ownProp(mood, 'name'));
+  const foldsTo = rigWord(ownProp(mood, 'foldsTo'));
   return typeof name === 'string' && typeof foldsTo === 'string' ? { mood: { name, folds_to: foldsTo } } : {};
 }
 
 /** The decode time in whole ms (capped), null when absent, false when it is not a time. */
-function rigDecodeMs(ms: number | null | undefined): number | null | false {
+function rigDecodeMs(ms: unknown): number | null | false {
   if (ms === null || ms === undefined) return null;
-  return Number.isFinite(ms) && ms >= 0 ? Math.min(RIG_DECODE_MAX_MS, Math.round(ms)) : false;
+  return typeof ms === 'number' && Number.isFinite(ms) && ms >= 0 ? Math.min(RIG_DECODE_MAX_MS, Math.round(ms)) : false;
+}
+
+function parseRigKind(value: unknown): AvatarRigKind | null {
+  return RIG_KINDS.find((candidate) => candidate === value) ?? null;
+}
+
+function parseRigDecode(value: unknown): AvatarRigDecode | null | false {
+  if (value === null || value === undefined) return null;
+  return RIG_DECODES.find((candidate) => candidate === value) ?? false;
 }
 
 /** The `rig_report` control for `report`, or null when it is outside the wire's shape. */
 export function rigReportControl(report: RigReport): ClientControl | null {
-  if (!report || typeof report !== 'object' || Array.isArray(report) || !RIG_KINDS.includes(report.kind)) return null;
-  const manifestId = rigWord(report.manifestId);
-  const state = rigWord(report.state);
-  const drawnAs = rigWord(report.drawnAs);
+  if (!isPlainObject(report)) return null;
+  const kind = parseRigKind(ownProp(report, 'kind'));
+  if (kind === null) return null;
+  const manifestId = rigWord(ownProp(report, 'manifestId'));
+  const state = rigWord(ownProp(report, 'state'));
+  const drawnAs = rigWord(ownProp(report, 'drawnAs'));
   if (manifestId === false || state === false || drawnAs === false) return null;
-  const decode = report.decode ?? null;
-  if (decode !== null && !RIG_DECODES.includes(decode)) return null;
-  const decodeMs = rigDecodeMs(report.decodeMs);
+  const decode = parseRigDecode(ownProp(report, 'decode'));
+  if (decode === false) return null;
+  const decodeMs = rigDecodeMs(ownProp(report, 'decodeMs'));
   if (decodeMs === false) return null;
   return {
     type: 'rig_report',
-    kind: report.kind,
+    kind,
     ...(manifestId !== null ? { manifest_id: manifestId } : {}),
     ...(state !== null ? { state } : {}),
     ...(decode !== null ? { decode } : {}),
     ...(decodeMs !== null ? { decode_ms: decodeMs } : {}),
     ...rigMemoryWire(report),
     ...(drawnAs !== null ? { drawn_as: drawnAs } : {}),
-    ...rigMoodWire(report.mood),
+    ...rigMoodWire(ownProp(report, 'mood')),
   };
 }
 

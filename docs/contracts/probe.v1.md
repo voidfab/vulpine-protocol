@@ -1,12 +1,10 @@
 # probe.v1 — the per-utterance probe record beside utterance.v1
 
-- Status: **built, on by default** (`[utterance] probe`, which needs `[utterance] rows`). The record and its switch.
-  Nothing reads it as behavior; it is the training record (lens 1: every data point the audio gives is recorded, so
+- Status: **built, on by default** (`[utterance] probe`, which needs `[utterance] rows`). Nothing reads it as behavior; it is the training record (every data point the audio gives is recorded, so
   fine-tunes, models and algorithms can be built from it later).
 - The types: `ProbeRecord` and its blocks in `libs/gateway/gateway-protocol/src/probe.rs`. ts-rs generates the TypeScript bindings
   into `libs/gateway/gateway-protocol-ts`.
-- The writer: the gateway, called by the utterance writer
-  (the gateway).
+- The writer: the gateway, called by the utterance writer.
 
 ## The rules
 
@@ -18,8 +16,7 @@
 - **Numbers only.** Numbers and closed words. No audio, no transcript word, no name. The record joins its
   utterance row by `turn_id` and is kept per `device_key`, as utterance.v1 is.
 - **Versioned per block.** Every block carries a `version` word. A refit basis, a calibrated rule or a new extractor
-  bumps that block's word, not the record's schema. A new field is optional and appended at the end of its block
-, so a probe.v1 reader keeps working.
+  bumps that block's word, not the record's schema. A new field is optional and appended at the end of its block, so a probe.v1 reader keeps working.
 - **Reserved, never faked.** A number this build cannot measure honestly is absent, and the block says why.
 
 ## The record
@@ -53,7 +50,7 @@ spans whose end is the furthest end so far, so a nested word never opens a gap.
 period), `cpps_db` (Hillenbrand's cepstral peak over its regression line, smoothed 3 x 3, on this extractor's scale),
 `h1h2_db` (uncorrected for formants), their medians; `frames`; `shares` (modal, breathy, creaky under the
 three-threshold rule: creaky HNR < 10, CPPS < 5, H1-H2 < 0; breathy HNR < 10, H1-H2 > 10). `class` is reserved and
-absent until CPPS is calibrated against a Praat-scale oracle (`cpps_calibrated` false; the spike's rule read
+absent until CPPS is calibrated against a Praat-scale oracle (`cpps_calibrated` false; the first trial's rule read
 1054 / 1056 clips modal). `h1h2_corrected` is false. `rd` (the LF shape) is reserved and absent.
 
 **contour.** Two functional-PCA scores per channel (F0 in semitones re the utterance's voiced median, energy in dB re

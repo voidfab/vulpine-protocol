@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { avatarReceipt, type AvatarDeclaration } from '../src/presentation'
 
-// (docs/contracts/avatar-action.v1.md): the Client Core's receipt
+// See docs/contracts/avatar-action.v1.md: the Client Core's receipt
 // for a received avatar action against its own declaration. The first rig
 // vocabulary is vulpi clip rig (the web frontend).
 

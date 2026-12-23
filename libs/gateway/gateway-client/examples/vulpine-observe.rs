@@ -1,5 +1,4 @@
-//! Follow another live session from a phone shell (
-//! observe-session mode). Binds the gateway as kind codec, role
+//! Follow another live session from a phone shell (observe-session mode). Binds the gateway as kind codec, role
 //! ui (text only: nothing captured, nothing played, no session of its own),
 //! asks to observe once per bind, and prints the observed session's
 //! transcript, reply and dialogs as marked lines (`◦ You`, `◦ Fox`, `◦ ask`).

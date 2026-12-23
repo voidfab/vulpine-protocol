@@ -1,4 +1,4 @@
-//! (`template.v1`): the template block's own shape. The
+//! The template block's own shape. The
 //! data's fields belong to the template (the gateway checks them against its
 //! schema); this crate checks the name, the line, that the data is an object,
 //! and that a compiled SVG is one bounded, inert drawing.

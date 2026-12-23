@@ -2,7 +2,7 @@
 import type { AdminDecimalU64 } from "./AdminDecimalU64";
 
 /**
- * (ledgers 517, 518, 637): a close report as the Brain section shows it.
+ * A close report as the Brain section shows it.
  */
 export type AdminBrainClose = {
 /**

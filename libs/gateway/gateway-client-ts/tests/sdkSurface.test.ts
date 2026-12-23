@@ -1,4 +1,4 @@
-// (community clients): the Glyph's page was the only importer of these Client Core
+// The Glyph's page was the only importer of these Client Core
 // exports. They stay as public SDK surface for a client someone else writes, so each is held here, in its own
 // package: the parsers by their behaviour, the types by a value of their shape run through the code that reads them.
 import { describe, expect, test } from 'bun:test';

@@ -286,7 +286,7 @@ describe('playback output survives reconnects', () => {
     expect(timers).toHaveLength(0);
   });
 
-  // (2026-10-04): the hand-off between a retired output and
+  // The hand-off between a retired output and
   // the enqueue waiting on it.
   test('an output retired while an enqueue waits on its resume does not throw; the chunk plays on a fresh one', async () => {
     const { player, events, fire, advance } = manualPlayer();

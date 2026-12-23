@@ -1,10 +1,9 @@
 # hardpoint.v1 — a typed runtime slot, the implementation a user binds into it, and the qualification before ready
 
-- Status: **accepted; 1.0 introduced STT and TTS.** The 1.1 worktree adds startup and session selections below. It implements
-. This file is the meta-contract; the
+- Status: **accepted; 1.0 introduced STT and TTS.** Version 1.1 adds startup and session selections below. This file is the meta-contract; the
   slots' own contracts are hardpoint.stt.v1 and hardpoint.tts.v1.
 - Registry: the gateway. It holds the `[hardpoints]` loadout table, admission of a
-  the brain's catalog, qualification before ready, and what the Admin's Hardpoints page reads
+  catalog entry, qualification before ready, and what the Admin's Hardpoints page reads
   (`GetHardpoints`).
 - Not built: per-slot `readiness` owners on the frontend wire and live p50/p90 on the Admin page.
 - Scope: a **slot** is a closed, owner-defined place where exactly one runtime dependency is mounted per scope: an
@@ -116,10 +115,10 @@ bind is refused. For STT/TTS, the Admin can mark a slow qualification over budge
 For decision, wake and brain the probe runs outside the turn. Compare the paired trace percentiles to the
 slot's turn budget; a fast qualification does not establish a fast turn.
 
-A crash or hang is supervised like any adapter (the gateway): restart with
+A crash or hang is supervised like any adapter: restart with
 backoff, then `unavailable` and the fallback. A slot's failure never ends a session that its fallback can carry.
 
-Built for `tts` (the gateway):
+Built for `tts`:
 
 - A render that fails before its first audio counts one failure against `[adapters.supervision]` (`max_restarts`
   inside `window_ms`). The fallback built-in speaks that request again, and every later one the implementation still
@@ -144,7 +143,7 @@ Built for `tts` (the gateway):
   move), and a continuation refused because the carrier changed writes one `tts_continuation_refused` row (request
   id, `from`, `to`, `prepared_dropped`). Counts and ids only, never text.
 
-Built for `stt` (the gateway), the same way:
+Built for `stt`, the same way:
 
 - A user recognizer that fails before the utterance's transcript counts one failure against the same budget: a
   refused send, a terminal transport error, or a recognition error. The session sees none of them.
@@ -197,8 +196,7 @@ entry under the runtime root (`--root` for another): admission, then the slot's 
 prints one line. With `--json` it prints the receipt (`vulpine.hardpoint_check.v1`: admission, qualification, ms
 against the leg's budget, the reason; never an endpoint). It exits 0 when the entry would bind as itself.
 
-serves and checks the `tts` sample
-(the gateway): a stub Wyoming server whose PCM is fixed silence, 50 ms per
+The gateway's tests serve and check the `tts` sample: a stub Wyoming server whose PCM is fixed silence, 50 ms per
 character at 24 kHz, 16-bit mono. It is the smallest server that passes hardpoint.tts 1.0.
 
 From the `vulpine` CLI:

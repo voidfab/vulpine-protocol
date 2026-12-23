@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { observedAnswerControl } from '../src/observedAnswer';
 import { createBoundClient, installHarnessGlobals, restoreHarnessGlobals } from './clientHarness';
 
-// (NOT DONE): the Client Core answers the dialog open
+// The Client Core answers the dialog open
 // on the session it observes, as that session's owner (`observed_answer`).
 // The frame goes only to a gateway whose hello offers `observed_answer`, and
 // only in the wire's shape. The harness is observeSession.test.ts's (a fake

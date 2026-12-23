@@ -139,7 +139,7 @@
       "type": "object"
     },
     "AdminAmbientNote": {
-      "description": "(ambient room note, design ): the room note as the Admin's Audio section shows it. Closed words, a room label and counts only: never the note's prose line, a score, a window list or a turn's text.",
+      "description": "The room note as the Admin's Audio section shows it. Closed words, a room label and counts only: never the note's prose line, a score, a window list or a turn's text.",
       "properties": {
         "inform_brain": {
           "description": "`[ambient] inform_brain`, the master switch (inert under `off`).",
@@ -626,7 +626,7 @@
           "$ref": "#/definitions/AdminDecimalU64"
         },
         "hazard_class": {
-          "description": "/ (enrolled gate): the hazard class of a signed-only request — `H1` (the lock's unlock), `H2` (a hazard home subject on its on or open verb) or `H3` (an agent permission answer, `pi_herdr_answer` on a permission prompt, read off its rule). Absent for every other request and from an older gateway.",
+          "description": "The hazard class of a signed-only request — `H1` (the lock's unlock), `H2` (a hazard home subject on its on or open verb) or `H3` (an agent permission answer, `pi_herdr_answer` on a permission prompt, read off its rule). Absent for every other request and from an older gateway.",
           "type": [
             "string",
             "null"
@@ -711,7 +711,7 @@
           "$ref": "#/definitions/AdminDecimalU64"
         },
         "hazard_class": {
-          "description": "/: as [`AdminApprovalPending::hazard_class`], kept on the decided row.",
+          "description": "As [`AdminApprovalPending::hazard_class`], kept on the decided row.",
           "type": [
             "string",
             "null"
@@ -1195,7 +1195,7 @@
       "type": "object"
     },
     "AdminAvatarRouting": {
-      "description": "(avatar-action.v1): one session's avatar routing on its Admin row. `routed` and `refused` count since the frontend bound; `last` is the latest action either way.",
+      "description": "One session's avatar routing on its Admin row. `routed` and `refused` count since the frontend bound; `last` is the latest action either way.",
       "properties": {
         "last": {
           "anyOf": [
@@ -1408,7 +1408,7 @@
       "type": "object"
     },
     "AdminBrainClose": {
-      "description": "(ledgers 517, 518, 637): a close report as the Brain section shows it.",
+      "description": "A close report as the Brain section shows it.",
       "properties": {
         "at_ms": {
           "$ref": "#/definitions/AdminDecimalU64",
@@ -1699,7 +1699,7 @@
       "description": "The Admin's Brain section, as the gateway's brain pool saw it since the gateway started.",
       "properties": {
         "lanes": {
-          "description": "Ledger 638: launches and close outcomes per lane, in the fixed order `pooled`, `background`, `tidy`, `warmup`.",
+          "description": "Launches and close outcomes per lane, in the fixed order `pooled`, `background`, `tidy`, `warmup`.",
           "items": {
             "$ref": "#/definitions/AdminBrainLane"
           },
@@ -1720,7 +1720,7 @@
       "type": "object"
     },
     "AdminBrainUsage": {
-      "description": "The brain's token accounting, from pi's per-message `usage` folded per turn by the gateway (`brain_usage` trace row). Counts and micro-dollars only; never text. `last_*` is the most recent turn that carried usage, `session_*` the sum since the gateway started. Field names avoid \"token\": the admin socket sanitizer aliases any key containing it to `redacted-id-N` (measured on v389). All counts are tokens.",
+      "description": "The brain's token accounting, from pi's per-message `usage` folded per turn by the gateway (`brain_usage` trace row). Counts and micro-dollars only; never text. `last_*` is the most recent turn that carried usage, `session_*` the sum since the gateway started. Field names avoid \"token\": the admin socket sanitizer aliases any key containing it to `redacted-id-N`. All counts are tokens.",
       "properties": {
         "last_assistant_messages": {
           "$ref": "#/definitions/AdminDecimalU64"
@@ -1777,7 +1777,7 @@
       "type": "object"
     },
     "AdminCalendar": {
-      "description": "One write into the operator's focused element. Counts and the verification only — the words never cross the socket back. /: one calendar read through the grant holder. Titles and times are the operator's own: this shape exists for the owner-local Admin socket and the brain tool behind it, nothing else.",
+      "description": "One write into the operator's focused element. Counts and the verification only — the words never cross the socket back.\n\nOne calendar read through the grant holder. Titles and times are the operator's own: this shape exists for the owner-local Admin socket and the brain tool behind it, nothing else.",
       "properties": {
         "calendars": {
           "description": "Calendar names the holder can see.",
@@ -2348,7 +2348,7 @@
       "type": "object"
     },
     "AdminCaptureLast": {
-      "description": "(docs/contracts/capture.v1.md): a session's last capture on its Admin row — when, what it held, what reached the brain and how many bytes, or why it was refused. Never an image, a word or an OCR line.",
+      "description": "See docs/contracts/capture.v1.md: a session's last capture on its Admin row — when, what it held, what reached the brain and how many bytes, or why it was refused. Never an image, a word or an OCR line.",
       "properties": {
         "at_ms": {
           "format": "uint64",
@@ -2411,7 +2411,7 @@
       "type": "object"
     },
     "AdminCatalogBindCheck": {
-      "description": "(CAT-02): the gateway re-checks, at every loadout bind, the Catalog packages the session loads against the index beside them, and refuses per its `[catalog] bind_check` mode.",
+      "description": "The gateway re-checks, at every loadout bind, the Catalog packages the session loads against the index beside them, and refuses per its `[catalog] bind_check` mode.",
       "properties": {
         "binds": {
           "description": "Binds checked since the gateway started.",
@@ -2449,7 +2449,7 @@
       "type": "object"
     },
     "AdminCatalogFailure": {
-      "description": "One typed validation failure ( \"Validation contract\").",
+      "description": "One typed validation failure.",
       "properties": {
         "by": {
           "description": "`tool` (recorded in the index by its writer) or `gateway` (found when the gateway read it).",
@@ -2478,7 +2478,7 @@
       "type": "object"
     },
     "AdminCatalogPackage": {
-      "description": "/: one Catalog package as the index lists it.",
+      "description": "One Catalog package as the index lists it.",
       "properties": {
         "digest": {
           "description": "`sha256:<hex>` over the entry points, as the index tool computed it.",
@@ -2530,7 +2530,7 @@
       "type": "object"
     },
     "AdminCatalogSnapshot": {
-      "description": "/: the Catalog projection. Read-only: the gateway reads the index file at request time and keeps no state.",
+      "description": "The Catalog projection. Read-only: the gateway reads the index file at request time and keeps no state.",
       "properties": {
         "bind_check": {
           "anyOf": [
@@ -2541,7 +2541,7 @@
               "type": "null"
             }
           ],
-          "description": "(CAT-02): the bind-time Catalog check — its mode and what the binds since the gateway started found. The packages a bind found drifted or unindexed are `failures` with `by: \"bind\"`. Absent from an older gateway."
+          "description": "The bind-time Catalog check — its mode and what the binds since the gateway started found. The packages a bind found drifted or unindexed are `failures` with `by: \"bind\"`. Absent from an older gateway."
         },
         "failures": {
           "items": {
@@ -2561,7 +2561,7 @@
           ]
         },
         "migrated": {
-          "description": "The `catalog/` namespace exists ('s move has happened).",
+          "description": "The `catalog/` namespace exists (the move to it has happened).",
           "type": "boolean"
         },
         "packages": {
@@ -4154,7 +4154,7 @@
       "type": "object"
     },
     "AdminDoorRuns": {
-      "description": "(2026-10-04): one session's tool-door runs on its Admin row. `open` counts the runs in flight — typed `invoke_tool` calls and the read verb's page fetches, at most the door's four-run cap; `busy_refused` counts the calls that cap answered `busy` since the session bound.",
+      "description": "One session's tool-door runs on its Admin row. `open` counts the runs in flight — typed `invoke_tool` calls and the read verb's page fetches, at most the door's four-run cap; `busy_refused` counts the calls that cap answered `busy` since the session bound.",
       "properties": {
         "busy_refused": {
           "format": "uint32",
@@ -4255,7 +4255,7 @@
       "type": "object"
     },
     "AdminEventChannel": {
-      "description": "(enrolled gate): a request's channel as the Admin shows it — closed words and a room label, never the owner id. `kind` and `role` are the hello's `FrontendCapabilities` words (`overlay`, `vigil`, `satellite`; `full`, `mic`, `speaker`, `ui`), `room` its label (32 characters at most, never an address), `source` where the request's words came from: `mic` (the device's capture; a TV in the room is `mic`), `inject` (PCM inside a Glyph inject span, `glyphctl inject-audio`) or `text` (a `text_utterance`). Strings, so an older Admin reads a newer gateway's word; the gateway's sanitizer keeps only the closed words.",
+      "description": "A request's channel as the Admin shows it — closed words and a room label, never the owner id. `kind` and `role` are the hello's `FrontendCapabilities` words (`overlay`, `vigil`, `satellite`; `full`, `mic`, `speaker`, `ui`), `room` its label (32 characters at most, never an address), `source` where the request's words came from: `mic` (the device's capture; a TV in the room is `mic`), `inject` (PCM inside a Glyph inject span, `glyphctl inject-audio`) or `text` (a `text_utterance`). Strings, so an older Admin reads a newer gateway's word; the gateway's sanitizer keeps only the closed words.",
       "properties": {
         "kind": {
           "type": "string"
@@ -4312,7 +4312,7 @@
               "type": "null"
             }
           ],
-          "description": "(enrolled gate): the channel the request came through, on the enrolled gate's request rows. Absent for every other event and from a gateway that predates it."
+          "description": "The channel the request came through, on the enrolled gate's request rows. Absent for every other event and from a gateway that predates it."
         },
         "component_id": {
           "type": "string"
@@ -4416,7 +4416,7 @@
               "type": "null"
             }
           ],
-          "description": "(ambient room note): the room note's Admin row — `[ambient]`'s mode and master switch, the last committed turn's note as closed words, and today's counts. Absent from a gateway that predates it. Boxed: the events response is the largest Admin response variant."
+          "description": "The room note's Admin row — `[ambient]`'s mode and master switch, the last committed turn's note as closed words, and today's counts. Absent from a gateway that predates it. Boxed: the events response is the largest Admin response variant."
         },
         "brain": {
           "anyOf": [
@@ -4427,7 +4427,7 @@
               "type": "null"
             }
           ],
-          "description": "(ledgers 637, 638): the Brain section — the pooled pis with their continuity, start and last close report, and every lane's launches and close outcomes counted apart (pooled, background, tidy, warmup). Counts, closed words, ids and the model name; never pi's stderr (only its byte count). Absent from a gateway that predates it. Boxed, as `ambient_note` is."
+          "description": "The Brain section — the pooled pis with their continuity, start and last close report, and every lane's launches and close outcomes counted apart (pooled, background, tidy, warmup). Counts, closed words, ids and the model name; never pi's stderr (only its byte count). Absent from a gateway that predates it. Boxed, as `ambient_note` is."
         },
         "dictation": {
           "anyOf": [
@@ -4485,7 +4485,7 @@
               "type": "null"
             }
           ],
-          "description": "(enrolled gate): the real-voice enrollment from the Glyph mic, as the Audio section's Enrollment row shows it: the switch, the state, the windows embedded, when, and the mic channel. Never the embedding, a path or any audio. Absent from a gateway that predates it. Boxed, as `ambient_note` is: the events response is the largest Admin response variant."
+          "description": "The real-voice enrollment from the Glyph mic, as the Audio section's Enrollment row shows it: the switch, the state, the windows embedded, when, and the mic channel. Never the embedding, a path or any audio. Absent from a gateway that predates it. Boxed, as `ambient_note` is: the events response is the largest Admin response variant."
         },
         "truncated": {
           "type": "boolean"
@@ -4597,7 +4597,7 @@
         },
         "foreground": {
           "default": null,
-          "description": "The program in the pane's foreground, as the probe read it from the pane pty's foreground process group (`herdr pane process-info`): `claude`, `codex`, `pi`, `shell`, `cargo`, … — a program word, never its arguments. Absent when herdr could not answer, and on fox9-hook rows (the hook knows no pane).",
+          "description": "The program in the pane's foreground, as the probe read it from the pane pty's foreground process group (`herdr pane process-info`): `claude`, `codex`, `pi`, `shell`, `cargo`, … — a program word, never its arguments. Absent when herdr could not answer, and on a session hook's rows (the hook knows no pane).",
           "type": [
             "string",
             "null"
@@ -4916,7 +4916,7 @@
         },
         "quota": {
           "default": [],
-          "description": "(b): what the coding CLIs on the host say about their own quota, from the files they keep (Claude Code's usage cache, Codex's session rollouts). Each row is stamped with when the CLI learned it.",
+          "description": "What the coding CLIs on the host say about their own quota, from the files they keep (Claude Code's usage cache, Codex's session rollouts). Each row is stamped with when the CLI learned it.",
           "items": {
             "$ref": "#/definitions/AdminFleetQuota"
           },
@@ -5060,7 +5060,7 @@
       "type": "object"
     },
     "AdminFleetQuota": {
-      "description": "(b): one quota window of one coding CLI on a fleet host — `claude 7d 45 %`, `codex 5h 12 %` — read from the CLI's own files.",
+      "description": "One quota window of one coding CLI on a fleet host — `claude 7d 45 %`, `codex 5h 12 %` — read from the CLI's own files.",
       "properties": {
         "cli": {
           "description": "`claude`, `codex`.",
@@ -5306,7 +5306,7 @@
               "type": "null"
             }
           ],
-          "description": "Each host's route (`lan` or `fallback`) and its fallback socket's state, from `fleetctl hosts-doctor --json` (/// the paths doctor in Rust, the same JSON) run on the gateway's host (cached, refreshed every minute). Absent before the first run, and from a gateway that predates it."
+          "description": "Each host's route (`lan` or `fallback`) and its fallback socket's state, from `fleetctl hosts-doctor --json` run on the gateway's host (cached, refreshed every minute). Absent before the first run, and from a gateway that predates it."
         },
         "hosts": {
           "items": {
@@ -5468,14 +5468,14 @@
               "type": "null"
             }
           ],
-          "description": "(-1): when a stdio session of it last answered a call (the web connector's `served_ms` says nothing about an agent linked over ssh)."
+          "description": "When a stdio session of it last answered a call (the web connector's `served_ms` says nothing about an agent linked over ssh)."
         },
         "subject": {
           "description": "`agent/<name>`.",
           "type": "string"
         },
         "transport": {
-          "description": "(-1): one of `FRONTIER_TRANSPORTS` when it is linked; absent from a connector that predates it.",
+          "description": "One of `FRONTIER_TRANSPORTS` when it is linked; absent from a connector that predates it.",
           "type": [
             "string",
             "null"
@@ -6446,7 +6446,7 @@
       "type": "object"
     },
     "AdminHomeAction": {
-      "description": "/ contract 3: one verb on one home subject, as the adapter's receipt reported it. Subjects, kinds and verbs are vulpine's vocabulary; `before`/`after` are the receipt's state summaries rendered as text (\"on, 40%\"); the upstream's ids never appear.",
+      "description": "One verb on one home subject, as the adapter's receipt reported it. Subjects, kinds and verbs are vulpine's vocabulary; `before`/`after` are the receipt's state summaries rendered as text (\"on, 40%\"); the upstream's ids never appear.",
       "properties": {
         "ack_detail": {
           "type": [
@@ -6955,7 +6955,7 @@
       "type": "object"
     },
     "AdminHomeSubject": {
-      "description": "/: one vulpine home subject (`kitchen/player`, `office/light`, `camera-1/car`) as the bridge last saw it. The subject is fox9-owned; what the upstream calls it lives in the adapter's map.",
+      "description": "One vulpine home subject (`kitchen/player`, `office/light`, `camera-1/car`) as the bridge last saw it. The subject is Vulpine's own; what the upstream calls it lives in the adapter's map.",
       "properties": {
         "changed_at_ms": {
           "$ref": "#/definitions/AdminDecimalU64"
@@ -7282,7 +7282,7 @@
       "type": "object"
     },
     "AdminKindSkipped": {
-      "description": "(cadence): one agent kind a stage's start passed over.",
+      "description": "One agent kind a stage's start passed over.",
       "properties": {
         "kind": {
           "description": "`pi | codex | claude | opencode`.",
@@ -7375,7 +7375,7 @@
           ]
         },
         "question": {
-          "description": "The question this turn asks (\"Was this meant for fox9?\", \"vulpine dropped this: was it for fox9?\").",
+          "description": "The question this turn asks (\"Was this meant for Vulpine?\", \"vulpine dropped this: was it for Vulpine?\").",
           "type": "string"
         },
         "reply_head": {
@@ -7751,7 +7751,7 @@
       "type": "object"
     },
     "AdminLabelWakeless": {
-      "description": "(2026-11-07 addendum): the route bar's live wake-less block binds only on at least [`Self::per_class`] owner-verified wake-less turns of each class (addressed, not) that the served build answered. The queue reserves part of every sitting for wake-less turns (the wake word not in the words, vulpine's own voice held out), some of them drawn uniformly, and counts how far the block has come. Counts only: no words, no ids.",
+      "description": "The route bar's live wake-less block binds only on at least [`Self::per_class`] owner-verified wake-less turns of each class (addressed, not) that the served build answered. The queue reserves part of every sitting for wake-less turns (the wake word not in the words, vulpine's own voice held out), some of them drawn uniformly, and counts how far the block has come. Counts only: no words, no ids.",
       "properties": {
         "addressed": {
           "description": "Owner-verified wake-less turns of that identity in the store (`confirmed`, `false_fire`, `missed_address`), by what the label says.",
@@ -8020,7 +8020,7 @@
       "type": "object"
     },
     "AdminLinkHelper": {
-      "description": "(the helper probe): another fleet host's census answer for a peer the gateway cannot reach, so a host that is down is told apart from the gateway's own link to it being severed.",
+      "description": "Another fleet host's census answer for a peer the gateway cannot reach, so a host that is down is told apart from the gateway's own link to it being severed.",
       "properties": {
         "at_ms": {
           "$ref": "#/definitions/AdminDecimalU64",
@@ -8647,7 +8647,7 @@
       "type": "object"
     },
     "AdminNoiseFloor": {
-      "description": "(2026-10-08): one capture's room reading on its Admin row. `floor_dbfs` is the 10th percentile of the microphone's frame level over the trailing `window_s` (at most 60 s); `snr_db` the capture's peak over that floor (a lower bound on its SNR), absent when the capture had no level. The gateway's `capture_noise_floor` trace row carries the same numbers per capture.",
+      "description": "One capture's room reading on its Admin row. `floor_dbfs` is the 10th percentile of the microphone's frame level over the trailing `window_s` (at most 60 s); `snr_db` the capture's peak over that floor (a lower bound on its SNR), absent when the capture had no level. The gateway's `capture_noise_floor` trace row carries the same numbers per capture.",
       "properties": {
         "floor_dbfs": {
           "format": "float",
@@ -9027,7 +9027,7 @@
       "type": "object"
     },
     "AdminOperatorFriction": {
-      "description": "(Decision 7): friction records counted from the private `friction-<YYYYMMDD>.jsonl` files beside the receipt (UTC days).",
+      "description": "Friction records counted from the private `friction-<YYYYMMDD>.jsonl` files beside the receipt (UTC days).",
       "properties": {
         "last_7d": {
           "description": "Records in the last seven days' files, today included.",
@@ -10232,7 +10232,7 @@
           "type": "object"
         },
         {
-          "description": "/: vulpine sends a typed line or short voice note to the device bound to `to`, as `fox9`. Exactly one of `text` or `voice` must be set.",
+          "description": "Vulpine sends a typed line or short voice note to the device bound to `to`, as the gateway. Exactly one of `text` or `voice` must be set.",
           "properties": {
             "op": {
               "enum": [
@@ -10310,7 +10310,7 @@
       "type": "object"
     },
     "AdminPeerVoice": {
-      "description": "A short voice note sent as `fox9` over the Admin socket (the caps: little-endian 16-bit mono PCM at 16/24/48 kHz, standard base64, <= 30 s, <= 1 MiB).",
+      "description": "A short voice note sent as the gateway over the Admin socket (the caps: little-endian 16-bit mono PCM at 16/24/48 kHz, standard base64, <= 30 s, <= 1 MiB).",
       "properties": {
         "audio_b64": {
           "type": "string"
@@ -10747,7 +10747,7 @@
           "type": "integer"
         },
         "evidence_lines": {
-          "description": "How many evidence lines the newest stage's report carried ( stage `evidence`, at most 40); never the lines. Absent when no stage carries evidence, and from an older gateway.",
+          "description": "How many evidence lines the newest stage's report carried (its `evidence`, at most 40); never the lines. Absent when no stage carries evidence, and from an older gateway.",
           "format": "uint32",
           "minimum": 0.0,
           "type": [
@@ -10756,7 +10756,7 @@
           ]
         },
         "fallback_kinds": {
-          "description": "(cadence): the call's fallback agent kinds, in order (one or two of `pi | codex | claude | opencode`). Absent with none, and from an older gateway.",
+          "description": "The call's fallback agent kinds, in order (one or two of `pi | codex | claude | opencode`). Absent with none, and from an older gateway.",
           "items": {
             "type": "string"
           },
@@ -10785,7 +10785,7 @@
               "type": "null"
             }
           ],
-          "description": "(`last_event`): the record's newest stage event, so a stalled stage shows its last movement. Absent on a record written before events, and from an older gateway."
+          "description": "The record's newest stage event, so a stalled stage shows its last movement. Absent on a record written before events, and from an older gateway."
         },
         "liveness": {
           "default": null,
@@ -10846,7 +10846,7 @@
           ]
         },
         "report_grace_minutes": {
-          "description": "(report-now): the minutes a stage at its stall limit with a live pane gets to answer the report-now prompt (0 to 60; 0 = no prompt). Absent when the record names none (the host default), and from an older gateway.",
+          "description": "The minutes a stage at its stall limit with a live pane gets to answer the report-now prompt (0 to 60; 0 = no prompt). Absent when the record names none (the host default), and from an older gateway.",
           "format": "uint32",
           "minimum": 0.0,
           "type": [
@@ -10870,7 +10870,7 @@
               "type": "null"
             }
           ],
-          "description": "The route the current stage's fleet host was dialed by (stage `route`): `lan` or `fallback` and the ssh alias. Absent on a local stage, a stage started before, and from an older gateway."
+          "description": "The route the current stage's fleet host was dialed by (stage `route`): `lan` or `fallback` and the ssh alias. Absent on a local stage, and from an older gateway."
         },
         "stage": {
           "description": "The 1-based current stage, of `of`.",
@@ -10953,14 +10953,14 @@
       "description": "One stage of a pipeline row.",
       "properties": {
         "agent": {
-          "description": "The agent kind the stage launched with ( pins `kind` to the one that started): `pi | codex | claude | opencode`. Absent on another word, and from an older gateway.",
+          "description": "The agent kind the stage launched with (the one that started): `pi | codex | claude | opencode`. Absent on another word, and from an older gateway.",
           "type": [
             "string",
             "null"
           ]
         },
         "carrier": {
-          "description": "The path the stage's report took ( `carrier`): `mcp` (the agent called the tool), `stop-hook` (the harness's Stop hook, a REPORT: line or the fallback), `hook-spool` (advance read a REPORT: line from the spool). Absent for a pi report, a stage with no report, and from an older gateway.",
+          "description": "The path the stage's report took (`carrier`): `mcp` (the agent called the tool), `stop-hook` (the harness's Stop hook, a REPORT: line or the fallback), `hook-spool` (advance read a REPORT: line from the spool). Absent for a pi report, a stage with no report, and from an older gateway.",
           "type": [
             "string",
             "null"
@@ -10991,7 +10991,7 @@
           ]
         },
         "kind_skipped": {
-          "description": "(cadence): the kinds the last start passed over and why (`quota | unavailable`); never the detail. At most three. Absent when none was, and from an older gateway.",
+          "description": "The kinds the last start passed over and why (`quota | unavailable`); never the detail. At most three. Absent when none was, and from an older gateway.",
           "items": {
             "$ref": "#/definitions/AdminKindSkipped"
           },
@@ -11001,7 +11001,7 @@
           ]
         },
         "kinds": {
-          "description": "(NOT DONE): `kinds`, the stage's start order (its own kind or per-stage list, then the call's fallbacks): two or three agent kinds, distinct. Absent with one kind, when any word is outside the kinds, and from an older gateway. Appended.",
+          "description": "`kinds`, the stage's start order (its own kind or per-stage list, then the call's fallbacks): two or three agent kinds, distinct. Absent with one kind, when any word is outside the kinds, and from an older gateway. Appended.",
           "items": {
             "type": "string"
           },
@@ -11027,7 +11027,7 @@
               "type": "null"
             }
           ],
-          "description": "(report-now): the one \"report now\" prompt advance sent this start: when, and whether herdr took it. Absent when none went, and from an older gateway."
+          "description": "The one \"report now\" prompt advance sent this start: when, and whether herdr took it. Absent when none went, and from an older gateway."
         },
         "role": {
           "description": "`build | review | test | fix`.",
@@ -11212,7 +11212,7 @@
       "type": "object"
     },
     "AdminPresenceSource": {
-      "description": "/: which lane produced the presence's current turn.",
+      "description": "Which lane produced the presence's current turn.",
       "enum": [
         "none",
         "operator",
@@ -11444,7 +11444,7 @@
               "type": "null"
             }
           ],
-          "description": "(avatar-action.v1, 2026-10-14): the session's avatar routing — its published vocabulary, the actions routed and refused since the frontend bound, and the last one. Present once the frontend declared its capabilities; absent before that and from an older gateway."
+          "description": "The session's avatar routing — its published vocabulary, the actions routed and refused since the frontend bound, and the last one. Present once the frontend declared its capabilities; absent before that and from an older gateway."
         },
         "capture": {
           "anyOf": [
@@ -11455,7 +11455,7 @@
               "type": "null"
             }
           ],
-          "description": "(docs/contracts/capture.v1.md): the last capture this session sent with a typed turn, or refused: counts and bytes only. Absent before a capture and from an older gateway."
+          "description": "See docs/contracts/capture.v1.md: the last capture this session sent with a typed turn, or refused: counts and bytes only. Absent before a capture and from an older gateway."
         },
         "client": {
           "description": "The frontend's client word from its hello (`glyph`, `vigil`, `convo-gpui`, `convo-freya`, `convo`, `satellite`, `tui`, `other`; admin_markers' `client_word`; added the two toolkit words). Present once the hello is accepted; absent before that and from an older gateway.",
@@ -11487,7 +11487,7 @@
               "type": "null"
             }
           ],
-          "description": "(2026-10-04): the session's tool-door runs — present once the session has run (or been refused) a door call since its connection opened; absent before that and from an older gateway."
+          "description": "The session's tool-door runs — present once the session has run (or been refused) a door call since its connection opened; absent before that and from an older gateway."
         },
         "input_active": {
           "type": [
@@ -11560,7 +11560,7 @@
               "type": "null"
             }
           ],
-          "description": "(2026-10-08): the room's noise floor at the session's last capture (a hold's release or a spoken turn's commit) — present once a capture found a floor; absent before that and from an older gateway. A measurement only: nothing reads it to decide."
+          "description": "The room's noise floor at the session's last capture (a hold's release or a spoken turn's commit) — present once a capture found a floor; absent before that and from an older gateway. A measurement only: nothing reads it to decide."
         },
         "observation_generation": {
           "$ref": "#/definitions/AdminDecimalU64"
@@ -11634,7 +11634,7 @@
               "type": "null"
             }
           ],
-          "description": "(2026-10-11): the owner-scoped readiness this session's typed `readiness` events carry (slice item 4), mirrored on its own row — present once either owner (the wake detector, speech output) changed state on this connection; absent before that, after the connection goes, and from an older gateway."
+          "description": "The owner-scoped readiness this session's typed `readiness` events carry (slice item 4), mirrored on its own row — present once either owner (the wake detector, speech output) changed state on this connection; absent before that, after the connection goes, and from an older gateway."
         },
         "reduced_motion": {
           "type": [
@@ -11651,7 +11651,7 @@
               "type": "null"
             }
           ],
-          "description": "(render frame, 2026-10-14): the session's render routing — the kinds the frontend declared at bind and the renders sent and dropped since. Present once the frontend declared its capabilities; absent before that and from an older gateway."
+          "description": "The session's render routing — the kinds the frontend declared at bind and the renders sent and dropped since. Present once the frontend declared its capabilities; absent before that and from an older gateway."
         },
         "role": {
           "anyOf": [
@@ -11734,7 +11734,7 @@
           "description": "The session's open STT fault under `[stt] on_fault = \"text_only\"` — present from the recogniser's loss until a rebuilt recogniser takes a frame (`stt_recovered`). Never present under the default `end_session` (the session ends instead), and absent from an older gateway."
         },
         "stt_source": {
-          "description": "(2026-10-08): the client recogniser behind the session's last client-transcribed turn (`\"browser\"`: Vigil's in-browser dictation) — set by a `text_utterance` that names its `stt_source`, cleared by the next spoken turn the gateway's own STT commits. Absent when the gateway's STT heard the last spoken turn, before any such turn, and from an older gateway.",
+          "description": "The client recogniser behind the session's last client-transcribed turn (`\"browser\"`: Vigil's in-browser dictation) — set by a `text_utterance` that names its `stt_source`, cleared by the next spoken turn the gateway's own STT commits. Absent when the gateway's STT heard the last spoken turn, before any such turn, and from an older gateway.",
           "type": [
             "string",
             "null"
@@ -12296,7 +12296,7 @@
       "type": "object"
     },
     "AdminRenderRouting": {
-      "description": "(render frame): one session's render routing on its Admin row. `kinds` are the declared `RenderComponentKind` ids the gateway knows (unknown names are not shown); `sent` and `dropped` count since the frontend bound; `last_kind` / `last_dropped` describe the latest render either way.",
+      "description": "One session's render routing on its Admin row. `kinds` are the declared `RenderComponentKind` ids the gateway knows (unknown names are not shown); `sent` and `dropped` count since the frontend bound; `last_kind` / `last_dropped` describe the latest render either way.",
       "properties": {
         "calls_closed": {
           "anyOf": [
@@ -12307,7 +12307,7 @@
               "type": "null"
             }
           ],
-          "description": "The brain's `pi_show_render` calls the gateway closed with no result because their turn ended or was cut . Absent until the first close and from an older gateway."
+          "description": "The brain's `pi_show_render` calls the gateway closed with no result because their turn ended or was cut. Absent until the first close and from an older gateway."
         },
         "dropped": {
           "format": "uint32",
@@ -12412,7 +12412,7 @@
       "type": "object"
     },
     "AdminReportNow": {
-      "description": "(report-now): the report-now prompt a stage was sent.",
+      "description": "The report-now prompt a stage was sent.",
       "properties": {
         "at": {
           "description": "When it went (ISO 8601, at most 40 characters).",
@@ -12626,7 +12626,7 @@
           "type": "object"
         },
         {
-          "description": "/: the embodiment presence projection (owner-local only, read-only).",
+          "description": "The embodiment presence projection (owner-local only, read-only).",
           "properties": {
             "type": {
               "enum": [
@@ -12641,7 +12641,7 @@
           "type": "object"
         },
         {
-          "description": "/: the home bridge projection — latest typed state per vulpine home subject (`kitchen/player`) and the recent flips, as the events-in adapter reported them (owner-local, read-only).",
+          "description": "The home bridge projection — latest typed state per vulpine home subject (`kitchen/player`) and the recent flips, as the events-in adapter reported them (owner-local, read-only).",
           "properties": {
             "type": {
               "enum": [
@@ -12671,7 +12671,7 @@
           "type": "object"
         },
         {
-          "description": "/: the announcement governor's projection — queue, budget, per-source counters and the recent decisions (owner-local, read-only).",
+          "description": "The announcement governor's projection — queue, budget, per-source counters and the recent decisions (owner-local, read-only).",
           "properties": {
             "type": {
               "enum": [
@@ -12711,7 +12711,7 @@
           "type": "object"
         },
         {
-          "description": "/ contract 3: one verb on one home subject (\"office/light\" `on`, \"living-room/player\" `volume` 30). Owner-local only. The gateway runs the events-in adapter's `act` with its policy and answers with the receipt; every outcome is traced and projected. `subject` may be the words the operator used (\"office overhead\").",
+          "description": "One verb on one home subject (\"office/light\" `on`, \"living-room/player\" `volume` 30). Owner-local only. The gateway runs the events-in adapter's `act` with its policy and answers with the receipt; every outcome is traced and projected. `subject` may be the words the operator used (\"office overhead\").",
           "properties": {
             "confirm_code": {
               "description": "A confirm-tier subject answers `confirmation_required` with a one-time `confirm_code` bound to that subject, verb and value (60 s). Once the operator has said yes, the same request re-sent with the token acts; a token for a different action, an expired one, or a used one is refused.",
@@ -12800,7 +12800,7 @@
           "type": "object"
         },
         {
-          "description": "/: the operator's calendar for `days` days from local midnight (1-14), read through the grant holder on their machine. Owner-local only; the events are the operator's own and travel no further than this socket and the brain.",
+          "description": "The operator's calendar for `days` days from local midnight (1-14), read through the grant holder on their machine. Owner-local only; the events are the operator's own and travel no further than this socket and the brain.",
           "properties": {
             "days": {
               "default": 0,
@@ -12844,7 +12844,7 @@
           "type": "object"
         },
         {
-          "description": "The latest frame of every mapped camera. The vision adapter writes them as owner-only files beside the Admin socket (`frames/<subject>.jpg`); this answers with names, sizes and capture times, never pixels — the Admin app reads the files through the same owner-only directory it authenticates the socket in. Owner-local only; the camera platform is asked at most once per `[camera_frames] min_interval_ms` however often this is polled. `force` (the Admin's refresh-now button) asks the platform inside the interval, still at most once a second. `subject` (a thumbnail's own refresh) narrows a forced read's Ring press to that one camera; absent, a forced read presses every cloud camera, as before. with `wait_ms`, the answer is held until a camera event newer than `after_event_ms` has its picture on disk (`last_event` names it) or the wait ends, so a thumbnail changes with the event, not at the next poll. a watch that names `after_refresh_ms` also answers every refresh press that ended after that moment (`ended`, each with its `at_ms`), at once when one already has, so an end is never missed between two watches. `large` names one camera whose frame is fetched at full size for the Admin's large picture (`<subject>-large.jpg`, named in the answer's `large`); nothing else is asked of the cameras for it.",
+          "description": "The latest frame of every mapped camera. The vision adapter writes them as owner-only files beside the Admin socket (`frames/<subject>.jpg`); this answers with names, sizes and capture times, never pixels — the Admin app reads the files through the same owner-only directory it authenticates the socket in. Owner-local only; the camera platform is asked at most once per `[camera_frames] min_interval_ms` however often this is polled. `force` (the Admin's refresh-now button) asks the platform inside the interval, still at most once a second. `subject` (a thumbnail's own refresh) narrows a forced read's Ring press to that one camera; absent, a forced read presses every cloud camera, as before. With `wait_ms`, the answer is held until a camera event newer than `after_event_ms` has its picture on disk (`last_event` names it) or the wait ends, so a thumbnail changes with the event, not at the next poll. A watch that names `after_refresh_ms` also answers every refresh press that ended after that moment (`ended`, each with its `at_ms`), at once when one already has, so an end is never missed between two watches. `large` names one camera whose frame is fetched at full size for the Admin's large picture (`<subject>-large.jpg`, named in the answer's `large`); nothing else is asked of the cameras for it.",
           "properties": {
             "after_event_ms": {
               "anyOf": [
@@ -13283,7 +13283,7 @@
           "type": "object"
         },
         {
-          "description": "/: the Catalog projection — every package the Catalog index lists, with its validation state (owner-local, read-only; the gateway reads, never writes it).",
+          "description": "The Catalog projection — every package the Catalog index lists, with its validation state (owner-local, read-only; the gateway reads, never writes it).",
           "properties": {
             "type": {
               "enum": [
@@ -13869,7 +13869,7 @@
           "type": "object"
         },
         {
-          "description": "(addendum 2026-11-07): restart the gateway (R2), plan then apply. Owner-local; refused while a roll holds the gateway and unless `[admin] controls = \"all\"`. Answers `Op`.",
+          "description": "Restart the gateway (R2), plan then apply. Owner-local; refused while a roll holds the gateway and unless `[admin] controls = \"all\"`. Answers `Op`.",
           "properties": {
             "op": {
               "$ref": "#/definitions/AdminGatewayOp"
@@ -14485,7 +14485,7 @@
           "type": "object"
         },
         {
-          "description": "/: the announcement governor projection.",
+          "description": "The announcement governor projection.",
           "properties": {
             "announcements": {
               "$ref": "#/definitions/AdminAnnouncementsSnapshot"
@@ -14560,7 +14560,7 @@
           "type": "object"
         },
         {
-          "description": "/: the operator's calendar read.",
+          "description": "The operator's calendar read.",
           "properties": {
             "calendar": {
               "$ref": "#/definitions/AdminCalendar"
@@ -16136,7 +16136,7 @@
       "type": "object"
     },
     "AdminSessionReadiness": {
-      "description": "(2026-10-11): an Admin session row's owner readiness, one slot per [`ReadinessOwner`]; a slot is absent until that owner's first change on the connection (an owner never changed is ready).",
+      "description": "An Admin session row's owner readiness, one slot per [`ReadinessOwner`]; a slot is absent until that owner's first change on the connection (an owner never changed is ready).",
       "properties": {
         "invocation": {
           "anyOf": [
@@ -16227,14 +16227,14 @@
       "type": "object"
     },
     "AdminSetupConnection": {
-      "description": "(docs/contracts/connector.v1.md): one connector, a third-party account linked on the gateway's host (WhatsApp, Gmail, the Dot). It joins the census row with the same `id`, which carries its state, why and next step; this adds what connecting it unlocks, the one action, and the \"Show me how\" steps read from the README that walks it. The Admin's Setup section and the Glyph's welcome window draw one row per connection, so a connector registered in the gateway shows in both with no list in either UI.",
+      "description": "See docs/contracts/connector.v1.md: one connector, a third-party account linked on the gateway's host (WhatsApp, Gmail, the Dot). It joins the census row with the same `id`, which carries its state, why and next step; this adds what connecting it unlocks, the one action, and the \"Show me how\" steps read from the README that walks it. The Admin's Setup section and the Glyph's welcome window draw one row per connection, so a connector registered in the gateway shows in both with no list in either UI.",
       "properties": {
         "action": {
           "description": "The one action that connects it, as its button says (`Link WhatsApp`).",
           "type": "string"
         },
         "facts": {
-          "description": "What it does once connected and what its adapter last said, as labeled facts (`Cadence`, `Reads aloud`, `Sources`, `Last fetched`); absent from a gateway before.",
+          "description": "What it does once connected and what its adapter last said, as labeled facts (`Cadence`, `Reads aloud`, `Sources`, `Last fetched`); absent from an older gateway.",
           "items": {
             "$ref": "#/definitions/AdminSetupConnectionFact"
           },
@@ -17663,7 +17663,7 @@
           "type": "string"
         },
         "note": {
-          "description": "The event's one line, when it carries one (/// a kept pane, `kept pane w3:p1: last pane of its workspace`), so the Admin's last-event line says why a pane is still open. One line of at most 120 characters, the Admin's prose rule applied. Absent with no note, and from an older gateway.",
+          "description": "The event's one line, when it carries one (a kept pane, `kept pane w3:p1: last pane of its workspace`), so the Admin's last-event line says why a pane is still open. One line of at most 120 characters, the Admin's prose rule applied. Absent with no note, and from an older gateway.",
           "type": [
             "string",
             "null"
@@ -19934,7 +19934,7 @@
       ]
     },
     "AvatarRefusalReason": {
-      "description": "(avatar-action.v1 \"Refusals\"): why the gateway refused an avatar action.",
+      "description": "Why the gateway refused an avatar action.",
       "oneOf": [
         {
           "description": "The `type` is not one of the five verbs.",
@@ -20038,7 +20038,7 @@
       "type": "object"
     },
     "AvatarVocabulary": {
-      "description": "(avatar-action.v1): a rig's published names. A verb whose list is absent is unconstrained by name; `set_state` and `focus` take closed arguments and need no list.",
+      "description": "A rig's published names. A verb whose list is absent is unconstrained by name; `set_state` and `focus` take closed arguments and need no list.",
       "properties": {
         "play_animation": {
           "items": {
@@ -20957,7 +20957,7 @@
           "type": "object"
         },
         {
-          "description": "(`template.v1`): a curated panel template's block. The producer names the template (the folder the brain's catalog), the block's one line of `text` and its typed `data`; the gateway checks the data against the template's `schema.json` and compiles template and data to SVG for a frontend that declared `template.v1`. Typed data stays the protocol: the brain and the tools fill data, never markup, and a producer never sends `svg` (the gateway refuses one).",
+          "description": "A curated panel template's block. The producer names the template (the folder the brain's catalog), the block's one line of `text` and its typed `data`; the gateway checks the data against the template's `schema.json` and compiles template and data to SVG for a frontend that declared `template.v1`. Typed data stays the protocol: the brain and the tools fill data, never markup, and a producer never sends `svg` (the gateway refuses one).",
           "properties": {
             "data": {
               "description": "The template's typed data (an object), checked by the gateway against the template's schema."

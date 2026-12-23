@@ -1,0 +1,12 @@
+schema = "vulpine.tool.v1"
+version = "1.0.0"
+purpose = "A fixture"
+latency_budget_ms = 500
+name = "capability_unknown"
+[handler]
+kind = "pi_extension"
+[capabilities]
+set = ["teleport"]
+[actions.get]
+summary = "x"
+approval = "free"

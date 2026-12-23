@@ -96,7 +96,7 @@
       "type": "string"
     },
     "AdminPresenceSource": {
-      "description": "/: which lane produced the presence's current turn.",
+      "description": "Which lane produced the presence's current turn.",
       "enum": [
         "none",
         "operator",
@@ -445,7 +445,7 @@
       "type": "object"
     },
     "AvatarVocabulary": {
-      "description": "(avatar-action.v1): a rig's published names. A verb whose list is absent is unconstrained by name; `set_state` and `focus` take closed arguments and need no list.",
+      "description": "A rig's published names. A verb whose list is absent is unconstrained by name; `set_state` and `focus` take closed arguments and need no list.",
       "properties": {
         "play_animation": {
           "items": {
@@ -723,7 +723,7 @@
               "type": "null"
             }
           ],
-          "description": "(the recorder): which speech-to-text wrote `transcript`, and why any engine before it did not."
+          "description": "Which speech-to-text wrote `transcript`, and why any engine before it did not."
         },
         "transcript": {
           "items": {
@@ -1123,7 +1123,7 @@
       "type": "string"
     },
     "ChipKind": {
-      "description": "(vulpine §3.4): a gateway-owned chip. One live chip per kind; a newer one of the same kind supersedes the older.",
+      "description": "A gateway-owned chip. One live chip per kind; a newer one of the same kind supersedes the older.",
       "oneOf": [
         {
           "enum": [
@@ -1308,7 +1308,7 @@
                   "type": "null"
                 }
               ],
-              "description": "(docs/contracts/capture.v1.md): a capture the turn carries to the brain: the bundle's manifest and up to eight annotated keyframes as images. Sent only to a gateway that offers `capture_attachment` (an older one would drop it and run the words alone). Optional within protocol 5."
+              "description": "See docs/contracts/capture.v1.md: a capture the turn carries to the brain: the bundle's manifest and up to eight annotated keyframes as images. Sent only to a gateway that offers `capture_attachment` (an older one would drop it and run the words alone). Optional within protocol 5."
             },
             "stt_source": {
               "description": "Which recogniser produced `text` when the client transcribed speech itself — `\"browser\"` is Vigil's in-browser dictation while the gateway's STT is down. Optional within protocol 5: absent for typed text and from an older client; an older gateway ignores it. Evidence only: the turn runs the same.",
@@ -1603,7 +1603,7 @@
           "type": "object"
         },
         {
-          "description": "The client's receipt for a `dictation_text` it saw land (its own insert for `source = hold`, the screen route's for `verb`): the screen agent's write receipt, relayed. The gateway keeps the latest per `request_id`; a spoken \"scratch that\" inside the window becomes an `erase_last_insert` carrying its `receipt_id`, and the agent decides at that moment whether the words are still untouched. Additive; a client that never sends it simply gets \"nothing to scratch\".\n\n(2026-10-04): the agent can refuse at the moment of typing (the operator switched apps after the settle). The client then sends `refused` instead of `proof`, only to a gateway whose hello offers `dictation_insert_refused`. Both are optional (protocol 5): a frame carrying neither is traced and dropped, and a `refused` wins over a `proof` on the same frame (nothing was typed).",
+          "description": "The client's receipt for a `dictation_text` it saw land (its own insert for `source = hold`, the screen route's for `verb`): the screen agent's write receipt, relayed. The gateway keeps the latest per `request_id`; a spoken \"scratch that\" inside the window becomes an `erase_last_insert` carrying its `receipt_id`, and the agent decides at that moment whether the words are still untouched. Additive; a client that never sends it simply gets \"nothing to scratch\".\n\nThe agent can refuse at the moment of typing (the operator switched apps after the settle). The client then sends `refused` instead of `proof`, only to a gateway whose hello offers `dictation_insert_refused`. Both are optional (protocol 5): a frame carrying neither is traced and dropped, and a `refused` wins over a `proof` on the same frame (nothing was typed).",
           "properties": {
             "proof": {
               "anyOf": [
@@ -1813,7 +1813,7 @@
               "type": "string"
             },
             "played_ms": {
-              "description": "(stage 2a): how far into the turn's reply audio the client's output clock had reached, in milliseconds cumulative over the reply's chunks, at the capture end of the microphone frame this heartbeat follows — mapped through `getOutputTimestamp()`. Restarts with the chunk index when the reply's audio restarts (a new output generation). It lets the gateway align the TTS PCM it sent to the mic frame it just received (a playout-stamped far-end reference). Absent on clients that predate the field, on the stop heartbeat, and when the client's clock mapping is uncalibrated.",
+              "description": "How far into the turn's reply audio the client's output clock had reached, in milliseconds cumulative over the reply's chunks, at the capture end of the microphone frame this heartbeat follows — mapped through `getOutputTimestamp()`. Restarts with the chunk index when the reply's audio restarts (a new output generation). It lets the gateway align the TTS PCM it sent to the mic frame it just received (a playout-stamped far-end reference). Absent on clients that predate the field, on the stop heartbeat, and when the client's clock mapping is uncalibrated.",
               "format": "double",
               "type": [
                 "number",
@@ -2139,7 +2139,7 @@
           "type": "object"
         },
         {
-          "description": "(enrolled gate): the Glyph opens an inject span before the first chunk of `glyphctl inject-audio` PCM and closes it after the last, so the gateway marks the speech between as `source: inject` on the enrolled gate's rows and the verb tier rows (evidence only; it refuses nothing). `span_id` pairs the close with its open. Additive within protocol 5: an older gateway refuses the frame as unknown (`invalid_json`) and the audio flows unmarked, as before.",
+          "description": "The Glyph opens an inject span before the first chunk of `glyphctl inject-audio` PCM and closes it after the last, so the gateway marks the speech between as `source: inject` on the enrolled gate's rows and the verb tier rows (evidence only; it refuses nothing). `span_id` pairs the close with its open. Additive within protocol 5: an older gateway refuses the frame as unknown (`invalid_json`) and the audio flows unmarked, as before.",
           "properties": {
             "open": {
               "type": "boolean"
@@ -2185,7 +2185,7 @@
           "type": "object"
         },
         {
-          "description": "(answer-card.v1 addendum 2): what the frontend did with one `render`: `drawn`, `refused` (its registry would not draw the body: `reason` names why) or `dropped` (it never showed it). The gateway counts it on the session's Admin row, traces it (`render_receipt`, never the body) and keeps the latest outcome per render id for the producer. `kind` is the frame's kind as the frontend read it (≤ 40 chars). Additive within protocol 5: an older gateway refuses the frame as unknown (`invalid_json`) and nothing else changes.",
+          "description": "What the frontend did with one `render`: `drawn`, `refused` (its registry would not draw the body: `reason` names why) or `dropped` (it never showed it). The gateway counts it on the session's Admin row, traces it (`render_receipt`, never the body) and keeps the latest outcome per render id for the producer. `kind` is the frame's kind as the frontend read it (≤ 40 chars). Additive within protocol 5: an older gateway refuses the frame as unknown (`invalid_json`) and nothing else changes.",
           "properties": {
             "kind": {
               "type": "string"
@@ -2428,7 +2428,7 @@
           "type": "object"
         },
         {
-          "description": "(NOT DONE): what the frontend did with one `avatar_action` it was sent, by the event's `action_id`: `drawn`, or `refused` with its closed reason. `verb` is the action's verb as the frontend read it (one of the five, or `unknown`). The gateway counts it on the session's Admin row (`avatar_routing.receipts`) and traces it (`avatar_receipt`, never the argument); a receipt for an id it did not send is traced `avatar_receipt_ignored` and dropped. Additive within protocol 5: the gateway's hello offers the feature `avatar_receipt`, and a client sends the frame only to a gateway that offers it.",
+          "description": "What the frontend did with one `avatar_action` it was sent, by the event's `action_id`: `drawn`, or `refused` with its closed reason. `verb` is the action's verb as the frontend read it (one of the five, or `unknown`). The gateway counts it on the session's Admin row (`avatar_routing.receipts`) and traces it (`avatar_receipt`, never the argument); a receipt for an id it did not send is traced `avatar_receipt_ignored` and dropped. Additive within protocol 5: the gateway's hello offers the feature `avatar_receipt`, and a client sends the frame only to a gateway that offers it.",
           "properties": {
             "action_id": {
               "type": "string"
@@ -2731,7 +2731,7 @@
           "type": "object"
         },
         {
-          "description": "(`wake_relay.rs`): a phone's signed registration for the wake relay, for the gateway to carry.",
+          "description": "A phone's signed registration for the wake relay, for the gateway to carry.",
           "properties": {
             "body": {
               "description": "At most 4,096 bytes.",
@@ -2760,7 +2760,7 @@
           "type": "object"
         },
         {
-          "description": "(`peer_message.rs`): a message for another paired device. Feature `peer_messages`.",
+          "description": "A message for another paired device. Feature `peer_messages`.",
           "properties": {
             "body": {
               "$ref": "#/definitions/PeerMessageBody"
@@ -2812,7 +2812,7 @@
           "type": "object"
         },
         {
-          "description": "(`needs_you.rs`): answer a `needs_you` ask row: `option` (0-based), or none to skip. Feature `needs_you`; answered by `needs_you_answered`.",
+          "description": "Answer a `needs_you` ask row: `option` (0-based), or none to skip. Feature `needs_you`; answered by `needs_you_answered`.",
           "properties": {
             "id": {
               "type": "string"
@@ -2839,7 +2839,7 @@
           "type": "object"
         },
         {
-          "description": "The ScreenContext presence feed — the operator's front app on the frontend's machine as typed brain input: its bundle id, a coarse category (`editor`, `browser`, `terminal`, `chat`, `media`, `other`) and the seconds since the last keyboard or pointer input. Sampled by the Glyph on change (never faster than 1 Hz) while its Operations > Brain switch \"Share the front app with the brain\" is on (the default since); an absent `context` is the switch turned off, and the gateway drops what it held. Never a window title, never text, never pixels. The gateway holds the latest and attaches it to each brain turn as `screen_context` (the trace's `presence_context_attached`, source `presence`; the Admin row's last attached context). Never answered: an out-of-bounds report, or one from a client whose hello did not declare the feature, is traced `screen_context_report_ignored` and dropped. Additive within protocol 5 behind the hello feature `screen_context_report`, as `sidecar_report`.",
+          "description": "The ScreenContext presence feed — the operator's front app on the frontend's machine as typed brain input: its bundle id, a coarse category (`editor`, `browser`, `terminal`, `chat`, `media`, `other`) and the seconds since the last keyboard or pointer input. Sampled by the Glyph on change (never faster than 1 Hz) while its Operations > Brain switch \"Share the front app with the brain\" is on (the default); an absent `context` is the switch turned off, and the gateway drops what it held. Never a window title, never text, never pixels. The gateway holds the latest and attaches it to each brain turn as `screen_context` (the trace's `presence_context_attached`, source `presence`; the Admin row's last attached context). Never answered: an out-of-bounds report, or one from a client whose hello did not declare the feature, is traced `screen_context_report_ignored` and dropped. Additive within protocol 5 behind the hello feature `screen_context_report`, as `sidecar_report`.",
           "properties": {
             "context": {
               "anyOf": [
@@ -2864,7 +2864,7 @@
           "type": "object"
         },
         {
-          "description": "The frontend's motion-plan switch (the Glyph's Operations > Look > \"Fox follows replies\"). Since the owner's ruling of 2026-10-22 the gateway asks the decision model's `motion_plan` question after every finished reply (`[decision_shadow] motion_plan`, on by default): `on: false` stops it for this session, `on: true` asks again. The station's config stays the ceiling (a config that is off stays off), and the session's Admin row says which of the two turned it off (`avatar_routing.motion_plan_state`). Sent on every change and again after each bind; never answered: a frame from a client whose hello did not declare the feature is traced `motion_plan_switch_ignored` and dropped. Additive within protocol 5 behind the hello feature `motion_plan_switch`, as `sidecar_report`.",
+          "description": "The frontend's motion-plan switch (the Glyph's Operations > Look > \"Fox follows replies\"). The gateway asks the decision model's `motion_plan` question after every finished reply (`[decision_shadow] motion_plan`, on by default): `on: false` stops it for this session, `on: true` asks again. The station's config stays the ceiling (a config that is off stays off), and the session's Admin row says which of the two turned it off (`avatar_routing.motion_plan_state`). Sent on every change and again after each bind; never answered: a frame from a client whose hello did not declare the feature is traced `motion_plan_switch_ignored` and dropped. Additive within protocol 5 behind the hello feature `motion_plan_switch`, as `sidecar_report`.",
           "properties": {
             "on": {
               "type": "boolean"
@@ -2883,7 +2883,7 @@
           "type": "object"
         },
         {
-          "description": "(docs/contracts/file.v1.md): the bytes of a file this connection was shown (a `file.v1` render to its own session or to the session it observes), by the SHA-256 the render named. Answered with `file_chunk` frames in order, or one `file_fetch_refused`.",
+          "description": "See docs/contracts/file.v1.md: the bytes of a file this connection was shown (a `file.v1` render to its own session or to the session it observes), by the SHA-256 the render named. Answered with `file_chunk` frames in order, or one `file_fetch_refused`.",
           "properties": {
             "sha256": {
               "type": "string"
@@ -3007,7 +3007,7 @@
           "type": "object"
         },
         {
-          "description": "(`steer_queue.rs`): queue `text` for the running brain turn: a steering message (taken in after the turn's current tool calls), or with `follow_up` one taken in once the turn ends. At most `QUEUE_STEER_CHARS` characters; nothing is queued while no brain runs. Answered by the next `queue_update`; additive within protocol 5 behind the hello feature `steer_queue`.",
+          "description": "Queue `text` for the running brain turn: a steering message (taken in after the turn's current tool calls), or with `follow_up` one taken in once the turn ends. At most `QUEUE_STEER_CHARS` characters; nothing is queued while no brain runs. Answered by the next `queue_update`; additive within protocol 5 behind the hello feature `steer_queue`.",
           "properties": {
             "follow_up": {
               "type": "boolean"
@@ -3373,7 +3373,7 @@
       "type": "string"
     },
     "DictationSource": {
-      "description": "/: who settled a `dictation_text`, which decides who types it. `hold` = the hold-to-talk capture; the CLIENT inserts the words at its own caret and answers with `dictation_inserted`. `verb` = the spoken \"type this\" verb; the gateway's screen route typed the words already, so the client must NOT insert them — it may verify the field and answer with `dictation_inserted` so \"scratch that\" can erase them.",
+      "description": "Who settled a `dictation_text`, which decides who types it. `hold` = the hold-to-talk capture; the CLIENT inserts the words at its own caret and answers with `dictation_inserted`. `verb` = the spoken \"type this\" verb; the gateway's screen route typed the words already, so the client must NOT insert them — it may verify the field and answer with `dictation_inserted` so \"scratch that\" can erase them.",
       "enum": [
         "hold",
         "verb"
@@ -3630,7 +3630,7 @@
               "type": "null"
             }
           ],
-          "description": "(avatar-action.v1): the names the rig can draw, per verb. Absent = verbs are checked by name only; a present list is closed (the gateway refuses any other argument `unknown_argument`)."
+          "description": "The names the rig can draw, per verb. Absent = verbs are checked by name only; a present list is closed (the gateway refuses any other argument `unknown_argument`)."
         },
         "client_version": {
           "anyOf": [
@@ -3680,7 +3680,7 @@
           "description": "Reach: the reach route this connection rides, as the shell knows it (`client_reach.rs`). Absent = not known (today's hello)."
         },
         "render_kinds": {
-          "description": "(answer-card.v1 addendum, 2026-10-14): the render component kinds this frontend can draw (`RenderComponentKind` ids, `bar.v1` ...). Absent or empty = none: the gateway sends a `render` event only for a declared kind and drops the rest (`render_dropped`). Unknown names are ignored.: the same list also names the `card.v1` block kinds the frontend draws (`PanelBlockKind` ids, `stats.v1` ...); a card's undeclared block reaches it as `text.v1`.",
+          "description": "The render component kinds this frontend can draw (`RenderComponentKind` ids, `bar.v1` ...). Absent or empty = none: the gateway sends a `render` event only for a declared kind and drops the rest (`render_dropped`). Unknown names are ignored.: the same list also names the `card.v1` block kinds the frontend draws (`PanelBlockKind` ids, `stats.v1` ...); a card's undeclared block reaches it as `text.v1`.",
           "items": {
             "type": "string"
           },
@@ -3710,7 +3710,7 @@
               "type": "null"
             }
           ],
-          "description": "/: who owns each speech stage for this client. Absent = the gateway owns everything (today's Glyph)."
+          "description": "Who owns each speech stage for this client. Absent = the gateway owns everything (today's Glyph)."
         },
         "speech_offer": {
           "anyOf": [
@@ -4196,7 +4196,7 @@
       "type": "object"
     },
     "MoodSource": {
-      "description": "(vulpine §3.3): who chose the current mood — the brain's reply-opening tag, or (reserved) a per-render override.",
+      "description": "Who chose the current mood — the brain's reply-opening tag, or (reserved) a per-render override.",
       "enum": [
         "brain",
         "render"
@@ -4810,7 +4810,7 @@
           "type": "object"
         },
         {
-          "description": "(`template.v1`): a curated panel template's block. The producer names the template (the folder the brain's catalog), the block's one line of `text` and its typed `data`; the gateway checks the data against the template's `schema.json` and compiles template and data to SVG for a frontend that declared `template.v1`. Typed data stays the protocol: the brain and the tools fill data, never markup, and a producer never sends `svg` (the gateway refuses one).",
+          "description": "A curated panel template's block. The producer names the template (the folder the brain's catalog), the block's one line of `text` and its typed `data`; the gateway checks the data against the template's `schema.json` and compiles template and data to SVG for a frontend that declared `template.v1`. Typed data stays the protocol: the brain and the tools fill data, never markup, and a producer never sends `svg` (the gateway refuses one).",
           "properties": {
             "data": {
               "description": "The template's typed data (an object), checked by the gateway against the template's schema."
@@ -5452,7 +5452,7 @@
       "type": "string"
     },
     "ProcedureWord": {
-      "description": "(vulpine §3.2): the radio procedure words, closed table plus the alias and the spoken cancel. Nothing free-form crosses the wire. `niner_over` is reserved; the closer is not yet reported.",
+      "description": "The radio procedure words, closed table plus the alias and the spoken cancel. Nothing free-form crosses the wire. `niner_over` is reserved; the closer is not yet reported.",
       "oneOf": [
         {
           "enum": [
@@ -5656,28 +5656,28 @@
           "type": "string"
         },
         {
-          "description": "(docs/contracts/panel-card.v1.md): one constrained composite — a header, a headline number, one to four typed blocks (`PanelBlockKind`), a footer note — with a spoken one-line `summary`. Its body is a `CardSpec`; never downsampled as a whole (its line, area and step chart blocks are).",
+          "description": "See docs/contracts/panel-card.v1.md: one constrained composite — a header, a headline number, one to four typed blocks (`PanelBlockKind`), a footer note — with a spoken one-line `summary`. Its body is a `CardSpec`; never downsampled as a whole (its line, area and step chart blocks are).",
           "enum": [
             "card.v1"
           ],
           "type": "string"
         },
         {
-          "description": "(docs/contracts/visual.v1.md): a script visual — a sandboxed Luau program whose view is a `ui.*` tree (layout, text, stats, tables, charts, controls, canvases, 3D scenes, Shadertoy-style shaders) that a frontend draws in its own theme. Its body is a `VisualSpec`; the gateway dry-runs the script before relay, and a frontend that declared `card.v1` but not this kind gets the visual's card projection (`visual_card`). Never downsampled.",
+          "description": "See docs/contracts/visual.v1.md: a script visual — a sandboxed Luau program whose view is a `ui.*` tree (layout, text, stats, tables, charts, controls, canvases, 3D scenes, Shadertoy-style shaders) that a frontend draws in its own theme. Its body is a `VisualSpec`; the gateway dry-runs the script before relay, and a frontend that declared `card.v1` but not this kind gets the visual's card projection (`visual_card`). Never downsampled.",
           "enum": [
             "visual.v1"
           ],
           "type": "string"
         },
         {
-          "description": "(docs/contracts/file.v1.md): a file the gateway shows from its own disk (an image, a PDF, a text, anything): its name, type, size and SHA-256 (`FileSpec`); a frontend that declared it fetches the bytes by hash (`file_fetch`), and one that declared `card.v1` but not this kind gets the file's card projection (`file_card`). Never downsampled.",
+          "description": "See docs/contracts/file.v1.md: a file the gateway shows from its own disk (an image, a PDF, a text, anything): its name, type, size and SHA-256 (`FileSpec`); a frontend that declared it fetches the bytes by hash (`file_fetch`), and one that declared `card.v1` but not this kind gets the file's card projection (`file_card`). Never downsampled.",
           "enum": [
             "file.v1"
           ],
           "type": "string"
         },
         {
-          "description": "(docs/contracts/page.v1.md): a web page the gateway names from its own registry (`[panels.pages]`): its name, title, summary and `https` URL (`PageSpec`). A frontend that declared it hosts the page in a sandboxed frame; one that declared `card.v1` but not this kind gets the page's card projection (`page_card`), which says the panel cannot show web pages. Never downsampled.",
+          "description": "See docs/contracts/page.v1.md: a web page the gateway names from its own registry (`[panels.pages]`): its name, title, summary and `https` URL (`PageSpec`). A frontend that declared it hosts the page in a sandboxed frame; one that declared `card.v1` but not this kind gets the page's card projection (`page_card`), which says the panel cannot show web pages. Never downsampled.",
           "enum": [
             "page.v1"
           ],
@@ -6443,7 +6443,7 @@
           "type": "object"
         },
         {
-          "description": "/: the embodiment presence — one event per real transition, additive at protocol 3 (a client that does not know the type ignores it). `reason` is the transition's event name (`interrupted` for a barge-in); `seq` is the store generation, so a client can order and dedup against a `GetPresence` snapshot.",
+          "description": "The embodiment presence — one event per real transition, additive at protocol 3 (a client that does not know the type ignores it). `reason` is the transition's event name (`interrupted` for a barge-in); `seq` is the store generation, so a client can order and dedup against a `GetPresence` snapshot.",
           "properties": {
             "anchor": {
               "anyOf": [
@@ -6541,7 +6541,7 @@
           "type": "object"
         },
         {
-          "description": "(vulpine §3.7): the snapshot a reconnecting client (or the panel) redraws from — the presence, the live chips, the current mood key and the features this connection agreed on. Answers `ClientControl::GetState`; `presence` is `null` while the projection is disabled.",
+          "description": "The snapshot a reconnecting client (or the panel) redraws from — the presence, the live chips, the current mood key and the features this connection agreed on. Answers `ClientControl::GetState`; `presence` is `null` while the projection is disabled.",
           "properties": {
             "at_ms": {
               "format": "uint64",
@@ -6962,7 +6962,7 @@
                   "type": "null"
                 }
               ],
-              "description": "(docs/contracts/capture.v1.md): the capture the typed turn carried, as counts and its id (no image, no word). Absent on every other turn and from an older gateway."
+              "description": "See docs/contracts/capture.v1.md: the capture the typed turn carried, as counts and its id (no image, no word). Absent on every other turn and from an older gateway."
             },
             "confidence": {
               "format": "float",
@@ -7134,7 +7134,7 @@
               "type": "string"
             },
             "request_id": {
-              "description": "/ (2026-10-04): the client command this error answers, when it answers one by id — `read_fetch_cancelled` and `read_fetch_superseded` carry the cancelled page fetch's `start_read` `request_id`. Absent on every other error (optional: an older client ignores it).",
+              "description": "The client command this error answers, when it answers one by id — `read_fetch_cancelled` and `read_fetch_superseded` carry the cancelled page fetch's `start_read` `request_id`. Absent on every other error (optional: an older client ignores it).",
               "type": [
                 "string",
                 "null"
@@ -7222,7 +7222,7 @@
           "description": "Where a read stands. Emitted when a read starts, each time the cursor moves, and on every reading control. Carries no page text beyond the segment being spoken.",
           "properties": {
             "active": {
-              "description": "/ (2026-10-04): `false` on the progress that answers a `reading_control stop` which found no read open (it cancelled a pending page fetch, or there was nothing to stop): no read is open, and the other fields carry no read (`entry_id` empty, `state` `stopped`, counts zero). Absent on every other progress, which describes the open read.",
+              "description": "`false` on the progress that answers a `reading_control stop` which found no read open (it cancelled a pending page fetch, or there was nothing to stop): no read is open, and the other fields carry no read (`entry_id` empty, `state` `stopped`, counts zero). Absent on every other progress, which describes the open read.",
               "type": [
                 "boolean",
                 "null"
@@ -7243,7 +7243,7 @@
               "type": "string"
             },
             "request_id": {
-              "description": "Set only on the progress that ANSWERS a client's reading command, echoing its `request_id`. Absent on the progress the read emits by itself at each segment boundary — without it a client waiting on its own answer settles on whichever segment happened to land first and reports the wrong position (seen live on v367).",
+              "description": "Set only on the progress that ANSWERS a client's reading command, echoing its `request_id`. Absent on the progress the read emits by itself at each segment boundary — without it a client waiting on its own answer settles on whichever segment happened to land first and reports the wrong position.",
               "type": [
                 "string",
                 "null"
@@ -7352,7 +7352,7 @@
           "type": "object"
         },
         {
-          "description": "/: the settled words of one dictation — the hold's at release, or the spoken verb's. `source` says who types them (see `DictationSource`). `request_id` is the key the client's `dictation_inserted` and the gateway's `erase_last_insert` both carry. Additive; a frontend without a caret drops it.",
+          "description": "The settled words of one dictation — the hold's at release, or the spoken verb's. `source` says who types them (see `DictationSource`). `request_id` is the key the client's `dictation_inserted` and the gateway's `erase_last_insert` both carry. Additive; a frontend without a caret drops it.",
           "properties": {
             "actual_bundle_id": {
               "description": "Frontmost bundle id at settle when `focus_lost` is true.",
@@ -7439,7 +7439,7 @@
               "type": "string"
             },
             "style": {
-              "description": "/: the style word the tidy applied (`clean`, `email`, `chat`, `code`) after the request → config → built-in resolution. Optional; an older gateway omits it.",
+              "description": "The style word the tidy applied (`clean`, `email`, `chat`, `code`) after the request → config → built-in resolution. Optional; an older gateway omits it.",
               "type": [
                 "string",
                 "null"
@@ -8068,7 +8068,7 @@
           "type": "object"
         },
         {
-          "description": "(answer-card.v1 addendum, 2026-10-14): one typed visual component for the frontend's render panel, sent only to a frontend that declared `kind` in `render_kinds`. `render_id` is minted by the gateway; a later render with the same id replaces the earlier one in place. `status: partial` is a body still growing (draw it, expect more); `complete` is final. `data` is the kind's closed body (`ChartSpec` for bar / sparkline / line, `TableSpec` for table) — never markup. Purely additive: the spoken reply is unchanged whether or not a panel draws it.",
+          "description": "One typed visual component for the frontend's render panel, sent only to a frontend that declared `kind` in `render_kinds`. `render_id` is minted by the gateway; a later render with the same id replaces the earlier one in place. `status: partial` is a body still growing (draw it, expect more); `complete` is final. `data` is the kind's closed body (`ChartSpec` for bar / sparkline / line, `TableSpec` for table) — never markup. Purely additive: the spoken reply is unchanged whether or not a panel draws it.",
           "properties": {
             "data": {
               "$ref": "#/definitions/RenderData"
@@ -8391,7 +8391,7 @@
           "type": "object"
         },
         {
-          "description": "(`wake_relay.rs`): the relay's answer to one `wake_relay`.",
+          "description": "The relay's answer to one `wake_relay`.",
           "properties": {
             "id": {
               "type": "string"
@@ -8428,7 +8428,7 @@
           "type": "object"
         },
         {
-          "description": "(`peer_message.rs`): one message for this device, from another paired device.",
+          "description": "One message for this device, from another paired device.",
           "properties": {
             "body": {
               "$ref": "#/definitions/PeerMessageBody"
@@ -8524,7 +8524,7 @@
           "type": "object"
         },
         {
-          "description": "(`needs_you.rs`): the whole list of agents waiting on the operator, at session start and on every change, only to a frontend whose hello declared `needs_you`.",
+          "description": "The whole list of agents waiting on the operator, at session start and on every change, only to a frontend whose hello declared `needs_you`.",
           "properties": {
             "rows": {
               "items": {
@@ -8569,7 +8569,7 @@
           "type": "object"
         },
         {
-          "description": "(docs/contracts/frontend.v5.md \"announce_cue\"): the gateway has an announcement for the operator and a frontend that asked for the cue is on the session that releases it. Textless, like the push and `announce_ready`: the announcement's `id`, its governor `source` (a closed snake_case word: `herdr_lifecycle`, `camera_event`, `alarm`, ...), whether it is `critical` (it breaks quiet hours) and whether it is spoken `here` (on this client's own voice, not in a room). Sent when the line is released to be spoken and never for one held back (quiet hours, muted, disabled), so a client that draws something on it (the Glyph's orb raises a hand) never signals an announcement the operator will not get. A skin decides what to draw; this says only that there is something. Sent only to a frontend whose hello declared `announce_cue`; additive within protocol 5.",
+          "description": "See docs/contracts/frontend.v5.md \"announce_cue\": the gateway has an announcement for the operator and a frontend that asked for the cue is on the session that releases it. Textless, like the push and `announce_ready`: the announcement's `id`, its governor `source` (a closed snake_case word: `herdr_lifecycle`, `camera_event`, `alarm`, ...), whether it is `critical` (it breaks quiet hours) and whether it is spoken `here` (on this client's own voice, not in a room). Sent when the line is released to be spoken and never for one held back (quiet hours, muted, disabled), so a client that draws something on it (the Glyph's orb raises a hand) never signals an announcement the operator will not get. A skin decides what to draw; this says only that there is something. Sent only to a frontend whose hello declared `announce_cue`; additive within protocol 5.",
           "properties": {
             "critical": {
               "type": "boolean"
@@ -8649,7 +8649,7 @@
           "type": "object"
         },
         {
-          "description": "(docs/contracts/file.v1.md): one piece of a fetched file, `data` base64 of the bytes at `offset`; the file is whole at `offset + bytes == total`, and the receiver checks its SHA-256.",
+          "description": "See docs/contracts/file.v1.md: one piece of a fetched file, `data` base64 of the bytes at `offset`; the file is whole at `offset + bytes == total`, and the receiver checks its SHA-256.",
           "properties": {
             "data": {
               "type": "string"
@@ -8707,7 +8707,7 @@
           "type": "object"
         },
         {
-          "description": "(docs/contracts/avatar-action.v1.md \"Word timings for the mouth\"): the `n`-th segment's last audio shipped; `audio_ms` is the PCM shipped for it. Sent as `tts_segment_started` is, after it.",
+          "description": "See docs/contracts/avatar-action.v1.md \"Word timings for the mouth\": the `n`-th segment's last audio shipped; `audio_ms` is the PCM shipped for it. Sent as `tts_segment_started` is, after it.",
           "properties": {
             "audio_ms": {
               "format": "uint32",
@@ -8826,7 +8826,7 @@
           "type": "object"
         },
         {
-          "description": "(`steer_queue.rs`): the brain's queue for the running turn changed: its steering messages and follow-ups, in order, each bounded (`bounded_queue`). Both empty once the queue drains or is cleared. Only to a client whose hello declared `steer_queue` (and to an observer that declared it, inside `observed`); additive within protocol 5.",
+          "description": "The brain's queue for the running turn changed: its steering messages and follow-ups, in order, each bounded (`bounded_queue`). Both empty once the queue drains or is cleared. Only to a client whose hello declared `steer_queue` (and to an observer that declared it, inside `observed`); additive within protocol 5.",
           "properties": {
             "follow_up": {
               "items": {
@@ -9340,7 +9340,7 @@
     },
     "VisualSpec": {
       "additionalProperties": false,
-      "description": "(docs/contracts/visual.v1.md): the body of `visual.v1`, a script visual. `title` and `summary` are card.v1's (the summary is the one line the reply says aloud, and what a frontend that cannot run the script shows); `script` is the Luau program, checked by the gateway's sandbox (a gateway crate) before any frontend sees it.",
+      "description": "See docs/contracts/visual.v1.md: the body of `visual.v1`, a script visual. `title` and `summary` are card.v1's (the summary is the one line the reply says aloud, and what a frontend that cannot run the script shows); `script` is the Luau program, checked by the gateway's sandbox before any frontend sees it.",
       "properties": {
         "script": {
           "type": "string"

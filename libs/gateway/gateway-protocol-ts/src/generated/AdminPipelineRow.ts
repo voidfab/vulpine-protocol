@@ -122,12 +122,12 @@ stalled: number | null,
 /**
  * The route the current stage's fleet host was
  * dialed by (stage `route`): `lan` or `fallback` and the ssh
- * alias. Absent on a local stage, a stage started before, and from
+ * alias. Absent on a local stage, and from
  * an older gateway.
  */
 route?: AdminPipelineRoute,
 /**
- * (`last_event`): the record's newest stage
+ * The record's newest stage
  * event, so a stalled stage shows its last movement. Absent on a record
  * written before events, and from an older gateway.
  */
@@ -142,8 +142,8 @@ last_event?: AdminStageEvent,
  */
 contract?: AdminContractCounts,
 /**
- * How many evidence lines the newest stage's report carried (
- * stage `evidence`, at most 40); never the lines. Absent when no stage
+ * How many evidence lines the newest stage's report carried (its
+ * `evidence`, at most 40); never the lines. Absent when no stage
  * carries evidence, and from an older gateway.
  */
 evidence_lines?: number,
@@ -161,13 +161,13 @@ unfenced_reports?: number,
  */
 prose_verdicts?: number,
 /**
- * (cadence): the call's fallback agent kinds, in order (one
+ * The call's fallback agent kinds, in order (one
  * or two of `pi | codex | claude | opencode`). Absent with none, and
  * from an older gateway.
  */
 fallback_kinds?: Array<string>,
 /**
- * (report-now): the minutes a stage at its stall limit with a
+ * The minutes a stage at its stall limit with a
  * live pane gets to answer the report-now prompt (0 to 60; 0 = no
  * prompt). Absent when the record names none (the host default), and
  * from an older gateway.

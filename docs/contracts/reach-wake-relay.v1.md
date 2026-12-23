@@ -1,9 +1,7 @@
 # reach-wake-relay.v1 — a gateway asks a hosted relay to wake one phone: a signed, textless request
 
 - Status: **experimental; the wake request is built on both sides. The registration is built at the relay and a
-  gateway carries it; no phone sends it yet, and the deployed relay keeps no registrations**. The relay is a gateway helper; its deployment is `deploy/fleet-control`. `experimental` is its label in the
-  API catalog. Decided in
-.
+  gateway carries it; no phone sends it yet, and the deployed relay keeps no registrations**. The relay is a gateway helper.
 - Scope: the one request a gateway sends a push relay, the relay's answer, and how a phone registers with a relay
   (the two requests under "Registration"). How the relay talks to Apple is not in this version.
 - Off by default. A gateway uses a relay only when `[reach.wake] senders` lists `relay`. Listed after
@@ -208,8 +206,7 @@ the relay. Any gateway the phone is linked to can carry a registration, includin
 
 ### The phone's side
 
-the phone app (2026-11-20). A link whose gateway offers `wake_relay`
-declares it. On a link that agreed, the phone sends `prove` once it has its notification token and no registration
+The phone app declares `wake_relay` on a link whose gateway offers it. On a link that agreed, the phone sends `prove` once it has its notification token and no registration
 with more than 5 of its 30 days left (not again within 15 minutes of the last); the app hands the code from the
 background push (`didReceiveRemoteNotification`, `-RELAY` in its log) to the core, which sends `bind` with the code,
 the wake token and the paired gateway's key. A proven phone binds again without a code when the wake token or the list

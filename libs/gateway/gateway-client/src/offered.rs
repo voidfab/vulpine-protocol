@@ -1,5 +1,4 @@
-//! (NOT DONE; in the Rust client):
-//! the additive client controls and the gateway feature (in its hello's
+//! The additive client controls and the gateway feature (in its hello's
 //! `features`, offered only) that says it reads each. A gateway whose hello
 //! lacks the feature predates the control and would refuse the frame as an
 //! invalid control (`invalid_json`), so to it the control is never sent:

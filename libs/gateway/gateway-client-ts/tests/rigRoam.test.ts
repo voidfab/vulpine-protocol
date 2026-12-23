@@ -12,7 +12,7 @@ import {
   type RigOptions,
 } from '../src/presentation'
 
-// (vulpi v4): roam is the travel pose. A rig with a roam clip that
+// Roam is the travel pose. A rig with a roam clip that
 // has stood idle crosses the stage on a -1 (left) … 1 (right) axis, mirrored
 // while it travels left; the one-shot most likely next is named for a prefetch.
 

@@ -404,7 +404,7 @@ async fn spawn_slow_worker(hold: Duration) -> String {
     format!("ws://{addr}/slow")
 }
 
-/// RPL1: an empty `seen` is not quiet, so a worker slower than `quiet_window` still gets heard.
+/// An empty `seen` is not quiet, so a worker slower than `quiet_window` still gets heard.
 #[tokio::test]
 async fn replay_samples_waits_for_the_first_event_past_the_quiet_window() {
     let url = spawn_slow_worker(Duration::from_millis(600)).await;
@@ -421,7 +421,7 @@ async fn replay_samples_waits_for_the_first_event_past_the_quiet_window() {
     assert_eq!(row["utterances"], 1);
 }
 
-/// RPL1: a worker that never speaks still ends at the overall deadline, not before and not never.
+/// A worker that never speaks still ends at the overall deadline, not before and not never.
 #[tokio::test]
 async fn replay_samples_ends_at_the_deadline_when_the_worker_never_speaks() {
     let url = spawn_slow_worker(Duration::from_secs(30)).await;

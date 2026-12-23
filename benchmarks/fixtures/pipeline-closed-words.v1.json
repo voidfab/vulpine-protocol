@@ -1,0 +1,15 @@
+{
+  "about": "The herdr pipeline record's closed words in one table, so the brain, the gateway's Admin projection and an Admin shell agree by reading the same file. Order is the order each side declares. `startup_dialog` is the hold a start carries when herdr answered `agent_not_ready`; it is the last held word, after the liveness holds. `fallback_removal` is the date each one-release fallback goes. `stall_signals_wire` is what the projection sends for each `stall_signals` word, in the same order: the Admin socket's sanitizer blanks a value carrying `token`, so the stored `token` goes on the wire as `turn_end`.",
+  "schema": "pipeline-closed-words/1",
+  "agent_kinds": ["pi", "codex", "claude", "opencode"],
+  "carriers": ["mcp", "stop-hook", "hook-spool"],
+  "start_proofs": ["proven", "landed", "submitted", "unknown"],
+  "held_by": ["subagents", "shells", "background", "open_menu", "screen_moving", "maintenance", "startup_dialog"],
+  "stall_signals": ["token", "transcript", "time"],
+  "stall_signals_wire": ["turn_end", "transcript", "time"],
+  "skip_whys": ["quota", "unavailable"],
+  "fallback_removal": {
+    "unfenced_reports": "2026-10-28",
+    "prose_verdicts": "2026-11-10"
+  }
+}

@@ -3,8 +3,7 @@ import type { AdminAmbientNoteCounts } from "./AdminAmbientNoteCounts";
 import type { AdminAmbientNoteLast } from "./AdminAmbientNoteLast";
 
 /**
- * (ambient room note, design
- *): the room note as
+ * The room note as
  * the Admin's Audio section shows it. Closed words, a room label and
  * counts only: never the note's prose line, a score, a window list or a
  * turn's text.

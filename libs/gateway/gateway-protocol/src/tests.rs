@@ -429,7 +429,7 @@ fn speak_room_is_additive_and_round_trips() {
     );
 }
 
-/// /: the dictation frames are additive on
+/// The dictation frames are additive on
 /// protocol 5 — snake_case tags, `literal` defaulting to true on the
 /// hold, the proof carried whole, and the three server frames keyed by
 /// the same `request_id`.

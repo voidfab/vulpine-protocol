@@ -7,10 +7,6 @@
 //! ```text
 //! VULPINE_BLESS_SCHEMA=1 cargo test -p vulpine-protocol schema_in_sync
 //! ```
-//!
-//! Through (a synced copy on a build host), pass `--env VULPINE_BLESS_SCHEMA=1
-//! --export-bindings <dir>`: the bless writes into the copy's `.ts-export/json-schema/`, the tool copies it back to
-//! `<dir>/json-schema/`, and you copy those files into `docs/contracts/schema/`.
 
 use std::collections::BTreeSet;
 use std::path::PathBuf;
@@ -27,7 +23,7 @@ fn the_crate_relative_dir_names_the_schema_dir() {
     assert!(SCHEMA_DIR_FROM_CRATE.ends_with(SCHEMA_DIR));
 }
 
-/// Where a bless writes: remote_cargo's `.ts-export` copy-back folder when the run has one, else the repo. Any
+/// Where a bless writes: a `.ts-export` folder when the run has one, else the repo. Any
 /// other `TS_RS_EXPORT_DIR` (libs/gateway/gateway-protocol-ts's `generate` sets one) is ignored, so schemas never land among the
 /// TypeScript bindings.
 fn bless_dir() -> Option<PathBuf> {
@@ -61,9 +57,7 @@ fn every_wire_schema_in_sync() {
     }
     assert!(
         stale.is_empty(),
-        "{SCHEMA_DIR} is stale: {}.\nRun: VULPINE_BLESS_SCHEMA=1 cargo test -p vulpine-protocol schema_in_sync \\
-         (through remote_cargo.py: --env VULPINE_BLESS_SCHEMA=1 --export-bindings <dir>, then copy \\
-         <dir>/json-schema/*.json into {SCHEMA_DIR})",
+        "{SCHEMA_DIR} is stale: {}.\nRun: VULPINE_BLESS_SCHEMA=1 cargo test -p vulpine-protocol schema_in_sync",
         stale.join("; ")
     );
 }

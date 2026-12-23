@@ -311,7 +311,7 @@ fn admin_event_snapshot_serializes_bounded_structured_terminal_evidence() {
     );
 }
 
-/// (ambient room note): the Admin row round-trips with
+/// The Admin row round-trips with
 /// its closed words, and an absent optional is absent on the wire.
 #[test]
 fn admin_ambient_note_round_trips_on_the_events_snapshot() {
@@ -361,7 +361,7 @@ fn admin_ambient_note_round_trips_on_the_events_snapshot() {
     assert_eq!(back.ambient_note, Some(Box::new(note)));
 }
 
-/// (enrolled gate): the Enrollment row round-trips with
+/// The Enrollment row round-trips with
 /// its closed words; an idle row carries no time and no channel.
 #[test]
 fn admin_speaker_enrollment_round_trips_on_the_events_snapshot() {
@@ -569,7 +569,7 @@ fn admin_presentation_snapshot_keeps_agent_persona_voice_theme_and_phase_distinc
             agent_id: Some("operator".to_string()),
             persona_id: Some("vulpi-operator".to_string()),
             voice_profile_id: Some("voice-female-en".to_string()),
-            voice_profile_label: Some("Fox9 Female".to_string()),
+            voice_profile_label: Some("Test Female".to_string()),
             voice_source: Some("manifest".to_string()),
             voice_selection_locked: Some(true),
             visual_theme: Some("midnight".to_string()),

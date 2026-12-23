@@ -1,5 +1,5 @@
-//! (epic): probe.v1, the per-utterance probe record beside utterance.v1
-//! (`docs/contracts/probe.v1.md`). (VET1119 lens 1): every data point the audio gives is probed and
+//! probe.v1, the per-utterance probe record beside utterance.v1
+//! (`docs/contracts/probe.v1.md`): every data point the audio gives is probed and
 //! recorded, so fine-tunes, models and algorithms can be built from it later.
 //!
 //! Each block carries its own version word (`fluency@1`, `vq-3t@1`, …): a refit basis or a calibrated rule bumps one

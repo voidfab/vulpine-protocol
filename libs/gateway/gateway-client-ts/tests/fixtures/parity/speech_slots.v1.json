@@ -10,7 +10,7 @@
     "default_sample_rates": [16000, 24000],
     "default_codecs": ["pcm16", "opus"],
     "default_min_battery_pct": 20.0,
-    "turn_authority_invariant_msg": "gateway retains turn authority per "
+    "turn_authority_invariant_msg": "gateway retains turn authority"
   },
   "negotiation_cases": [
     {
@@ -206,7 +206,7 @@
         "requested_turn_authority": "client"
       },
       "strict_override": true,
-      "expected_error_contains": "gateway retains turn authority per "
+      "expected_error_contains": "gateway retains turn authority"
     },
     {
       "name": "invalid_client_kind",

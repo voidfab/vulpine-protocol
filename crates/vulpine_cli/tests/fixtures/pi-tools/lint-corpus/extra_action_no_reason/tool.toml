@@ -1,0 +1,11 @@
+schema = "vulpine.tool.v1"
+version = "1.0.0"
+purpose = "A fixture"
+latency_budget_ms = 500
+name = "extra_action_no_reason"
+extra_actions = [{ name = "replay" }]
+[handler]
+kind = "pi_extension"
+[actions.replay]
+summary = "x"
+approval = "free"

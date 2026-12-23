@@ -1,0 +1,43 @@
+# The small models the gateway opens in its own process: name, path (relative to the models folder), sha256, bytes and
+# origin (where the bytes come from, with the license). `requires` and `redistributable` read as in models.toml.
+
+[[model]]
+name = "cuelight-nano"
+path = "cuelight-nano/cuelight-nano.onnx"
+sha256 = "4aeccd838aa68930bae1cc05fd79cdd0a4688884e44e2bc31f48aa971a21160d"
+bytes = 2859564
+origin = "CueLight-Nano (Apache-2.0), docs/models/cuelight-nano.onnx of its source release"
+url = "https://raw.githubusercontent.com/sshah03/CueLight/1aa0aac93e6b8c2640be5768b3c8ed84c0435115/docs/models/cuelight-nano.onnx"
+git_blob_sha1 = "bacfcd3768e060eb0f86ad4c4e2b30ed5bc3956b"
+requires = "required"
+redistributable = true
+
+[[model]]
+name = "sound-detector-manifest"
+path = "sound-detector/sound-detector.mlpackage/Manifest.json"
+sha256 = "812c09df1e3161d9b39760a736645e7ce86c4d50b74bcf6c4fc1ded1493ece06"
+bytes = 617
+origin = "converted to CoreML from surround-sound 82105fd4 (CC-BY-NC-SA-4.0, not redistributed)"
+requires = "optional"
+redistributable = false
+redistributable_reason = "CC-BY-NC-SA-4.0 upstream: we do not host it; convert it yourself from the surround-sound source release"
+
+[[model]]
+name = "sound-detector-program"
+path = "sound-detector/sound-detector.mlpackage/Data/com.apple.CoreML/model.mlmodel"
+sha256 = "dc985408cce136d1e2ca3ee10a99168e765a42d4efb28e6e7518a87f6d6bb6ad"
+bytes = 93692
+origin = "converted to CoreML from surround-sound 82105fd4 (CC-BY-NC-SA-4.0, not redistributed)"
+requires = "optional"
+redistributable = false
+redistributable_reason = "CC-BY-NC-SA-4.0 upstream: we do not host it; convert it yourself from the surround-sound source release"
+
+[[model]]
+name = "sound-detector-weights"
+path = "sound-detector/sound-detector.mlpackage/Data/com.apple.CoreML/weights/weight.bin"
+sha256 = "afc9ce6d2c05b2ab2983980e7a3548a03fc3a23445184c7bc62724550926180c"
+bytes = 24534208
+origin = "converted to CoreML from surround-sound 82105fd4 (CC-BY-NC-SA-4.0, not redistributed)"
+requires = "optional"
+redistributable = false
+redistributable_reason = "CC-BY-NC-SA-4.0 upstream: we do not host it; convert it yourself from the surround-sound source release"

@@ -4,7 +4,7 @@
 //! one dot product over the most recent [`TAPS_PER_PHASE`] input samples, so the filter's history is all the state a
 //! chunk edge needs, and the output does not depend on how the input was cut (the tests feed a sine one sample at a
 //! time and in 80 ms frames and compare bit for bit). mynah-asr refuses `rate=` on its stream because its own
-//! resampler is whole-buffer and keeps no history (its docs/server.md); this is the streaming one it
+//! resampler is whole-buffer and keeps no history (its own docs say so); this is the streaming one it
 //! leaves to the client.
 
 /// The gateway's capture rate, the STT worker wire's one audio rate.

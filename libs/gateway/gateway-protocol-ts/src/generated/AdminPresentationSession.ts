@@ -35,20 +35,20 @@ export type AdminPresentationSession = { interaction_mode: InteractionModeReceip
  */
 stt_fault?: AdminSttFault | null,
 /**
- * (2026-10-04): the session's tool-door runs — present once
+ * The session's tool-door runs — present once
  * the session has run (or been refused) a door call since its
  * connection opened; absent before that and from an older gateway.
  */
 door_runs?: AdminDoorRuns | null,
 /**
- * (2026-10-08): the room's noise floor at the session's last
+ * The room's noise floor at the session's last
  * capture (a hold's release or a spoken turn's commit) — present once a
  * capture found a floor; absent before that and from an older gateway.
  * A measurement only: nothing reads it to decide.
  */
 noise_floor?: AdminNoiseFloor | null,
 /**
- * (2026-10-08): the client recogniser behind the session's
+ * The client recogniser behind the session's
  * last client-transcribed turn (`"browser"`: Vigil's in-browser
  * dictation) — set by a `text_utterance` that names its `stt_source`,
  * cleared by the next spoken turn the gateway's own STT commits. Absent
@@ -57,7 +57,7 @@ noise_floor?: AdminNoiseFloor | null,
  */
 stt_source?: string | null,
 /**
- * (2026-10-11): the owner-scoped readiness this
+ * The owner-scoped readiness this
  * session's typed `readiness` events carry (slice item 4),
  * mirrored on its own row — present once either owner (the wake
  * detector, speech output) changed state on this connection; absent
@@ -65,7 +65,7 @@ stt_source?: string | null,
  */
 readiness?: AdminSessionReadiness | null,
 /**
- * (avatar-action.v1, 2026-10-14): the session's avatar
+ * The session's avatar
  * routing — its published vocabulary, the actions routed and refused
  * since the frontend bound, and the last one. Present once the frontend
  * declared its capabilities; absent before that and from an older
@@ -73,7 +73,7 @@ readiness?: AdminSessionReadiness | null,
  */
 avatar_routing?: AdminAvatarRouting | null,
 /**
- * (render frame, 2026-10-14): the session's render
+ * The session's render
  * routing — the kinds the frontend declared at bind and the renders
  * sent and dropped since. Present once the frontend declared its
  * capabilities; absent before that and from an older gateway.
@@ -176,7 +176,7 @@ satellite_playback?: AdminSatellitePlayback | null,
  */
 screen_context?: AdminScreenContext | null,
 /**
- * (docs/contracts/capture.v1.md): the last capture this session
+ * See docs/contracts/capture.v1.md: the last capture this session
  * sent with a typed turn, or refused: counts and bytes only. Absent
  * before a capture and from an older gateway.
  */

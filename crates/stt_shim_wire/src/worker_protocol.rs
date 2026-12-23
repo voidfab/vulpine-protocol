@@ -379,7 +379,7 @@ mod tests {
     }
 
     /// The two skewed pairings a roll makes. A carrier launched without `--worker-protocol`
-    /// (every shim launch today, and 's carrier) answers an offering gateway without the header and takes its
+    /// (every shim launch today) answers an offering gateway without the header and takes its
     /// binary as PCM; a `--worker-protocol` carrier met by a gateway that offers nothing (one from before the offer)
     /// stays legacy too, instead of waiting for a HANDSHAKE that never comes.
     #[tokio::test]

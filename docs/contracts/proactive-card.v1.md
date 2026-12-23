@@ -101,7 +101,7 @@ The next utterance (STT final or `text_utterance`) is matched before the turn ma
 `answer_pending_approval_card` takes, so `turn.rs`'s `MIN_ARMED_REQUEST_CHARS` floor never eats a short label ("done",
 "not now"). Matching ignores case, punctuation and repeated whitespace, and drops a leading `hey` / `fox9` /
 `fox nine` / `fox 9`. The match must consume the whole phrase: a label inside a longer sentence ("read the report from
-the overnight lane to me") goes to the brain. Beside the producer's label, each verb answers to its own fixed phrases
+the overnight run to me") goes to the brain. Beside the producer's label, each verb answers to its own fixed phrases
 (`dismiss` / `not now` / `never mind`, `snooze`, `sitrep`, `start over`, `recalibrate the mic`, `undo that`, …).
 
 | verb | routing | what happens |

@@ -1,7 +1,6 @@
 # file.v1 — a file the gateway shows from its own disk: named on the render, fetched by its hash
 
-- Status: **landed on protocol 5, additive**. Decided in
-.
+- Status: **landed on protocol 5, additive**.
 - Scope: the visual response channel's file tier, beside [`panel-card.v1`](panel-card.v1.md) and
   [`visual.v1`](visual.v1.md). The brain shows a file that already exists (a picture, a PDF, a document, a log, a
   video, a glTF model) instead of data it wrote.
@@ -19,8 +18,7 @@ never pass through the brain.
 
 ## What the gateway does with the request
 
-The mutation listener resolves it on a blocking thread before the line reaches the session
-(the gateway), in this order:
+The mutation listener resolves it on a blocking thread before the line reaches the session, in this order:
 
 1. `[files] enabled` is on, else `file_off`.
 2. The path is absolute (or `~/`, the gateway user's home), at most 4096 bytes, with no NUL and no `..`, else
@@ -51,7 +49,7 @@ for that folder.
 **A file kept in iCloud.** With Optimize Mac Storage, an iCloud folder holds dataless placeholders (`SF_DATALESS`).
 Their bytes download on the first read only when the reader's materialization policy is on (`man setiopolicy_np`); a
 launchd agent's default is off, and the read then fails with `EDEADLK`. The gateway turns the policy on for each
-shown or fetched file's read (the gateway). A dataless file that still fails is
+shown or fetched file's read. A dataless file that still fails is
 `not_downloaded` ("that file is kept in iCloud and is not downloaded on this Mac, and it could not be downloaded just
 now; open it once on the Mac and ask again"), counted on the `gateway.files` row apart from `unreadable`.
 
@@ -94,7 +92,7 @@ The find runs on the gateway's machine only. The brain never lists the operator'
 name, folder, size or date it did not name itself. `pi_show_file` takes `{describe, folder?, title?}` in place of
 `{path, title?, page?}`: never both, never a page. `describe` is the operator's own words (1..=300 characters, one
 line). `folder` is one of `desktop`, `documents`, `downloads`, `pictures`, `movies`. The gateway finds the file on its
-own disk (the gateway):
+own disk:
 
 1. **The name index.** A bounded walk of the allowed folders (or the one `folder` names; a folder not allowed is
    `not_allowed`): at most 4 s, 100,000 files and 12 folders deep, kept 120 s. It never follows a symlink, never
@@ -203,7 +201,7 @@ its card and never declares the kind (`KIT_UNDECLARED_FRAMES`).
   against the name it asked for and refuses a mismatch (`bad_hash`) or a piece out of order (`bad_chunk`).
 - **The window's side** (a frontend): it asks once per hash when it first draws the panel
   (`LinkCommand::FetchFile`). It keeps whole files by hash, at most 256 MiB, dropping the least recently drawn first.
-  It forgets a fetch in flight when its link drops, so the next draw asks again. The link (a gateway crate) only
+  It forgets a fetch in flight when its link drops, so the next draw asks again. The link only
   carries the frames. An observer may send `file_fetch`, because it acts on nothing.
 
 ## The answer

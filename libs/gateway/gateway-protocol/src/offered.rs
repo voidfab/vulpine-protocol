@@ -1,9 +1,9 @@
 //! The additive client controls and members, and the wire constants every client reads, defined
 //! once here and generated into TypeScript.
 //!
-//! / (ledgers 613, 632): an additive control is a client frame newer than protocol 5's core, sent only to a
+//! An additive control is a client frame newer than protocol 5's core, sent only to a
 //! gateway whose hello offers its feature: an older gateway would refuse it as an invalid control (`invalid_json`).
-//! an additive MEMBER of a control is dropped by an older gateway, so a client sets it
+//! An additive MEMBER of a control is dropped by an older gateway, so a client sets it
 //! only when its feature is offered. The Rust client (`vulpine_client`) and the TypeScript Client Core
 //! (`libs/gateway/gateway-client-ts/src/offeredControls.ts`) both read these tables; neither keeps its own copy.
 //!
@@ -32,7 +32,6 @@ pub const OFFERED_CONTROLS: &[(&str, &str)] = &[
     // the rig's names, re-declared after bind.
     ("avatar_redeclare", "avatar_redeclare"),
     // an observer answers the observed session's dialog.
-    // the lint found it unclassed; the gateway now offers it.
     ("observed_answer", "observed_answer"),
     // the live sessions as one event, for any bound role.
     ("list_sessions", "list_sessions"),
@@ -48,7 +47,7 @@ pub const OFFERED_CONTROLS: &[(&str, &str)] = &[
     ("resume_playback", "resume_playback"),
     // the phone holds the reply so far; the ring keeps only what a wake would bring back.
     ("playback_received", "playback_received"),
-    // (docs/contracts/file.v1.md): a shown file's bytes by its hash (the conversation window's file pane).
+    // See docs/contracts/file.v1.md: a shown file's bytes by its hash (the conversation window's file pane).
     ("file_fetch", "file_fetch"),
     // a frontend's scanner names the operator's room (the puck's BLE, read by its bridge).
     ("presence_observation", "presence_observation"),
@@ -80,7 +79,7 @@ pub const OFFERED_CONTROLS: &[(&str, &str)] = &[
 pub const OFFERED_FIELDS: &[(&str, &str)] = &[
     // the ask's id, echoed on `live_sessions`.
     ("list_sessions.request_id", "list_sessions_request_id"),
-    // (docs/contracts/capture.v1.md): a capture on a typed turn.
+    // See docs/contracts/capture.v1.md: a capture on a typed turn.
     ("text_utterance.capture", "capture_attachment"),
 ];
 
@@ -117,7 +116,7 @@ fn ts_table(out: &mut String, name: &str, rows: &[(&str, &str)]) {
 pub fn render_wire_ts() -> String {
     let mut out = String::new();
     out.push_str(
-        "// Generated from libs/gateway/gateway-protocol/src/offered.rs (DX7). Never hand-edited: change the Rust, then\n\
+        "// Generated from libs/gateway/gateway-protocol/src/offered.rs. Never hand-edited: change the Rust, then\n\
          // VULPINE_BLESS_WIRE_TS=1 cargo test -p vulpine-protocol --test wire_ts_in_sync\n\
          // It imports nothing, so plain Node (the satellite bridge) loads it as well as a bundler.\n\n",
     );

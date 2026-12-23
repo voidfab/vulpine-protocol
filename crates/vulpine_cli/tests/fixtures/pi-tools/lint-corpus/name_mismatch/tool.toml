@@ -1,0 +1,10 @@
+schema = "vulpine.tool.v1"
+version = "1.0.0"
+purpose = "A fixture"
+latency_budget_ms = 500
+name = "some_other_name"
+[handler]
+kind = "pi_extension"
+[actions.get]
+summary = "x"
+approval = "free"

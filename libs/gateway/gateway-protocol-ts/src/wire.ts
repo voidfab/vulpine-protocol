@@ -1,4 +1,4 @@
-// Generated from libs/gateway/gateway-protocol/src/offered.rs (DX7). Never hand-edited: change the Rust, then
+// Generated from libs/gateway/gateway-protocol/src/offered.rs. Never hand-edited: change the Rust, then
 // VULPINE_BLESS_WIRE_TS=1 cargo test -p vulpine-protocol --test wire_ts_in_sync
 // It imports nothing, so plain Node (the satellite bridge) loads it as well as a bundler.
 

@@ -5,6 +5,7 @@ description = "Fail-closed checks a macOS app runs on a Sparkle 2 update before 
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 
 # Sparkle 2 (the macOS update framework) stays the installer; this crate is the policy around it, ported in shape
 # from gpui-updater's five ordered checks (https://github.com/AprilNEA/gpui-updater, its README "Verification and

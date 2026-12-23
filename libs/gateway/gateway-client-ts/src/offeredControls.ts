@@ -19,7 +19,7 @@ export { OFFERED_CONTROLS, OFFERED_FIELDS };
  * own frames, read by every protocol-5 gateway) or `additive` (newer than
  * the core: sent only when the gateway offers its feature, a row in
  * OFFERED_CONTROLS). The type makes a new `ClientControl` variant a compile
- * error here until it is classed; tests/offeredControlsLint.test.ts checks
+ * error here until it is classed; a test in the gateway's tree checks
  * the additive set is exactly OFFERED_CONTROLS and every feature is one the
  * gateway offers (GATEWAY_FEATURES).
  */
@@ -103,7 +103,7 @@ export function controlOffered(type: string, features: ReadonlySet<string>): boo
  * libs/gateway/gateway-protocol/src/offered.rs like `OFFERED_CONTROLS`). An older gateway
  * parses the control and drops the member, so the Core sets a member only
  * when its feature is offered (`fieldOffered`);
- * tests/offeredFieldsLint.test.ts checks every feature is one the gateway
+ * a test in the gateway's tree checks every feature is one the gateway
  * offers. Whether `field` (`control.member`) may be set for a gateway that
  * offered `features`: a member the table does not name always may.
  */

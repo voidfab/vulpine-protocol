@@ -1,8 +1,8 @@
 //! The Admin's Paired devices card. The gateway host's reach helper (`vulpine-reach`,
 //! a gateway helper) keeps the paired list; the gateway reads it with `vulpine-reach paired --json` and answers this
-//! card: whether reach would serve (`state`), and each paired device's fleet label, its role and grants (
-//! addendum 2026-11-05: closed words), its custody (`pre-custody` reads "re-pair needed"), an agent-signer's
-//! outstanding delegations (a count, never a key or a nonce), when it paired and when it was last seen, and (RGP)
+//! card: whether reach would serve (`state`), and each paired device's fleet label, its role and grants
+//! (closed words), its custody (`pre-custody` reads "re-pair needed"), an agent-signer's
+//! outstanding delegations (a count, never a key or a nonce), when it paired and when it was last seen, and
 //! its presence from the signed beats the helper kept: online, when the last beat landed, its route word
 //! and RTT. Two writes, both owner-local and confirm-gated in the Admin: `Pair` mints a one-use invitation that
 //! expires in ten minutes and is answered once (`invitation`), and `Revoke` removes a label's key and closes its live
@@ -44,11 +44,11 @@ pub const REACH_ROLES: [&str; 3] = ["client", "brain", "agent-signer"];
 pub const REACH_GRANTS_MAX: usize = 16;
 /// A grant word's bound: a protocol word, or `quic:`/`tcp:` and a service name.
 pub const REACH_GRANT_MAX: usize = 69;
-/// (addendum 2026-11-05): a paired row's custody, the helper's `Paired::custody`. `attested`: a hardware
+/// A paired row's custody, the helper's `Paired::custody`. `attested`: a hardware
 /// attestation was verified at pairing; `unattested`: paired after custody landed without one (a plain client);
 /// `pre-custody`: paired before custody landed, so the card reads "re-pair needed".
 pub const REACH_CUSTODY: [&str; 3] = ["attested", "unattested", "pre-custody"];
-/// (addendum 2026-11-05): the most delegations one agent-signer row's count may report (each lives at most
+/// The most delegations one agent-signer row's count may report (each lives at most
 /// an hour, so a real count stays far below this; a larger number is a broken helper).
 pub const REACH_DELEGATIONS_MAX: u32 = 10_000;
 /// RGP: a beat's route word, the helper's `presence::Route` (`via` for the iroh route).
@@ -56,7 +56,7 @@ pub const REACH_PRESENCE_ROUTES: [&str; 3] = ["unknown", "iroh-direct", "iroh-re
 /// The largest RTT the card shows (ms); a beat claiming more is not passed on.
 pub const REACH_PRESENCE_RTT_MAX_MS: u32 = 60_000;
 /// The protocol words a grant names (the helper's `roles::WORDS`, less `mcp`, which no row ever carries).
-/// ('s phone): `voice`, `avatar` and `blobs` joined, so a voice-only phone row reads `voice` on the card
+/// `voice`, `avatar` and `blobs` joined, so a voice-only phone row reads `voice` on the card
 /// instead of no grants at all.
 pub const REACH_GRANT_PROTOCOLS: [&str; 10] = [
     "ws", "relay", "quic", "acp", "tcp", "brain", "delegate", "voice", "avatar", "blobs",

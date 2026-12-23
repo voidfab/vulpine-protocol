@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fieldOffered, OFFERED_FIELDS, type LiveSessionsEvent, type VoiceClientEvent } from '../src/index';
 import { createBoundClient, flushHarnessTick, installHarnessGlobals, restoreHarnessGlobals } from './clientHarness';
 
-// (IDEAS): a request id on list_sessions.
+// A request id on list_sessions.
 // The Glyph's Live sessions card and `vulpine-glyphctl sessions` ask on one
 // connection; each must take only its own answer. The id rides the frame
 // only when the gateway's hello offers `list_sessions_request_id`; the Core

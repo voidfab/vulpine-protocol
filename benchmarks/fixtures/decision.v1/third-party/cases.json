@@ -1,50 +1,50 @@
 {
- "_doc": ": decision.v1 conformance cases for three third-party /v1/systemone servers, written from their source (README.md beside this file). Each case names a request, optionally a reply, the identity the server says it serves (null when unknown), the server profile its request is checked against, and the divergence kinds decidectl::check_request / check_reply must name, in order. crates/decidectl/tests/conformance.rs runs every case.",
+ "_doc": "decision.v1 conformance cases for three third-party /v1/systemone servers, written from their source (README.md beside this file). Each case names a request, optionally a reply, the identity the server says it serves (null when unknown), the server profile its request is checked against, and the divergence kinds decidectl::check_request / check_reply must name, in order. crates/decidectl/tests/conformance.rs runs every case.",
  "profiles": {
   "vllm-cpp-tev1": {
-   "_source": "server-c.zip:src/vllm/model_executor/models/decision_scorer.cpp CompileRequest (RequireWidth, criteria values strings or null, noul criteria strings, instructions required) with tev1_inference.cpp CompileLimits{kMaxOptions = 24}",
+   "_source": "vllm.cpp:src/vllm/model_executor/models/decision_scorer.cpp CompileRequest (RequireWidth, criteria values strings or null, noul criteria strings, instructions required) with tev1_inference.cpp CompileLimits{kMaxOptions = 24}",
    "min_options": 2,
    "max_options": 24,
    "instructions_required": true,
    "descriptions": "strings"
   },
   "vllm-cpp-systemone": {
-   "_source": "server-c.zip:src/vllm/entrypoints/openai/systemone.cpp ParseSystemOneBody (the NER and Laya paths): a choice needs a non-empty criteria object, no upper bound; descriptions rendered by RenderJson",
+   "_source": "vllm.cpp:src/vllm/entrypoints/openai/systemone.cpp ParseSystemOneBody (the NER and Laya paths): a choice needs a non-empty criteria object, no upper bound; descriptions rendered by RenderJson",
    "min_options": 1,
    "max_options": null,
    "instructions_required": false,
    "descriptions": "any"
   },
   "mlx-serve-kev": {
-   "_source": "server-a.zip:src/kev.zig parseQuestion (MAX_OPTIONS = 255, n == 0 refused, optionText renders any description)",
+   "_source": "mlx-serve:src/kev.zig parseQuestion (MAX_OPTIONS = 255, n == 0 refused, optionText renders any description)",
    "min_options": 1,
    "max_options": 255,
    "instructions_required": false,
    "descriptions": "any"
   },
   "mlx-serve-laya": {
-   "_source": "server-a.zip:skills/mlx-serve/decisions.md ('instructions ... Required for Laya') and src/laya.zig Question.fromJson (max_options from the engine limits)",
+   "_source": "mlx-serve:skills/mlx-serve/decisions.md ('instructions ... Required for Laya') and src/laya.zig Question.fromJson (max_options from the engine limits)",
    "min_options": 1,
    "max_options": null,
    "instructions_required": true,
    "descriptions": "any"
   },
   "paddock-diffusiongemma": {
-   "_source": "server-b.zip:crates/paddock-runner/src/systemone/schema.rs parse_one (2 to 26 alternatives; a noul criteria value that is not a string is read as no description)",
+   "_source": "paddock:crates/paddock-runner/src/systemone/schema.rs parse_one (2 to 26 alternatives; a noul criteria value that is not a string is read as no description)",
    "min_options": 2,
    "max_options": 26,
    "instructions_required": false,
    "descriptions": "noul_strings_only"
   },
   "paddock-laya": {
-   "_source": "server-b.zip:crates/paddock-runner/src/systemone/laya/question.rs (MAX_CHOICE_OPTIONS = 100, 'no instructions' refused)",
+   "_source": "paddock:crates/paddock-runner/src/systemone/laya/question.rs (MAX_CHOICE_OPTIONS = 100, 'no instructions' refused)",
    "min_options": 1,
    "max_options": 100,
    "instructions_required": true,
    "descriptions": "any"
   },
   "d1-server": {
-   "_source": "tools/verbs/d1_server.py to_d1 (a choice needs 2+ options, no upper bound; a score 2 to 10 levels; absent instructions read the id as the question; descriptions passed to d1, which renders any value as text: prompt.py's `{q.criteria[name] or name}`)",
+   "_source": "a small decision.v1 shim to_d1 (a choice needs 2+ options, no upper bound; a score 2 to 10 levels; absent instructions read the id as the question; descriptions passed to d1, which renders any value as text: prompt.py's `{q.criteria[name] or name}`)",
    "min_options": 2,
    "max_options": null,
    "instructions_required": false,
@@ -214,7 +214,7 @@
   },
   {
    "name": "d1-server-front-door",
-   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "server": "a small decision.v1 shim, LiquidAI d1-2B bf16 (measured)",
    "request": "front-door.request.json",
    "reply": "d1-server-d1-2b-front-door.reply.json",
    "served": "d1-2B",
@@ -224,7 +224,7 @@
   },
   {
    "name": "d1-server-golden-local",
-   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "server": "a small decision.v1 shim, LiquidAI d1-2B bf16 (measured)",
    "request": "golden-local.request.json",
    "reply": "d1-server-d1-2b-golden-local.reply.json",
    "served": "d1-2B",
@@ -234,7 +234,7 @@
   },
   {
    "name": "d1-server-golden-tev1-named",
-   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "server": "a small decision.v1 shim, LiquidAI d1-2B bf16 (measured)",
    "request": "golden-tev1-named.request.json",
    "reply": "d1-server-d1-2b-golden-tev1-named.reply.json",
    "served": "d1-2B",
@@ -244,7 +244,7 @@
   },
   {
    "name": "d1-server-golden-misnamed",
-   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "server": "a small decision.v1 shim, LiquidAI d1-2B bf16 (measured)",
    "request": "golden-misnamed.request.json",
    "reply": "d1-server-d1-2b-golden-misnamed.reply.json",
    "served": "d1-2B",
@@ -254,7 +254,7 @@
   },
   {
    "name": "d1-server-wide-25",
-   "server": "tools/verbs/d1_server.py, LiquidAI d1-2B bf16 (measured)",
+   "server": "a small decision.v1 shim, LiquidAI d1-2B bf16 (measured)",
    "request": "wide-25.request.json",
    "reply": "d1-server-d1-2b-wide-25.reply.json",
    "served": "d1-2B",

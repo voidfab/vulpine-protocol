@@ -6,7 +6,7 @@
 //! `peer_message_receipt`: `queued`, or `refused` with a typed [`PeerRefusal`]. The recipient's session is sent
 //! `peer_message {message_id, from, body, ...}` and answers `peer_message_ack` with `delivered` (it has the message),
 //! then `read` (a person saw it) or `heard` (it was played aloud); each one reaches the sender as a receipt. A message
-//! nobody took before its expiry ends `expired`. The receipt words are: queued, delivered, heard/read,
+//! nobody took before its expiry ends `expired`. The receipt words are queued, delivered, heard/read,
 //! expired.
 //!
 //! Privacy: a body's words are the people's own. `Debug` never prints them, and the gateway's traces carry ids,

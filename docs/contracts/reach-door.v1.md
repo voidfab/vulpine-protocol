@@ -2,15 +2,12 @@
 
 - Status: **experimental; built on both sides and proven with a headless Chromium on one machine**. The door is
   off by default (the installed helper is built with it and serves none until `[reach] doors` lists one), and no
-  skin uses the browser client yet. `experimental` is its
-  label in the
-  API catalog. Decided in
-.
+  skin uses the browser client yet.
 - Scope: the three frames a door and a client exchange before any protocol byte, the bytes a proof covers, and
   what the WebTransport door adds around them, pairing through a door, and the signed list of certificate hashes
   a client pins, and the door link a browser is handed.
 - Code: the frames, the statement and the pins list are `reach_core::door`; the WebTransport door is
-  the reach library; the helper's door is `cli/reach/src/door.rs`. The WebRTC door is
+  the reach library; the helper's door is in the reach helper. The WebRTC door is
   the reach library and its wire is `reach_core::door_rtc`; the helper serves it when `doors` lists
   `webrtc`, and the browser's side is `libs/gateway/gateway-client-ts/src/reach/doorRtc.ts`.
 
@@ -201,8 +198,7 @@ headless Chromium and its virtual authenticator on one machine; no real authenti
 - **The site is the gateway's choice**, fixed when the invitation is minted, from the page its link is put on:
   an `https` page under a host name, or `http://localhost`. A passkey cannot be bound to an address.
 - **No attestation is read.** The public key is what the browser's `getPublicKey()` returns, and the one-use
-  invitation vouches for it. So a passkey row is an ordinary client row and holds no sensitive grant (
-  what reading the attestation would need is in the ADR's "Decided and deferred").
+  invitation vouches for it. So a passkey row is an ordinary client row and holds no sensitive grant.
 
 ### The assertion (proof kind 2)
 
@@ -400,17 +396,17 @@ reach-door-relay.v1.
 
 ## Proven by
 
-the reach library: the door passes the reach conformance kit (echo, unpaired, role, revoke
+In the reach library's tests: the door passes the reach conformance kit (echo, unpaired, role, revoke
 and the datagram cap) on loopback with a client that pins the hash and signs the hello, and separate tests cover a
 forged proof, a signature replayed from another hello, an unpinned certificate, another path and a silent client.
 The frames, the statement and the pins list are tested in the reach library. The assertion, the
 client data, the flags and the pairing block are tested in the reach library, and the door's
 decision for each kind of row in `door_passkey_tests.rs`, with assertions signed by a software P-256 key.
-`cli/reach/tests/door.rs` runs the same software key against a helper with both doors: it pairs through
+The reach helper's tests run the same software key against a helper with both doors: it pairs through
 the door, runs a voice turn, is refused when it replays an assertion, answers from another page or shows no user
 present, and is closed at both doors by one revoke.
 
-For a passkey in a browser, the web frontend/ gives a headless Chromium a virtual authenticator
+For a passkey in a browser, the web frontend's probe gives a headless Chromium a virtual authenticator
 and serves the door page on `http://localhost`: the page opens a passkey link, waits for a click, makes the
 passkey and pairs it; a voice session opens proved by an assertion; a voice turn runs through each door; a row
 that asks for verification pairs and connects; and revoking the row ends its open session at each door with code
@@ -428,24 +424,24 @@ not count.
 `libs/gateway/gateway-client-ts/tests/reachDoorTransport.test.ts` holds the datagram writer to each engine's
 shape and the dial to `requireUnreliable`.
 
-the reach library: the WebRTC door passes the same kit on loopback with a native client, and
+In the reach library's tests: the WebRTC door passes the same kit on loopback with a native client, and
 separate tests cover a forged and a replayed proof, an unpinned certificate, a client that never answers, a
 megabyte each way on one stream, a stopped and a reset stream, a rotated certificate, and a door bound on every
 interface dialed over IPv4 and IPv6. Its frames and stream ids are tested in the reach library.
 Its frames and the door's answer are held to the same vectors on the browser's side in
 `libs/gateway/gateway-client-ts/tests/reachDoorWire.test.ts`.
 
-`cli/reach/tests/door.rs`: a helper with both doors on loopback. Through the WebRTC door a client pairs,
+In the reach helper's tests: a helper with both doors on loopback. Through the WebRTC door a client pairs,
 runs a voice turn on the unreliable channel through the helper's bridge, and is closed at both doors by one
 revoke.
 
-The same file, for the WebTransport door: a helper with a door on loopback. A client holding only a key, the signed
+The same tests, for the WebTransport door: a helper with a door on loopback. A client holding only a key, the signed
 pins and an invitation pairs through the door, runs a voice turn on datagrams through the helper's own bridge,
-and is closed with code 3 when its row is revoked. `cli/reach/tests/door_cli.rs` runs the built binary:
+and is closed with code 3 when its row is revoked. Another test runs the built binary:
 the door is served only when listed, `door pins` prints a list the key in `endpoint.id` signed, `door invite`
 and `door link` print links that parse and verify, and a restart serves the same certificates.
 
-the web frontend/ (run by on a build host) drives a headless Chromium
+The web frontend's probe drives a headless Chromium
 against a helper with both doors. Through the WebRTC door: a voice turn on the unreliable channel, a reset
 mid-reply with no older frame after a newer one, a first pin that is not the certificate served, a page whose
 WebTransport never answers, a revoke that ends a session at each door, and a browser with no WebTransport that

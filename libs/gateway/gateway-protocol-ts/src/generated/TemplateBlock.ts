@@ -2,7 +2,7 @@
 import type { TemplateSvg } from "./TemplateSvg";
 
 /**
- * (`template.v1`): a curated panel template's block.
+ * A curated panel template's block.
  * The producer names the template (the folder the brain's catalog),
  * the block's one line of `text` and its typed `data`; the gateway checks the
  * data against the template's `schema.json` and compiles template and data to

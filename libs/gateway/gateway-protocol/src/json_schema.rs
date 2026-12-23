@@ -3,7 +3,7 @@
 //! Rust stays the one source of truth. ts-rs writes the TypeScript bindings; this module writes one JSON
 //! Schema (draft-07) per wire, checked in under `docs/contracts/schema/` and held equal by
 //! `cargo test -p vulpine-protocol schema_in_sync`. A Python, Kotlin or Go client generates its models from those
-//! files, and compat checker diffs them between builds. The files are never hand-edited:
+//! files. The files are never hand-edited:
 //! `VULPINE_BLESS_SCHEMA=1 cargo test -p vulpine-protocol schema_in_sync` rewrites them.
 //!
 //! Each document validates one frame of the wire: its root is an `anyOf` over the wire's directions, and its

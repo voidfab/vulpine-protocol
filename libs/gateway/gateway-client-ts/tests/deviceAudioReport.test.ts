@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import type { DeviceAudioReport } from '@voidfab/vulpine-protocol';
+import { deviceAudioReportControl } from '../src/presentation/deviceAudioReport';
 import {
   completeHarnessHandshake,
   createOpenedClient,
@@ -44,6 +45,14 @@ beforeEach(installHarnessGlobals);
 afterEach(restoreHarnessGlobals);
 
 describe('the Client Core reports its audio device', () => {
+  test('a report with no path, left out or null, is the built-in one; an unknown path is refused', () => {
+    const control = { type: 'device_audio_report', class: 'laptop', path: 'builtin' };
+    for (const text of ['{"class":"laptop"}', '{"class":"laptop","path":null}']) {
+      expect(deviceAudioReportControl(JSON.parse(text))).toEqual(control);
+    }
+    expect(deviceAudioReportControl(JSON.parse('{"class":"laptop","path":"hdmi"}'))).toBeNull();
+  });
+
   test('the Glyph declares the feature; a report held before the bind goes once admitted, after start_session', async () => {
     const { client: voice, socket } = openDeviceAudioClient(true);
     expect(voice.reportDeviceAudio(report)).toBe(true);

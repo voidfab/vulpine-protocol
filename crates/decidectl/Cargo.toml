@@ -5,6 +5,7 @@ description = "A client for local typed-decision (decision.v1) servers: a cascad
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 
 # The client every vulpine caller of a local decision model uses —
 # a cascade over decision.v1 endpoints behind one deadline, a per-model

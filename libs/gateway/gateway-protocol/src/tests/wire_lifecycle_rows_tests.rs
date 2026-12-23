@@ -100,7 +100,7 @@ fn stt_error_event_names_its_reason_and_recoverability() {
     assert!(serde_json::from_value::<SttErrorReason>(json!("timeout")).is_err());
 }
 
-/// / (2026-10-04): an `error` may answer a
+/// An `error` may answer a
 /// command by id, and a `reading_progress` may say no read is open —
 /// both optional, so the old wire (and an old client) reads unchanged.
 #[test]
@@ -310,7 +310,7 @@ fn admin_fleet_agent_ci_is_optional_and_decimal() {
     use super::{AdminFleetAgent, AdminFleetCi};
     let bare: AdminFleetAgent = serde_json::from_value(json!({
         "pane": "w1:p1", "agent": "codex", "status": "idle",
-        "cwd_base": "fox9", "title": null, "focused": false, "session_source": null,
+        "cwd_base": "home", "title": null, "focused": false, "session_source": null,
     }))
     .unwrap();
     assert_eq!(bare.ci, None);
@@ -396,7 +396,7 @@ fn admin_session_stt_fault_is_optional_with_a_numeric_since() {
     );
 }
 
-/// (2026-10-04): the Admin session row's door runs are
+/// The Admin session row's door runs are
 /// optional (absent from an older gateway) and, when present,
 /// `{open: number, busy_refused: number}`.
 #[test]
@@ -432,7 +432,7 @@ fn admin_session_door_runs_is_optional_with_two_counts() {
     );
 }
 
-/// (2026-10-08): the Admin session row's noise floor is
+/// The Admin session row's noise floor is
 /// optional (absent from an older gateway); `snr_db` is omitted when the
 /// capture had no level.
 #[test]
@@ -479,7 +479,7 @@ fn admin_session_noise_floor_is_optional_with_floor_snr_and_window() {
     );
 }
 
-/// (2026-10-11): the Admin session row's owner
+/// The Admin session row's owner
 /// readiness is optional (absent from an older gateway); a present row
 /// carries only the owners that changed, each with the event's typed
 /// state, reason and generation.
@@ -528,7 +528,7 @@ fn admin_session_readiness_is_optional_per_owner() {
     );
 }
 
-/// (2026-10-08): the camera row's `camera_changed` is optional
+/// The camera row's `camera_changed` is optional
 /// (absent from an older gateway and before the brain asked); when present
 /// it carries the verdict, the sentence, the confidence and the time.
 #[test]
@@ -715,7 +715,7 @@ fn the_operator_avatar_action_round_trips() {
     assert!(serde_json::from_value::<ClientControl>(json!({"type": "avatar_action"})).is_err());
 }
 
-/// (enrolled gate): the inject span's open and close, and
+/// The inject span's open and close, and
 /// the Admin event's channel, round-trip; an event without a channel
 /// (every older one) still reads, and writes no `channel` key.
 #[test]

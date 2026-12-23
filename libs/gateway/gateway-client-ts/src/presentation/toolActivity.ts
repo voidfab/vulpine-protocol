@@ -25,7 +25,7 @@ export type ToolActivityState = {
   until: number
   /** An error is held until here; nothing but a disconnect clears it sooner. */
   errorUntil: number
-  /**: the refused tool receipt's own code (`busy`, `timeout`, …),
+  /** The refused tool receipt's own code (`busy`, `timeout`, …),
    * so a skin can word a busy door apart from a failed one. Set only from a
    * `tool_receipt` that refused; absent (or null) on every other state. */
   code?: string | null

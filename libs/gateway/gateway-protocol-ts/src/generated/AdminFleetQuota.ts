@@ -2,7 +2,7 @@
 import type { AdminDecimalU64 } from "./AdminDecimalU64";
 
 /**
- * (b): one quota window of one coding CLI on a fleet host —
+ * One quota window of one coding CLI on a fleet host —
  * `claude 7d 45 %`, `codex 5h 12 %` — read from the CLI's own files.
  */
 export type AdminFleetQuota = {

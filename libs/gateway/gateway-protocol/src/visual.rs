@@ -1,4 +1,4 @@
-//! (docs/contracts/visual.v1.md): the body of `visual.v1`, a script visual, its envelope bounds and
+//! See docs/contracts/visual.v1.md: the body of `visual.v1`, a script visual, its envelope bounds and
 //! the card a frontend that draws no scripts is sent.
 
 use serde::{Deserialize, Serialize};
@@ -9,11 +9,11 @@ use crate::{validate_card_at, CardSpec, PanelBlock, RenderRefusal, TextBlock};
 /// A script's bytes (a gateway crate's `SCRIPT_MAX_BYTES`; the gateway's tests hold the two equal).
 pub const VISUAL_SCRIPT_MAX: usize = 6 * 1024;
 
-/// (docs/contracts/visual.v1.md): the body of `visual.v1`, a
+/// See docs/contracts/visual.v1.md: the body of `visual.v1`, a
 /// script visual. `title` and `summary` are card.v1's (the summary is the
 /// one line the reply says aloud, and what a frontend that cannot run the
 /// script shows); `script` is the Luau program, checked by the gateway's
-/// sandbox (a gateway crate) before any frontend sees it.
+/// sandbox before any frontend sees it.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[serde(deny_unknown_fields)]

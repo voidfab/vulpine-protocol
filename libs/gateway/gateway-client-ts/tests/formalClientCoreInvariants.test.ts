@@ -667,7 +667,7 @@ function stepAnimationTrial(
       const client = registerHarnessClient(new VoiceGatewayClient({
         url: 'ws://127.0.0.1:8780',
         routes: ['ws://127.0.0.1:8780', 'ws://127.0.0.1:8781'],
-        clientId: 'fv62',
+        clientId: 't62',
         agent: 'operator',
         chipTap: true,
         livenessProbeIdleMs: Number.POSITIVE_INFINITY,
@@ -686,7 +686,7 @@ function stepAnimationTrial(
       for (let batch = 0; batch < 16; batch += 1) {
         const c = registerHarnessClient(new VoiceGatewayClient({
           url: 'ws://127.0.0.1:8780',
-          clientId: 'fv62',
+          clientId: 't62',
           agent: 'operator',
           chipTap: true,
           livenessProbeIdleMs: 0,
@@ -696,7 +696,7 @@ function stepAnimationTrial(
         c.connect();
         const socket = harnessSockets().at(-1)!;
         socket.onopen?.();
-        Object.assign(c, { handshakeStage: 'accepted', sessionId: 's-fv62', gatewayFeatures: new Set(['chip_tap']) });
+        Object.assign(c, { handshakeStage: 'accepted', sessionId: 's-t62', gatewayFeatures: new Set(['chip_tap']) });
         expect(c.tapChip(-1, 'run_as_turn')).toBe(false);
         expect(c.tapChip(1.5, 'run_as_turn')).toBe(false);
         expect(c.sendMoodFeedback('', 'fits')).toBe(false);
@@ -710,7 +710,7 @@ function stepAnimationTrial(
           else if (kind === 1) payload = JSON.stringify({ type: 'voice_profiles_available', personas: [null, 42, { id: 'p1', display_name: 'P', voices: [null] }], current_persona: 9, current_voice: null });
           else if (kind === 2) payload = JSON.stringify({ type: 'herdr_agent_lifecycle', continuity_id: 'c1', target: 'a', pane_id: 'p', status: 'working', observer_generation: Number.NaN, observed_at_ms: -5, fresh: true, terminal: false });
           else if (kind === 3) payload = JSON.stringify({ type: 'brain_ui_request', method: 123, title: null, timeout_ms: -10 });
-          else if (kind === 4) payload = JSON.stringify({ type: 'user_transcript', session_id: 's-fv62', text: null, final: 'yes', replaces: { from_line: -1, to_line: -2 } });
+          else if (kind === 4) payload = JSON.stringify({ type: 'user_transcript', session_id: 's-t62', text: null, final: 'yes', replaces: { from_line: -1, to_line: -2 } });
           else if (kind === 5) payload = JSON.stringify({ type: 'assistant_delta', turn_id: 't1', delta: 42 });
           else if (kind === 6) payload = JSON.stringify({ type: 'reading_progress', entry_id: 'e1', state: 'reading', cursor: -1, segments: 5, words_total: -1, words_remaining: 0, position: '0/5' });
           else if (kind === 7) payload = JSON.stringify({ type: 'tool_receipt', request_id: 'r1', tool: 'x', ok: 'yes', ms: -1 });

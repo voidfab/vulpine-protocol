@@ -1,10 +1,10 @@
 /**
- * (docs/contracts/avatar-action.v1.md "The receipt"): what the
+ * See docs/contracts/avatar-action.v1.md "The receipt": what the
  * Client Core makes of one `avatar_action` it received, against what this
  * client declared at bind — `applied` when the verb was declared and, for a
  * verb with a published vocabulary, the name is in it; `unsupported`
  * otherwise. The receipt rides the client's `avatar_action_received`
- * trace and(NOT DONE), goes back to the gateway as the
+ * trace and goes back to the gateway as the
  * `avatar_receipt` control for the event's `action_id` (`drawn`, or
  * `refused` with its closed reason), so the Admin row counts what the
  * frontend painted.
@@ -112,7 +112,7 @@ export function avatarReceipt(action: unknown, declared: AvatarDeclaration): Ava
   return { outcome, verb, argument };
 }
 
-/**: the gateway feature that says it reads `avatar_receipt` (offered only). */
+/** The gateway feature that says it reads `avatar_receipt` (offered only). */
 export const AVATAR_RECEIPT_FEATURE = 'avatar_receipt';
 
 /** The gateway's bound on an action id (chars). */
@@ -125,7 +125,7 @@ function refusalReason(verb: string, declared: AvatarDeclaration): 'undeclared' 
 }
 
 /**
- * (NOT DONE): the `avatar_receipt` control for one received
+ * The `avatar_receipt` control for one received
  * action, or null when the event carried no usable `action_id` (an older
  * gateway mints none). `applied` is `drawn`; `unsupported` is `refused`,
  * `undeclared` when this client did not declare the verb (or it is not
@@ -145,7 +145,7 @@ export function avatarReceiptControl(actionId: unknown, receipt: AvatarReceipt, 
   };
 }
 
-/**: the gateway feature that says it reads `avatar_redeclare` (offered only). */
+/** The gateway feature that says it reads `avatar_redeclare` (offered only). */
 export const AVATAR_REDECLARE_FEATURE = 'avatar_redeclare';
 
 /** Two published vocabularies name the same names per verb (order kept), and the same opt-out. */

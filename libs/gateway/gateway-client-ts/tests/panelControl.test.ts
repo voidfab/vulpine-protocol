@@ -56,7 +56,7 @@ describe('panelControlEvent', () => {
 });
 
 describe('the Client Core passes the panel word to the skin', () => {
-  test('DIRECTOR07: ordinary panel control never opts a skin into native Admin guidance', async () => {
+  test('ordinary panel control never opts a skin into native Admin guidance', async () => {
     const { socket, events } = await bindPanelClient(true);
     expect(declared(socket.sentJson())).not.toContain('reply_guide');
     const guide = { type: 'panel_control', panel: 'reply_guide', op: 'show' };

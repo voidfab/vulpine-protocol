@@ -86,7 +86,7 @@ The probe record ([probe.v1](probe.v1.md), `[utterance] probe`) is a second row 
   speaking rate (tenths of a character per second).
 
 The row is absent while `[utterance] rows` is off. The socket's bound (`validate_performance_snapshot`) refuses a row
-whose devices do not add up to its count. The fixture answer is in `benchmarks/fixtures/admin-sections.v1.json`.
+whose devices do not add up to its count.
 
 ## Rollback
 

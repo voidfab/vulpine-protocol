@@ -74,6 +74,8 @@ describe('gateway-protocol-ts adversarial formal verification', () => {
     expect(MIN_VERSION).toBe(MIN_PROTOCOL_VERSION);
     expect(Object.isFrozen(OFFERED_CONTROLS)).toBe(true);
     expect(Object.isFrozen(OFFERED_FIELDS)).toBe(true);
+    expect(Object.isFrozen(RENDER_COMPONENT_KINDS)).toBe(true);
+    expect(Object.isFrozen(PANEL_BLOCK_KINDS)).toBe(true);
 
     const snake = /^[a-z][a-z0-9_]{0,63}$/;
     const dotted = /^[a-z][a-z0-9_]{0,63}\.[a-z][a-z0-9_]{0,63}$/;

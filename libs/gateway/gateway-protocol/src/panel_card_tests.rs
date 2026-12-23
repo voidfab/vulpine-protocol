@@ -156,7 +156,7 @@ fn panel_card_title_and_summary_refuse_a_hex_token() {
     );
 }
 
-/// (2026-12-16): a list row's detail of 94 characters was refused
+/// A list row's detail of 94 characters was refused
 /// `bad_text`, so the brain read it as markup and gave up instead of
 /// shortening the field. A text over its cap is `over_limit` at that field;
 /// markup or a hex token stays `bad_text`.

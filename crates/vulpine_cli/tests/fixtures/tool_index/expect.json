@@ -1,0 +1,36 @@
+{
+  "available": [
+    "brain_fix",
+    "fix_cli",
+    "fix_ok"
+  ],
+  "unavailable": {
+    "fix_drift": [
+      "manifest_sha256_mismatch",
+      "sha256_mismatch"
+    ],
+    "fix_gone": [
+      "manifest_missing",
+      "missing_file"
+    ]
+  },
+  "doors": {
+    "gateway": [
+      "brain_fix",
+      "fix_cli",
+      "fix_ok"
+    ],
+    "pi": [
+      "fix_cli",
+      "fix_ok"
+    ],
+    "cli": [
+      "fix_cli",
+      "fix_ok"
+    ],
+    "mcp": [
+      "fix_cli",
+      "fix_ok"
+    ]
+  }
+}

@@ -32,6 +32,10 @@
     "./reach/doorWire": {
       "types": "./src/reach/doorWire.ts",
       "default": "./src/reach/doorWire.ts"
+    },
+    "./textBoundary": {
+      "types": "./src/textBoundary.ts",
+      "default": "./src/textBoundary.ts"
     }
   },
   "dependencies": {

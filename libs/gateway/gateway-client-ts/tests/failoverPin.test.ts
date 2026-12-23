@@ -1,4 +1,4 @@
-// (epic): a provider failover moves the session, not the pin. The gateway marks its
+// A provider failover moves the session, not the pin. The gateway marks its
 // `model_changed` `sticky: false`; Client Core then keeps the model it would have sent, so a reconnect binds the
 // loadout's primary (luna) again instead of the failover target (sonnet).
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';

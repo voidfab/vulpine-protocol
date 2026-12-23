@@ -1,4 +1,4 @@
-//! (the hard cutoff's section 6 item 2): `vulpine-glyphctl reconnect --hard` on the native carrier.
+//! `vulpine-glyphctl reconnect --hard` on the native carrier.
 //! `drop_transport()` ends the byte stream under a bound socket with no WebSocket Close frame (what the shell's
 //! loopback forwarder did for the webview); the worker takes it as a lost link, backs off and redials, resuming the
 //! owner. `reconnect()` stays the orderly path: a Close frame, then a redial at once.

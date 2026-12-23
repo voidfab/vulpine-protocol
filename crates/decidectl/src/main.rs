@@ -309,7 +309,7 @@ async fn main() -> ExitCode {
                 continue;
             }
         };
-        // the request goes on in the key order the caller wrote
+        // The request goes on in the key order the caller wrote
         // it in (a choice's option order is part of the question).
         let order = WireOrder::of_request_line(&text).unwrap_or_default();
         let Ok(permit) = Arc::clone(&sem).acquire_owned().await else {

@@ -9,7 +9,7 @@ import {
   restoreHarnessGlobals,
 } from './clientHarness';
 
-// (docs/contracts/answer-card.v1.md, addendum 2): the skin
+// See docs/contracts/answer-card.v1.md, addendum 2: the skin
 // answers each render with a `render_receipt` (drawn, or refused / dropped
 // with a closed reason) through the Client Core; a frame whose envelope the
 // Core refused is answered with a drop receipt when it names a usable render

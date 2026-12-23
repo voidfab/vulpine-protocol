@@ -46,7 +46,7 @@ agent_presence?: Array<AgentPresence>,
 rolls?: AdminRollReceipts,
 /**
  * Each host's route (`lan` or `fallback`) and its
- * fallback socket's state, from `fleetctl hosts-doctor --json` (/// the paths doctor in Rust, the same JSON) run on the gateway's host
+ * fallback socket's state, from `fleetctl hosts-doctor --json` run on the gateway's host
  * (cached, refreshed every minute). Absent before the first run, and
  * from a gateway that predates it.
  */

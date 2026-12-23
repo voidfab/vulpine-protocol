@@ -256,3 +256,16 @@ fn mic_ownership_span_records_aggregate_metrics_and_sanitizes_codes() {
     assert_eq!(secret_props["owner_device_kind"], "none");
     assert_eq!(secret_props["room"], super::REDACTED);
 }
+
+/// Every arm of the closed device kinds. The public export rewrites quoted host names, so a kind is spelled here in two
+/// halves: a rule that rewrites the match's own strings then fails this test instead of rewriting both alike.
+#[test]
+fn every_closed_device_kind_passes_and_anything_else_reads_none() {
+    for halves in [["pu", "ck"], ["satel", "lite"], ["mi", "ni"]] {
+        let kind = halves.concat();
+        assert_eq!(super::closed_device_kind(Some(&kind)), kind);
+    }
+    for refused in [None, Some(""), Some("Puck"), Some("phone")] {
+        assert_eq!(super::closed_device_kind(refused), "none", "{refused:?}");
+    }
+}

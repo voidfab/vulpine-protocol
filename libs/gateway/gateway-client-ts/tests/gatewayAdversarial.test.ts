@@ -340,7 +340,7 @@ describe('gateway-client-ts adversarial formal verification', () => {
       for (let batch = 0; batch < 16; batch += 1) {
         const client = registerHarnessClient(new VoiceGatewayClient({
           url: 'ws://127.0.0.1:8780',
-          clientId: 'fv22',
+          clientId: 't22',
           agent: 'operator',
           reconnectInitialDelayMs: Number.NaN,
           reconnectMaxDelayMs: Number.NEGATIVE_INFINITY,
@@ -352,17 +352,17 @@ describe('gateway-client-ts adversarial formal verification', () => {
         client.connect();
         const socket = harnessSockets().at(-1)!;
         socket.onopen?.();
-        Object.assign(client, { handshakeStage: 'accepted', sessionId: 'sess-fv22', resumingTurn: 'turn-1' });
+        Object.assign(client, { handshakeStage: 'accepted', sessionId: 'sess-t22', resumingTurn: 'turn-1' });
 
         for (let i = 0; i < 16; i += 1) {
-          const data = buildAdversarialFrameJson(rng, 'sess-fv22', batch * 16 + i);
+          const data = buildAdversarialFrameJson(rng, 'sess-t22', batch * 16 + i);
           socket.receiveRaw(data);
         }
         await flushHarnessTick();
         client.dispose();
       }
 
-      const client = registerHarnessClient(new VoiceGatewayClient({ url: 'ws://127.0.0.1:8780', clientId: 'fv22', agent: 'operator', livenessProbeIdleMs: 0, helloTimeoutMs: 0 }));
+      const client = registerHarnessClient(new VoiceGatewayClient({ url: 'ws://127.0.0.1:8780', clientId: 't22', agent: 'operator', livenessProbeIdleMs: 0, helloTimeoutMs: 0 }));
       const inherited = Object.create({
         requested: null,
         effective: 'radio',

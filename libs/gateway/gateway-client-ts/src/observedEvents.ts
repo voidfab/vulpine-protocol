@@ -28,6 +28,7 @@ import {
   MAX_UTTERANCE_TEXT_BYTES,
   OBSERVED_SESSION_ID,
   WIRE_ERROR_CODE,
+  collectOwnBounded,
   isUnitFinite,
   nonnegativeInteger,
   normalizeInboundReplaces,
@@ -58,6 +59,11 @@ const PRESENTATION_TURN_ID = /^[A-Za-z0-9._:-]{1,128}$/;
 const BG_EVENT_ID = /^fox9-bg-event-[a-f0-9]{32}$/;
 const BG_WORK_ID = /^fox9-work-[a-f0-9]{32}$/;
 const MAX_BRAIN_UI_WORD_CHARS = 64;
+const MAX_BRAIN_UI_TITLE_CHARS = 256;
+const MAX_BRAIN_UI_TITLE_BYTES = 1024;
+const MAX_BRAIN_UI_OPTION_CHARS = 128;
+const MAX_BRAIN_UI_OPTION_BYTES = 512;
+const MAX_BRAIN_UI_OPTIONS = 32;
 const MAX_INBOUND_PERSONAS = 64;
 const MAX_INBOUND_VOICES_PER_PERSONA = 64;
 
@@ -106,16 +112,18 @@ function brainUiAnsweredEvent(event: object): BrainUiEvent | null {
 
 function brainUiRequestEvent(event: object): BrainUiEvent | null {
   const method = ownProp(event, 'method');
-  const title = ownProp(event, 'title');
-  if (!isBoundedSingleLineWord(method, MAX_BRAIN_UI_WORD_CHARS) || typeof title !== 'string' || title.trim().length === 0) {
+  const title = sanitizeInboundSingleLine(ownProp(event, 'title'), MAX_BRAIN_UI_TITLE_CHARS, MAX_BRAIN_UI_TITLE_BYTES);
+  if (!isBoundedSingleLineWord(method, MAX_BRAIN_UI_WORD_CHARS) || title.length === 0) {
     return null;
   }
-  const rawOptions = ownProp(event, 'options');
-  const options = Array.isArray(rawOptions)
-    ? rawOptions.filter((option): option is string => typeof option === 'string')
-    : [];
+  const options = collectOwnBounded(ownProp(event, 'options'), MAX_BRAIN_UI_OPTIONS, (option) => {
+    const clean = sanitizeInboundSingleLine(option, MAX_BRAIN_UI_OPTION_CHARS, MAX_BRAIN_UI_OPTION_BYTES);
+    return clean.length > 0 ? clean : null;
+  });
   const rawTimeout = ownProp(event, 'timeout_ms');
-  const timeoutMs = typeof rawTimeout === 'number' && Number.isFinite(rawTimeout) && rawTimeout >= 0 ? rawTimeout : 0;
+  const timeoutMs = typeof rawTimeout === 'number' && Number.isFinite(rawTimeout) && rawTimeout >= 0
+    ? Math.min(rawTimeout, MAX_TIMER_DELAY_MS)
+    : 0;
   return { type: 'brain_ui_request', method, title, options, timeoutMs };
 }
 
@@ -374,10 +382,7 @@ function normalizePersonaProfile(raw: unknown): PersonaProfileInfo | null {
   const displayName = sanitizeInboundSingleLine(ownProp(raw, 'display_name'), 128, 512);
   const voices = ownProp(raw, 'voices');
   if (!isProfileWordId(id) || displayName.length === 0 || !Array.isArray(voices)) return null;
-  const cleanVoices = voices
-    .slice(0, MAX_INBOUND_VOICES_PER_PERSONA)
-    .map(normalizeVoiceProfile)
-    .filter((entry): entry is VoiceProfileInfo => entry !== null);
+  const cleanVoices = collectOwnBounded(voices, MAX_INBOUND_VOICES_PER_PERSONA, normalizeVoiceProfile);
   const defaultVoice = ownProp(raw, 'default_voice');
   const cleanDefault = defaultVoice === null ? null : isProfileWordId(defaultVoice) ? defaultVoice : undefined;
   return {
@@ -389,11 +394,7 @@ function normalizePersonaProfile(raw: unknown): PersonaProfileInfo | null {
 }
 
 export function normalizePersonas(raw: unknown): PersonaProfileInfo[] {
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .slice(0, MAX_INBOUND_PERSONAS)
-    .map(normalizePersonaProfile)
-    .filter((entry): entry is PersonaProfileInfo => entry !== null);
+  return collectOwnBounded(raw, MAX_INBOUND_PERSONAS, normalizePersonaProfile);
 }
 
 export function isValidHerdrWaitSettlement(event: Extract<ServerEvent, { type: 'herdr_semantic_wait_settled' }>): boolean {

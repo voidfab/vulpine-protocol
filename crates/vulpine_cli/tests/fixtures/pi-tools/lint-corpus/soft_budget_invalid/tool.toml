@@ -1,0 +1,43 @@
+# a soft budget on a write action. Writes never spill (the soft deadline is for free reads), so the
+# lint refuses it instead of the runtime ignoring it.
+schema = "vulpine.tool.v1"
+name = "soft_budget_invalid"
+version = "1.0.0"
+purpose = "Soil moisture of the house plants"
+tags = ["plants", "water", "soil"]
+latency_budget_ms = 800
+guide_pinned = false
+
+[handler]
+kind = "cli"
+digest = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+exec = "bin/plantctl"
+timeout_ms = 2000
+env = []
+
+[capabilities]
+set = ["network", "house"]
+egress = ["sensors.example.net"]
+
+[receipt]
+fields = ["plant", "count"]
+
+[errors]
+codes = ["unknown_plant", "sensor_offline"]
+
+[actions.list]
+summary = "every plant and its last reading"
+approval = "free"
+
+[actions.get]
+summary = "one plant's moisture"
+approval = "free"
+args.plant = { type = "string", required = true, max = 40, doc = "the plant's name" }
+
+[actions.act]
+summary = "water one plant"
+ops = ["water"]
+approval = "confirm_before_write"
+args.plant = { type = "string", required = true, max = 40 }
+args.seconds = { type = "integer", min = 1, max = 60 }
+soft_budget_ms = 400

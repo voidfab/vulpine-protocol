@@ -1,4 +1,4 @@
-//! (epic): each declared herdr host's reachability from the gateway host, the Admin
+//! Each declared herdr host's reachability from the gateway host, the Admin
 //! Fleet panel's Herdr hosts card. The gateway runs `fleetctl herdr-hosts census --json` beside its other local facts
 //! (every minute). Per host: herdr's own machine state on the gateway host (registered or not, reachable, in
 //! attention), the brain's ssh reach (which route answered, `lan` or `fallback`, or why none did, in hop words) and
@@ -319,10 +319,10 @@ mod tests {
     fn a_census_names_labels_and_closed_words_only() {
         assert!(herdr_hosts_ok(&census()));
         let refused: [fn(&mut AdminHerdrHosts); 10] = [
-            |c| c.backend = Some("herdr 0.9.5 on mini".into()),
+            |c| c.backend = Some("herdr 0.9.5 on server".into()),
             |c| c.hosts[0].hc.as_mut().unwrap().state = "broken".into(),
             |c| c.hosts[0].hc.as_mut().unwrap().version = Some("0.1.14 at 10.20.0.5".into()),
-            |c| c.hosts[0].host = "10.20.0.5 mbp".into(),
+            |c| c.hosts[0].host = "10.20.0.5 laptop".into(),
             |c| c.hosts[0].machine_state = "flapping".into(),
             |c| c.hosts[0].reach = "maybe".into(),
             |c| c.hosts[0].reason = Some("ssh: connect to host".into()),

@@ -11,7 +11,7 @@ export type AdminFleetAgent = { pane: string | null, agent: string | null, statu
  * it from the pane pty's foreground process group (`herdr pane
  * process-info`): `claude`, `codex`, `pi`, `shell`, `cargo`, … — a
  * program word, never its arguments. Absent when herdr could not
- * answer, and on fox9-hook rows (the hook knows no pane).
+ * answer, and on a session hook's rows (the hook knows no pane).
  */
 foreground: string | null,
 /**

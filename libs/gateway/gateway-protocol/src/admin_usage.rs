@@ -1,4 +1,4 @@
-//! (/): the usage ledger's Admin projection. The gateway counts every
+//! The usage ledger's Admin projection. The gateway counts every
 //! trigger of every tier (a brain tool call, a routed verb, a door call) per UTC day in a store that survives restarts;
 //! the Admin reads the counts beside the tool catalog (`AdminToolCatalogSnapshot.usage`) and prices each tool's
 //! prefill cost. Counts, names and times only: never an argument, a word or a file name.

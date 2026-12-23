@@ -410,6 +410,15 @@ pub struct ServedEngine {
     pub state_t: Option<u32>,
     /// The helper's own phys_footprint in MB, read when `/ready` was asked (finite, under 1,000,000; else dropped).
     pub phys_footprint_mb: Option<f64>,
+    /// Process resident set size in MB reported by `/health` or `/ready` (finite, under 1,000,000; else dropped).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rss_mb: Option<f64>,
+    /// Row-cache hit rate in `[0.0, 1.0]` reported by `/health` or `/ready` (finite; else dropped).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub row_cache_hit_rate: Option<f64>,
+    /// Prefix-cache chunks saved counter reported by `/health` or `/ready` (non-negative integer).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prefix_cache_chunks_saved: Option<u64>,
     /// Steer sidecar report (`"off"` or active object) from `/ready`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub steer: Option<ServedSteer>,
@@ -433,6 +442,27 @@ impl ServedEngine {
             .map_or(String::new(), |mb| format!("; footprint {mb:.0} MB"))
     }
 
+    /// Bounded telemetry tail for Admin health rows (preserves `footprint_note` when only `phys_footprint_mb` is set).
+    pub fn telemetry_note(&self) -> String {
+        let mut out = self.footprint_note();
+        if let Some(rss) = self
+            .rss_mb
+            .filter(|v| v.is_finite() && (0.0..1_000_000.0).contains(v))
+        {
+            out.push_str(&format!("; rss {rss:.0} MB"));
+        }
+        if let Some(rate) = self
+            .row_cache_hit_rate
+            .filter(|v| v.is_finite() && (0.0..=1.0).contains(v))
+        {
+            out.push_str(&format!("; row_cache {rate:.3}"));
+        }
+        if let Some(saved) = self.prefix_cache_chunks_saved {
+            out.push_str(&format!("; prefix_saved {saved}"));
+        }
+        out
+    }
+
     pub fn from_ready(body: &Value) -> Option<Self> {
         let engine = body.get("engine").and_then(Value::as_str).map(|word| {
             if ENGINES.contains(&word) {
@@ -449,11 +479,38 @@ impl ServedEngine {
             .filter(|word| SPECIALIZES.contains(word))
             .map(str::to_string);
         let tail_chunk = body.get("tail_chunk").and_then(Value::as_bool);
+        let phys_footprint_mb = body
+            .get("phys_footprint_mb")
+            .and_then(Value::as_f64)
+            .filter(|mb| mb.is_finite() && (0.0..1_000_000.0).contains(mb));
+        let rss_mb = body
+            .get("rss_mb")
+            .and_then(Value::as_f64)
+            .filter(|mb| mb.is_finite() && (0.0..1_000_000.0).contains(mb));
+        let row_cache_hit_rate = body
+            .get("row_cache_hit_rate")
+            .or_else(|| body.get("cache").and_then(|c| c.get("row_cache_hit_rate")))
+            .and_then(Value::as_f64)
+            .filter(|r| r.is_finite() && (0.0..=1.0).contains(r));
+        let prefix_cache_chunks_saved = body
+            .get("prefix_cache_chunks_saved")
+            .or_else(|| body.get("prefix_chunks_saved"))
+            .or_else(|| {
+                body.get("cache").and_then(|c| {
+                    c.get("prefix_cache_chunks_saved")
+                        .or_else(|| c.get("prefix_chunks_saved"))
+                })
+            })
+            .and_then(Value::as_u64);
         if engine.is_none()
             && state_boundary.is_none()
             && steer.is_none()
             && specialize.is_none()
             && tail_chunk.is_none()
+            && phys_footprint_mb.is_none()
+            && rss_mb.is_none()
+            && row_cache_hit_rate.is_none()
+            && prefix_cache_chunks_saved.is_none()
         {
             return None;
         }
@@ -480,10 +537,10 @@ impl ServedEngine {
             device_share,
             state_boundary,
             state_t,
-            phys_footprint_mb: body
-                .get("phys_footprint_mb")
-                .and_then(Value::as_f64)
-                .filter(|mb| mb.is_finite() && (0.0..1_000_000.0).contains(mb)),
+            phys_footprint_mb,
+            rss_mb,
+            row_cache_hit_rate,
+            prefix_cache_chunks_saved,
             steer,
             specialize,
             tail_chunk,
@@ -814,5 +871,70 @@ mod tests {
         assert_eq!(bad.steer, None);
         assert_eq!(bad.specialize, None);
         assert_eq!(bad.tail_chunk, None);
+    }
+
+    #[test]
+    fn served_engine_parses_sidecar_memory_and_cache_telemetry_with_backward_compat() {
+        let ready = json!({
+            "ready": true,
+            "engine": "ane",
+            "state_boundary": true,
+            "phys_footprint_mb": 512.5,
+            "rss_mb": 640.25,
+            "row_cache_hit_rate": 0.875,
+            "prefix_cache_chunks_saved": 42,
+            "unknown_future_field": {"nested": [1, 2, 3]}
+        });
+        let got = ServedEngine::from_ready(&ready).unwrap();
+        assert_eq!(got.phys_footprint_mb, Some(512.5));
+        assert_eq!(got.rss_mb, Some(640.25));
+        assert_eq!(got.row_cache_hit_rate, Some(0.875));
+        assert_eq!(got.prefix_cache_chunks_saved, Some(42));
+        assert_eq!(
+            got.telemetry_note(),
+            "; footprint 512 MB; rss 640 MB; row_cache 0.875; prefix_saved 42"
+        );
+
+        let health_nested = json!({
+            "status": "ok",
+            "ready": true,
+            "rss_mb": 310.0,
+            "phys_footprint_mb": 280.0,
+            "cache": {
+                "prefix_chunks_saved": 19,
+                "row_cache_hit_rate": 0.5
+            }
+        });
+        let from_health = ServedEngine::from_ready(&health_nested).unwrap();
+        assert_eq!(from_health.rss_mb, Some(310.0));
+        assert_eq!(from_health.phys_footprint_mb, Some(280.0));
+        assert_eq!(from_health.row_cache_hit_rate, Some(0.5));
+        assert_eq!(from_health.prefix_cache_chunks_saved, Some(19));
+
+        let legacy = json!({"ready": true, "engine": "ane", "state_boundary": true});
+        let old = ServedEngine::from_ready(&legacy).unwrap();
+        assert_eq!(old.rss_mb, None);
+        assert_eq!(old.phys_footprint_mb, None);
+        assert_eq!(old.row_cache_hit_rate, None);
+        assert_eq!(old.prefix_cache_chunks_saved, None);
+        assert_eq!(old.telemetry_note(), "");
+        let wire = serde_json::to_value(&old).unwrap();
+        assert!(wire.get("rss_mb").is_none());
+        assert!(wire.get("row_cache_hit_rate").is_none());
+        assert!(wire.get("prefix_cache_chunks_saved").is_none());
+
+        let invalid = json!({
+            "ready": true,
+            "engine": "ane",
+            "rss_mb": -5.0,
+            "phys_footprint_mb": 2_000_000.0,
+            "row_cache_hit_rate": 1.25,
+            "prefix_cache_chunks_saved": -7
+        });
+        let cleaned = ServedEngine::from_ready(&invalid).unwrap();
+        assert_eq!(cleaned.rss_mb, None);
+        assert_eq!(cleaned.phys_footprint_mb, None);
+        assert_eq!(cleaned.row_cache_hit_rate, None);
+        assert_eq!(cleaned.prefix_cache_chunks_saved, None);
     }
 }

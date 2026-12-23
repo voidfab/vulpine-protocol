@@ -1,6 +1,7 @@
 import type { ServerEvent } from '@voidfab/vulpine-protocol';
 import { sidecarHealthFrom, type SidecarHealth } from './presentation/sidecarReport';
-import { isBoundedSingleLineWord } from '#textBoundary';
+import { isBoundedSingleLineWord, isPlainObject } from '#textBoundary';
+import { collectOwnBounded } from './wireBounds';
 
 /**
  * One live session as the gateway lists it
@@ -20,14 +21,14 @@ export type LiveSessionRow = {
   phase: string;
   /** A session `observeSession` may name (its frontend is not a `ui`). */
   observable: boolean;
-  /**: the hello's client word as the gateway wrote it (`glyph`, `convo-gpui`, … — admin_markers'
+  /** The hello's client word as the gateway wrote it (`glyph`, `convo-gpui`, … — admin_markers'
    * closed `CLIENT_WORDS`); null from an older gateway or outside 1–32 characters. Optional so a row built
    * by hand needs none. */
   client?: string | null;
-  /**: the session's room as the gateway wrote it (1–32 characters); null from an
+  /** The session's room as the gateway wrote it (1–32 characters); null from an
    * older gateway. Optional as `client`. */
   room?: string | null;
-  /**: the frontend's sidecar window (the Glyph's conversation window) as its last `sidecar_report` left it;
+  /** The frontend's sidecar window (the Glyph's conversation window) as its last `sidecar_report` left it;
    * null when none was reported, from an older gateway, or outside the frame's words. Optional as `client`. */
   sidecar?: SidecarHealth | null;
 };
@@ -69,7 +70,7 @@ export type LiveSessionsEvent = {
   sessions: LiveSessionRow[];
   observable: number;
   ownSession: string | null;
-  /**: the id of the `listSessions` this
+  /** The id of the `listSessions` this
    * answers (the Core routes each answer to its asker); null when the ask
    * named none. */
   requestId: string | null;
@@ -78,14 +79,10 @@ export type LiveSessionsEvent = {
 /** The Core event for the gateway's `live_sessions` answer; rows outside the
  * shape are dropped, at most MAX_LIVE_SESSION_ROWS kept. */
 export function liveSessionsEvent(event: Extract<ServerEvent, { type: 'live_sessions' }>): LiveSessionsEvent {
-  if (!event || typeof event !== 'object' || Array.isArray(event)) {
+  if (!isPlainObject(event)) {
     return { type: 'live_sessions', sessions: [], observable: 0, ownSession: null, requestId: null };
   }
-  const rawSessions = own(event, 'sessions');
-  const sessions = (Array.isArray(rawSessions) ? rawSessions : [])
-    .slice(0, MAX_LIVE_SESSION_ROWS)
-    .map(liveSessionRow)
-    .filter((row): row is LiveSessionRow => row !== null);
+  const sessions = collectOwnBounded(own(event, 'sessions'), MAX_LIVE_SESSION_ROWS, liveSessionRow);
   return {
     type: 'live_sessions',
     sessions,
@@ -95,7 +92,7 @@ export function liveSessionsEvent(event: Extract<ServerEvent, { type: 'live_sess
   };
 }
 
-/**: what became of an avatar action sent to another session
+/** What became of an avatar action sent to another session
  * (`sendAvatarAction(action, sessionId)`): `routed` (with the frontend's
  * `receipt` when one came), `refused` (that session's router; `reason`),
  * `queued` (the gateway's wait ran out first) or `gone`. */
@@ -128,19 +125,22 @@ export function avatarForwardedEvent(event: Extract<ServerEvent, { type: 'avatar
 /** The line `vulpine-glyphctl avatar --session` prints, and whether it is a refusal
  * (the frontend or the router refused it, or the session went away). */
 export function avatarForwardedLine(event: AvatarForwardedEvent): { ok: boolean; line: string } {
-  const sessionId = text(event.sessionId) ?? 'unknown';
-  const reason = text(event.reason) ?? 'refused';
+  const safe = isPlainObject(event) ? event : null;
+  const sessionId = text(safe ? own(safe, 'sessionId') : undefined) ?? 'unknown';
+  const reason = text(safe ? own(safe, 'reason') : undefined) ?? 'refused';
+  const outcome = safe ? own(safe, 'outcome') : undefined;
+  const receipt = safe ? own(safe, 'receipt') : undefined;
   const who = `${sessionId}'s rig`;
-  if (event.outcome === 'routed') {
-    if (event.receipt === 'drawn') return { ok: true, line: `routed: ${who} painted it` };
-    if (event.receipt === 'refused') {
+  if (outcome === 'routed') {
+    if (receipt === 'drawn') return { ok: true, line: `routed: ${who} painted it` };
+    if (receipt === 'refused') {
       return { ok: false, line: `refused: ${who} did not draw it (${reason})` };
     }
     return { ok: true, line: `routed: sent to ${who}; no receipt came` };
   }
-  if (event.outcome === 'refused') {
+  if (outcome === 'refused') {
     return { ok: false, line: `refused: ${sessionId}'s router refused it (${reason})` };
   }
-  if (event.outcome === 'queued') return { ok: false, line: `queued: ${sessionId} did not take it in time` };
+  if (outcome === 'queued') return { ok: false, line: `queued: ${sessionId} did not take it in time` };
   return { ok: false, line: `gone: ${sessionId} went away before routing it` };
 }

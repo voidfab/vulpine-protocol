@@ -1,6 +1,6 @@
-//! (slice of the native Glyph's last mile): every render frame as the card a frontend that draws
-//! with the panel kit draws, ported from the page's `frameAsCard`
-//! (packages/vulpine-voice-ui-state/src/panels/frameCard.ts) with its test vectors, so the native overlay draws each
+//! Every render frame as the card a frontend that draws
+//! with the panel kit draws, ported from the web page's `frameAsCard`
+//! with its test vectors, so the native overlay draws each
 //! kind with the page's words. A `card.v1` body is its own card; the five chart kinds become a one-block card (the chart
 //! or the table in the well, its title in the header); a visual, a file, a page and a link panel become their inert
 //! cards. A body that is not its kind's shape is `None`, and the frontend receipts it refused (`bad_body`).

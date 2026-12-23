@@ -83,7 +83,7 @@ fn session_started_reports_server_owned_continuity_identity() {
     let event = ServerEvent::SessionStarted {
         interaction_mode: radio_receipt(),
         session_id: "transport-session".to_string(),
-        continuity_id: "fox9-exact-continuity".to_string(),
+        continuity_id: "room-exact-continuity".to_string(),
         model: Some("provider/model".to_string()),
         tools_bound: None,
     };
@@ -94,7 +94,7 @@ fn session_started_reports_server_owned_continuity_identity() {
             "type": "session_started",
             "interaction_mode": radio_receipt(),
             "session_id": "transport-session",
-            "continuity_id": "fox9-exact-continuity",
+            "continuity_id": "room-exact-continuity",
             "model": "provider/model"
         })
     );
@@ -103,7 +103,7 @@ fn session_started_reports_server_owned_continuity_identity() {
 #[test]
 fn herdr_lifecycle_receipt_is_exact_bounded_metadata_only() {
     let event = ServerEvent::HerdrAgentLifecycle {
-        continuity_id: "fox9-continuity".to_string(),
+        continuity_id: "room-continuity".to_string(),
         target: "reviewer".to_string(),
         pane_id: "p_1".to_string(),
         status: "blocked".to_string(),
@@ -116,7 +116,7 @@ fn herdr_lifecycle_receipt_is_exact_bounded_metadata_only() {
         serde_json::to_value(event).unwrap(),
         json!({
             "type": "herdr_agent_lifecycle",
-            "continuity_id": "fox9-continuity",
+            "continuity_id": "room-continuity",
             "target": "reviewer",
             "pane_id": "p_1",
             "status": "blocked",
@@ -132,7 +132,7 @@ fn herdr_lifecycle_receipt_is_exact_bounded_metadata_only() {
 fn herdr_wait_settlement_is_bounded_metadata_without_a_pane_excerpt() {
     let event = ServerEvent::HerdrSemanticWaitSettled {
         wait_id: "wait-1".to_string(),
-        continuity_id: "fox9-continuity".to_string(),
+        continuity_id: "room-continuity".to_string(),
         target: "reviewer".to_string(),
         pane_id: "p_1".to_string(),
         observer_generation: 3,
@@ -145,7 +145,7 @@ fn herdr_wait_settlement_is_bounded_metadata_without_a_pane_excerpt() {
         json!({
             "type": "herdr_semantic_wait_settled",
             "wait_id": "wait-1",
-            "continuity_id": "fox9-continuity",
+            "continuity_id": "room-continuity",
             "target": "reviewer",
             "pane_id": "p_1",
             "observer_generation": 3,
@@ -162,7 +162,7 @@ fn background_work_settlement_has_exact_terminal_identity_and_payload() {
     let event = ServerEvent::BackgroundWorkSettled {
         event_id: "fox9-bg-event-0123456789abcdef0123456789abcdef".to_string(),
         work_id: "fox9-work-0123456789abcdef0123456789abcdef".to_string(),
-        continuity_id: "fox9-continuity".to_string(),
+        continuity_id: "room-continuity".to_string(),
         state: "completed".to_string(),
         generation: 2,
         settled_at_ms: 44,
@@ -176,7 +176,7 @@ fn background_work_settlement_has_exact_terminal_identity_and_payload() {
             "type": "background_work_settled",
             "event_id": "fox9-bg-event-0123456789abcdef0123456789abcdef",
             "work_id": "fox9-work-0123456789abcdef0123456789abcdef",
-            "continuity_id": "fox9-continuity",
+            "continuity_id": "room-continuity",
             "state": "completed",
             "generation": 2,
             "settled_at_ms": 44,
@@ -192,7 +192,7 @@ fn background_work_settlement_can_carry_privacy_stripped_terminal_metadata() {
     let event = ServerEvent::BackgroundWorkSettled {
         event_id: "fox9-bg-event-0123456789abcdef0123456789abcdef".to_string(),
         work_id: "fox9-work-0123456789abcdef0123456789abcdef".to_string(),
-        continuity_id: "fox9-continuity".to_string(),
+        continuity_id: "room-continuity".to_string(),
         state: "completed".to_string(),
         generation: 2,
         settled_at_ms: 44,
@@ -206,7 +206,7 @@ fn background_work_settlement_can_carry_privacy_stripped_terminal_metadata() {
             "type": "background_work_settled",
             "event_id": "fox9-bg-event-0123456789abcdef0123456789abcdef",
             "work_id": "fox9-work-0123456789abcdef0123456789abcdef",
-            "continuity_id": "fox9-continuity",
+            "continuity_id": "room-continuity",
             "state": "completed",
             "generation": 2,
             "settled_at_ms": 44,
@@ -528,7 +528,7 @@ fn session_started_serializes_current_model() {
     let event = ServerEvent::SessionStarted {
         interaction_mode: radio_receipt(),
         session_id: "session-1".to_string(),
-        continuity_id: "fox9-continuity-1".to_string(),
+        continuity_id: "room-continuity-1".to_string(),
         model: Some("qwen3.6-35b".to_string()),
         tools_bound: None,
     };
@@ -539,7 +539,7 @@ fn session_started_serializes_current_model() {
             "type": "session_started",
             "interaction_mode": radio_receipt(),
             "session_id": "session-1",
-            "continuity_id": "fox9-continuity-1",
+            "continuity_id": "room-continuity-1",
             "model": "qwen3.6-35b"
         })
     );
@@ -648,7 +648,7 @@ fn session_started_tools_bound_is_optional_and_round_trips() {
     let event = ServerEvent::SessionStarted {
         interaction_mode: radio_receipt(),
         session_id: "session-1".to_string(),
-        continuity_id: "fox9-continuity-1".to_string(),
+        continuity_id: "room-continuity-1".to_string(),
         model: None,
         tools_bound: Some(75),
     };
@@ -661,7 +661,7 @@ fn session_started_tools_bound_is_optional_and_round_trips() {
         "type": "session_started",
         "interaction_mode": radio_receipt(),
         "session_id": "session-1",
-        "continuity_id": "fox9-continuity-1",
+        "continuity_id": "room-continuity-1",
         "model": null
     }))
     .unwrap();

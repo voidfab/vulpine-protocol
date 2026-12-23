@@ -2496,7 +2496,7 @@ describe('VoiceGatewayClient connection ownership', () => {
     }
     Object.defineProperty(globalThis, 'WebSocket', { configurable: true, value: ThrowingSocket });
     try {
-      const client = registerHarnessClient(new VoiceGatewayClient({ clientId: 'glyph', agent: 'fox9' }));
+      const client = registerHarnessClient(new VoiceGatewayClient({ clientId: 'glyph', agent: 'home' }));
       client.connect();
       harnessSockets()[0]!.readyState = HARNESS_SOCKET_STATES.OPEN;
 
@@ -2510,7 +2510,7 @@ describe('VoiceGatewayClient connection ownership', () => {
   test('new session retires a connecting socket without sending on it', () => {
     installHarnessGlobals({ initialReadyState: HARNESS_SOCKET_STATES.CONNECTING });
     try {
-      const client = registerHarnessClient(new VoiceGatewayClient({ clientId: 'glyph', agent: 'fox9' }));
+      const client = registerHarnessClient(new VoiceGatewayClient({ clientId: 'glyph', agent: 'home' }));
       client.connect();
       expect(() => client.newSession()).not.toThrow();
       expect(harnessSockets()[0]!.sentFrames).toHaveLength(0);
@@ -2535,7 +2535,7 @@ describe('VoiceGatewayClient connection ownership', () => {
       },
     });
     try {
-      const client = new VoiceGatewayClient({ clientId: 'glyph', agent: 'fox9' });
+      const client = new VoiceGatewayClient({ clientId: 'glyph', agent: 'home' });
       const online = listeners.get('online');
       const visibility = listeners.get('visibilitychange');
 
@@ -2770,7 +2770,7 @@ describe('Gateway radio hang-up', () => {
       sessionStarted: {
         ...HARNESS_SESSION_STARTED,
         session_id: 'session-one',
-        continuity_id: 'fox9-continuity-one',
+        continuity_id: 'room-continuity-one',
       },
     });
     socket.receive({ type: 'audio_chunk', turn_id: 'old', index: '0', byte_len: 2, sample_rate_hz: 24_000, channels: 1 });
@@ -2783,7 +2783,7 @@ describe('Gateway radio hang-up', () => {
         policy_digest: 'ab'.repeat(32), source: 'builtin_default', apply_class: 'session_rebind', generation: 2,
       },
       session_id: 'session-two',
-      continuity_id: 'fox9-continuity-two',
+      continuity_id: 'room-continuity-two',
       model: 'xai/grok-4.6',
     });
     await flushHarnessTick();
@@ -2792,7 +2792,7 @@ describe('Gateway radio hang-up', () => {
     expect(events[0]).toMatchObject({
       type: 'session',
       sessionId: 'session-two',
-      continuityId: 'fox9-continuity-two',
+      continuityId: 'room-continuity-two',
     });
     expect(client.confirmHerdrPaneFocus({
       action: 'herdr.pane.focus',
@@ -2823,7 +2823,7 @@ describe('Bound tool count', () => {
       sessionStarted: {
         ...HARNESS_SESSION_STARTED,
         session_id: 'session-one',
-        continuity_id: 'fox9-continuity-one',
+        continuity_id: 'room-continuity-one',
       },
     });
 
@@ -2831,7 +2831,7 @@ describe('Bound tool count', () => {
       type: 'session_started',
       interaction_mode: receipt(2),
       session_id: 'session-two',
-      continuity_id: 'fox9-continuity-two',
+      continuity_id: 'room-continuity-two',
       model: null,
       tools_bound: 75,
     });
@@ -2840,7 +2840,7 @@ describe('Bound tool count', () => {
       type: 'session_started',
       interaction_mode: receipt(3),
       session_id: 'session-three',
-      continuity_id: 'fox9-continuity-three',
+      continuity_id: 'room-continuity-three',
       model: null,
     });
     await flushHarnessTick();
@@ -2863,7 +2863,7 @@ describe('Herdr lifecycle receipts', () => {
 
     socket.receive({
       type: 'herdr_agent_lifecycle',
-      continuity_id: 'fox9-continuity',
+      continuity_id: 'room-continuity',
       target: 'reviewer',
       pane_id: 'p_1',
       status: 'blocked',
@@ -2876,7 +2876,7 @@ describe('Herdr lifecycle receipts', () => {
 
     expect(events).toEqual([{
       type: 'herdr_agent_lifecycle',
-      continuityId: 'fox9-continuity',
+      continuityId: 'room-continuity',
       target: 'reviewer',
       paneId: 'p_1',
       status: 'blocked',
@@ -2893,7 +2893,7 @@ describe('Herdr lifecycle receipts', () => {
     socket.receive({
       type: 'herdr_semantic_wait_settled',
       wait_id: 'wait-1',
-      continuity_id: 'fox9-continuity',
+      continuity_id: 'room-continuity',
       target: 'reviewer',
       pane_id: 'p_1',
       observer_generation: 3,
@@ -2905,7 +2905,7 @@ describe('Herdr lifecycle receipts', () => {
     expect(events).toEqual([{
       type: 'herdr_semantic_wait_settled',
       waitId: 'wait-1',
-      continuityId: 'fox9-continuity',
+      continuityId: 'room-continuity',
       target: 'reviewer',
       paneId: 'p_1',
       observerGeneration: 3,
@@ -2923,7 +2923,7 @@ describe('Herdr lifecycle receipts', () => {
       type: 'background_work_settled',
       event_id: 'fox9-bg-event-0123456789abcdef0123456789abcdef',
       work_id: 'fox9-work-0123456789abcdef0123456789abcdef',
-      continuity_id: 'fox9-continuity',
+      continuity_id: 'room-continuity',
       state: 'completed',
       generation: 2,
       settled_at_ms: 44,
@@ -2937,7 +2937,7 @@ describe('Herdr lifecycle receipts', () => {
       type: 'background_work_settled',
       eventId: 'fox9-bg-event-0123456789abcdef0123456789abcdef',
       workId: 'fox9-work-0123456789abcdef0123456789abcdef',
-      continuityId: 'fox9-continuity',
+      continuityId: 'room-continuity',
       state: 'completed',
       generation: 2,
       settledAtMs: 44,
@@ -2957,7 +2957,7 @@ describe('Herdr lifecycle receipts', () => {
       type: 'background_work_settled',
       event_id: 'fox9-bg-event-0123456789abcdef0123456789abcdef',
       work_id: 'fox9-work-0123456789abcdef0123456789abcdef',
-      continuity_id: 'fox9-continuity',
+      continuity_id: 'room-continuity',
       state: 'completed',
       generation: 2,
       settled_at_ms: 44,
@@ -2971,7 +2971,7 @@ describe('Herdr lifecycle receipts', () => {
       type: 'background_work_settled',
       eventId: 'fox9-bg-event-0123456789abcdef0123456789abcdef',
       workId: 'fox9-work-0123456789abcdef0123456789abcdef',
-      continuityId: 'fox9-continuity',
+      continuityId: 'room-continuity',
       state: 'completed',
       generation: 2,
       settledAtMs: 44,
@@ -3000,7 +3000,7 @@ describe('Herdr lifecycle receipts', () => {
       type: 'background_work_settled',
       event_id: 'fox9-bg-event-0123456789abcdef0123456789abcdef',
       work_id: 'fox9-work-0123456789abcdef0123456789abcdef',
-      continuity_id: 'fox9-continuity',
+      continuity_id: 'room-continuity',
       state: 'completed',
       generation: 2,
       settled_at_ms: 44,
@@ -3063,7 +3063,7 @@ describe('Herdr lifecycle receipts', () => {
       type: 'background_work_settled',
       event_id: 'fox9-bg-event-0123456789abcdef0123456789abcdef',
       work_id: 'fox9-work-0123456789abcdef0123456789abcdef',
-      continuity_id: 'fox9-continuity',
+      continuity_id: 'room-continuity',
       state: 'completed',
       generation: 2,
       settled_at_ms: 44,
@@ -3103,7 +3103,7 @@ describe('Herdr lifecycle receipts', () => {
       type: 'background_work_settled',
       event_id: 'fox9-bg-event-0123456789abcdef0123456789abcdef',
       work_id: 'fox9-work-0123456789abcdef0123456789abcdef',
-      continuity_id: 'fox9-continuity',
+      continuity_id: 'room-continuity',
       state: 'completed',
       generation: 2,
       settled_at_ms: 44,

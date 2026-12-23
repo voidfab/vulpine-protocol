@@ -13,7 +13,7 @@ export type AdminEventRecord = { event_id: string, component_id: string, continu
  */
 frame?: string | null,
 /**
- * (enrolled gate): the channel the request came through,
+ * The channel the request came through,
  * on the enrolled gate's request rows. Absent for every other event and
  * from a gateway that predates it.
  */

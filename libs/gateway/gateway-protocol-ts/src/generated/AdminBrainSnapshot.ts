@@ -13,7 +13,7 @@ export type AdminBrainSnapshot = {
  */
 pis: Array<AdminBrainPi>,
 /**
- * Ledger 638: launches and close outcomes per lane, in the fixed order
+ * Launches and close outcomes per lane, in the fixed order
  * `pooled`, `background`, `tidy`, `warmup`.
  */
 lanes: Array<AdminBrainLane>, };

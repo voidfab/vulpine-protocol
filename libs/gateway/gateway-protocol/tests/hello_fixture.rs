@@ -4,14 +4,14 @@
 //! `benchmarks/fixtures/hello-capability.v1.json` is the one canonical
 //! handshake every implementation must reproduce. This test proves two things
 //! on the Rust side: the fixture's frames round-trip through `ClientControl` /
-//! `ServerEvent` without losing or inventing a field, and the canonical form
-//! defined in `benchmarks/fixtures/README.md` hashes to the recorded digest.
+//! `ServerEvent` without losing or inventing a field, and its canonical form
+//! hashes to the recorded digest.
 //!
-//! The canonical form (same rules in and
-//! `benchmarks/fixtures/hello-canonical.ts`): object keys sorted recursively,
+//! The canonical form (the same rules in the TypeScript client's
+//! `tests/fixtures/hello-canonical.ts`): object keys sorted recursively,
 //! array order preserved, no whitespace, UTF-8, no trailing newline.
 //!
-//! ## Strictness (the owner's ruling, 2026-09-18 14:11)
+//! ## Strictness
 //!
 //! `ClientControl` deliberately carries NO `deny_unknown_fields` at the outer
 //! frame/capability level; serde DROPS undeclared members there. Its mandatory
@@ -92,9 +92,8 @@ fn hello_fixture_digest_matches_the_recorded_one() {
     assert_eq!(
         canonical_digest(&contract(&fixture)),
         recorded,
-        "the contract's canonical digest drifted — regenerate with \
-         `python3 tools/repo/hello_fixture_digest.py --write` only after deciding the \
-         wire change is intended"
+        "the contract's canonical digest drifted — write the left value into the \
+         fixture's top-level `digest` only after deciding the wire change is intended"
     );
 }
 
@@ -116,7 +115,7 @@ fn hello_fixture_round_trips_through_the_rust_types_without_losing_a_field() {
     };
     assert_eq!(client, "hello-capability-fixture");
     assert_eq!(debug_traces, Some(true));
-    // ADR-0024: owner admission is mandatory and typed, not opaque metadata.
+    // Owner admission is mandatory and typed, not opaque metadata.
     let ClientOwnerHello::Resume {
         owner_id,
         resume_token,
@@ -301,7 +300,7 @@ fn a_capability_receipt_requires_its_typed_owner() {
 /// Every object member of a value, as a dotted path (`capabilities.audio.frame_ms`).
 /// Array indices collapse to `[]`, so two frames whose arrays differ in length
 /// still compare on shape. Mirrors `memberPaths` in
-/// `benchmarks/fixtures/hello-canonical.ts`.
+/// the TypeScript client's `tests/fixtures/hello-canonical.ts`.
 fn member_paths(value: &Value, prefix: &str, out: &mut BTreeSet<String>) {
     match value {
         Value::Object(map) => {

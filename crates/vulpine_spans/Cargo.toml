@@ -5,6 +5,7 @@ description = "The span layer for Vulpine's Rust components: fastrace spans, a J
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 
 # fastrace is compiled in and ON here (its `enable` feature), so every crate that links
 # this one (the gateway) records spans; a library crate depends on fastrace WITHOUT `enable` and its

@@ -8,6 +8,7 @@
  * gateway whose hello offered it.
  */
 import type { ClientControl } from '@voidfab/vulpine-protocol';
+import { isPlainObject, ownProp } from '#textBoundary';
 
 /** The window's health as the Glyph's shell says it (src-tauri convo_sidecar.rs `SidecarHealth`). */
 export type SidecarHealth = {
@@ -32,25 +33,29 @@ export const SIDECAR_MAX_RESTARTS = 16;
 
 const WORD = /^[a-z0-9_-]{1,32}$/;
 const count = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 0;
+const isSidecarState = (value: unknown): value is (typeof SIDECAR_STATES)[number] =>
+  SIDECAR_STATES.some((candidate) => candidate === value);
 
 /** The `sidecar_report` control for `health`, or null when it is outside the gateway's bounds (a name that is not a
  * word, a state it does not know, restarts past the limit or a limit over 16). */
 export function sidecarReportControl(health: SidecarHealth | null | undefined): ClientControl | null {
-  if (!health || typeof health !== 'object' || Array.isArray(health) || typeof health.name !== 'string' || !WORD.test(health.name)) return null;
-  if (!(/* SAFETY: runtime contract guarantees narrowed type at this boundary */ SIDECAR_STATES as readonly string[]).includes(health.state)) return null;
-  const { restarts, restartLimit } = health;
+  if (!isPlainObject(health)) return null;
+  const name = ownProp(health, 'name');
+  const state = ownProp(health, 'state');
+  const restarts = ownProp(health, 'restarts');
+  const restartLimit = ownProp(health, 'restartLimit');
+  if (typeof name !== 'string' || !WORD.test(name) || !isSidecarState(state)) return null;
   if (!count(restarts) || !count(restartLimit) || restartLimit > SIDECAR_MAX_RESTARTS || restarts > restartLimit) return null;
-  return { type: 'sidecar_report', name: health.name, state: health.state, restarts, restart_limit: restartLimit };
+  return { type: 'sidecar_report', name, state, restarts, restart_limit: restartLimit };
 }
 
 /** The shell's event payload (snake case) as a health, or null when it is not one. */
 export function sidecarHealthFrom(value: unknown): SidecarHealth | null {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
-  const own = (key: string): unknown => (Object.hasOwn(value, key) ? Reflect.get(value, key) : undefined);
-  const name = own('name');
-  const state = own('state');
-  const restarts = own('restarts');
-  const restartLimit = own('restart_limit');
+  if (!isPlainObject(value)) return null;
+  const name = ownProp(value, 'name');
+  const state = ownProp(value, 'state');
+  const restarts = ownProp(value, 'restarts');
+  const restartLimit = ownProp(value, 'restart_limit');
   if (typeof name !== 'string' || typeof state !== 'string' || typeof restarts !== 'number' || typeof restartLimit !== 'number') {
     return null;
   }

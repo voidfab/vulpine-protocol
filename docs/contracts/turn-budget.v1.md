@@ -1,8 +1,8 @@
 # turn-budget.v1 — each turn leg's millisecond budget
 
 - Status: live. A feature that adds 50 ms to a turn names the 50 ms it saves elsewhere.
-- The table: `docs/contracts/turn-budget.v1.toml`. The gateway compiles it in (the gateway),
-  so the Admin row and the contract cannot drift. reads the same file over traces.
+- The table: `docs/contracts/turn-budget.v1.toml`. The gateway compiles it in,
+  so the Admin row and the contract cannot drift.
 
 ## The legs
 
@@ -35,10 +35,8 @@ in-house turn path.
 
 ### Chain legs (`[[chain_legs]]`)
 
-One reducer reads the whole turn, from the wake to the task done:
-prints each turn's chain, every leg's
-p50 / p95, the slowest legs and the slowest tools. A host's traces are copied with
-(numbers, tool and model names only). The legs it adds
+One reducer reads the whole turn, from the wake to the task done: each turn's chain, every leg's
+p50 / p95, the slowest legs and the slowest tools (numbers, tool and model names only). The legs it adds
 to the seven above sit in their own `[[chain_legs]]` list, outside the gateway's compiled legs, the Admin's row and
 the gate's legs. A chain leg is budgeted only from a measured read of at least 30 samples; every other one is
 `budget = "unset"` with a note.
@@ -70,10 +68,10 @@ legs, the Admin's row and the gate's legs, as the reach legs are. Design budgets
 | `capture_to_wire` | a capture frame's `captured_at` | its hand-off to the wire worker | the session's stats (`session/measure.rs`), read through the door below | p50 15 / p90 25 ms |
 | `reset_to_silent` | `audio_reset` received | the backend's `stop_playback` returning (silent within one output buffer) | the session's stats, through the door below | p50 10 / p90 20 ms |
 
-The door (GGDOOR): the native process writes one `session_measures` line per completed turn, naming the turn, the
+The native process writes one `session_measures` line per completed turn, naming the turn, the
 gateway session it measured (the trace file's stem) and each measure's count, p50, p90 and max in microseconds, to
 `~/Library/Logs/Glyph/glyph-native-session.log` (and to its stderr, which a Finder-launched app discards).
-client` reads it against these budgets. The gateway's `protocol_negotiated` trace row
+The gateway's `protocol_negotiated` trace row
 carries `session_origin: "native"` for a hello that declares the `session_origin_native` feature, so a native
 session's trace is told from the page's and from every other client's without a blocks file.
 
@@ -82,10 +80,9 @@ time); `reset_to_silent` follows `barge_stop`, which ends at the gateway's reset
 
 ### Duplex legs (proposed)
 
-A session whose `duplex` slot is bound (
-proposed; hardpoint.duplex.v1, draft) has no STT endpoint, decision ask or TTS request on
+A session whose `duplex` slot is bound (proposed; hardpoint.duplex.v1, draft) has no STT endpoint, decision ask or TTS request on
 a turn the duplex implementation answers itself, so the four turn legs do not describe it. Two legs do. They are
-proposed with the ADR and are not yet rows of the table: they join it as a `[[duplex_legs]]` list, outside the
+proposed and are not yet rows of the table: they join it as a `[[duplex_legs]]` list, outside the
 gateway's compiled legs, the Admin's row and the gate's legs (as the reach, client and chain legs are), in the first
 gateway slice that opens the slot, with their trace rows. Their budgets stay `unset` (TBD) until part 2
 reads at least 30 samples of each.
@@ -144,7 +141,7 @@ from its own timer, then `{phase: "settled", ms}` when it closes. Watching chang
 | `barge_stop` | 450 ms | none |
 
 Watching only writes rows. The legs that recover do so by their own deadline: the brain's first reply restarts the
-brain, and the TTS's first byte is hedged and its line ended at the stall bound (the gateway),
+brain, and the TTS's first byte is hedged and its line ended at the stall bound,
 so no spoken line waits on a voice that hangs without an error.
 
 A new turn and a barge abandon the reply's legs without a row. The cost: one uncontended lock per leg event and one
@@ -180,8 +177,8 @@ companion blocks over the same streamed pass so felt latency and mixed-path shif
 
 The companion readers stream the same inputs (`trace_rows` copies or per-session traces):
 
-- reads `trace_rows` copies directly, streams per session in a single pass, and
+- one reads `trace_rows` copies directly, streams per session in a single pass, and
   carries the TTS sub-legs natively on each turn (`tts_text` split at `tts_mood_selected` into `tts_text_tag` +
   `tts_text_sentence`, plus `tts_queue`, `tts_pre`, `tts_server`, `tts_post`) and in the `tts_legs` summary block.
-- streams per session, adds `p99` to every quantile block (`n`, `p50`, `p90`, `p99`), and
+- one streams per session, adds `p99` to every quantile block (`n`, `p50`, `p90`, `p99`), and
   adds `groups.by_session_turn` (`first` vs `warm` answered turn per session).

@@ -17,14 +17,14 @@ export type FootprintRead = {
   totalMb: number;
   lifetimeMaxMb?: number | null;
   processes?: number | null;
-  /**: the gpu orb's probe result, when the gpu look was drawn: `webgpu` (the pass runs) or
+  /** The gpu orb's probe result, when the gpu look was drawn: `webgpu` (the pass runs) or
    * `fallback` (the canvas orb draws instead). Absent when the look was never shown. */
   gpu?: 'webgpu' | 'fallback' | null;
   /** The fallback's reason as the orb names it (`data-gpu-reason`, kebab case: `no-adapter`, …). */
   gpuReason?: string | null;
 };
 
-/**: the gpu orb's closed words on the wire. */
+/** The gpu orb's closed words on the wire. */
 export const FOOTPRINT_GPU_WORDS = ['webgpu', 'fallback'] as const;
 /** The gpu orb's fallback reasons on the wire (snake case of GpuOrb's `data-gpu-reason`). */
 export const FOOTPRINT_GPU_REASONS = [

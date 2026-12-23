@@ -1,4 +1,4 @@
-// (lane): Vigil's browser STT fallback — the offer fires only on
+// Vigil's browser STT fallback — the offer fires only on
 // a recoverable STT fault, a browser dictation is a typed turn flagged
 // `stt_source: "browser"`, the flag never rides any other frame, and the model
 // is fetched only when the loader is asked (the loader is mocked: no download).

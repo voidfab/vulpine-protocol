@@ -9,12 +9,11 @@
   `DecisionUsage` in `libs/gateway/gateway-protocol/src/lib.rs`; ts-rs bindings in `libs/gateway/gateway-protocol-ts/src/generated/`.
   `DecisionAnswerValue::check_choice` is the reply guard; `DecisionAnswerValue::margin` is the confidence.
 - Goldens: `benchmarks/fixtures/decision.v1/golden/{systemone-request,systemone-response,systemone-optional-instructions}.json`,
-  typesafe-ai's contract fixtures (Apache-2.0), copied byte for byte and never executed.
-- Vulpine's own request pack: (the state schema, the `intent` choice with one
-  criterion per verb plus `brain_turn`, the `is_command` / `complete` / `destructive` nouls, two span questions).
-  builds one request per corpus row and lints the pack.
-- Shadow-only packs, asked by nothing live: (`continues`) and
-  (`will_resume`, `yields_floor`).
+  the contract fixtures of [`typesafe-ai`](https://github.com/Twister915/typesafe-ai), Joseph Sacchini's Rust client
+  (Apache-2.0), copied byte for byte and never executed.
+- Vulpine's own request pack: the state schema, the `intent` choice with one
+  criterion per verb plus `brain_turn`, the `is_command` / `complete` / `destructive` nouls, two span questions.
+- Shadow-only questions, asked by nothing live: `continues`, `will_resume` and `yields_floor`.
 
 ## The wire (System One)
 
@@ -99,8 +98,8 @@ every probability key is a legend index (`probability_key_not_in_legend`) with a
 1 ± 0.02. No relation between `score` and `probabilities` is checked. Vulpine's one score question, `operator_tone`, is
 in the pack's `_ask_when_named` list and is asked only when a caller names it.
 
-is v2 plus two ask-when-named questions for the first-party tool arm:
-`needs_tool` (a noul) and `tool_family` (a choice over 's families plus `none`). A
+Version 3 of vulpine's question pack is v2 plus two ask-when-named questions for the first-party tool arm:
+`needs_tool` (a noul) and `tool_family` (a choice over the tool families plus `none`). A
 whole-pack v3 request is byte-identical to v2's, and the wire is unchanged. Nothing routes on the two questions.
 `decision_scorecard.py --tool-questions` scores them.
 
@@ -196,9 +195,8 @@ A scorer that runs as a child process (laya-mlx, or jevmlx in-process) uses past
     entry, or the first when every entry serves the same `run`. kev.serve's `release_date`, `backend` + `dtype`,
     `run` and `base` fill revision, quant, adapter and tokenizer; the quant is `backend/dtype`, e.g.
     `mlx/bfloat16`, or either alone. Every field is present on the wire, `null` when the server did not say. The
-    whole is `null` when the server is not ready or names none of them. 's `/ready`
-    reports no identity.
-  - **Reply-panel decisions** (DIRECTOR07). A successful `systemone-ane` response can also carry the
+    whole is `null` when the server is not ready or names none of them.
+  - **Reply-panel decisions.** A successful `systemone-ane` response can also carry the
     `X-Systemone-Revision` HTTP header: the same immutable revision the scorer advertises at `/ready`.
     It is not a new decision body field. Use a distinct revision for each evaluated build. Ordinary
     decisions need no header. The transport accepts one printable ASCII revision (up to 256 bytes,
@@ -277,7 +275,7 @@ A scorer that runs as a child process (laya-mlx, or jevmlx in-process) uses past
     names. They are built in code from the frontend's `hello`, because the criteria are the rig's names. The state
     is `{reply, phase}`. The request goes in the cascade's wire order (its question ids follow alphabetically) under
     `fallback_deadline_ms`, never the turn's budget. Its pick acts only past the reply guard and
-    `motion_plan_min_margin` (0.394, from), and only
+    `motion_plan_min_margin` (0.394), and only
     when a committed lock verified that question for the served identity that answered; otherwise a local lexicon
     picks. It is traced as `avatar_motion_plan`, never as `decision_shadow`. No served model is trained on the
     question, so an enabled `motion_plan` acts as a shadow of the lexicon.

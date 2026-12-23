@@ -12,7 +12,7 @@ import {
   restoreHarnessGlobals,
 } from './clientHarness';
 
-// (docs/contracts/reach-web-push.v1.md): a skin that sets `webPush` declares the three
+// See docs/contracts/reach-web-push.v1.md: a skin that sets `webPush` declares the three
 // features, is handed the gateway's key, registers its subscription, says when a reply arrived whole, and asks a
 // cut-off reply back when it returns as the same owner. These fakes are a socket and a push manager.
 

@@ -2,9 +2,8 @@
 
 - Status: **gateway half built, off by default**. The events travel on an owner-local unix socket between
   an adapter and the Gateway, not on the WebSocket protocol, so no client sees them.
-- Producers: `meetctl` (the local two-leg path) and `meet-cloud` (the Media API path). meet-cloud does not send to a Gateway yet. Consumer: the Gateway's meeting inlet
-  (the gateway).
-- Builds on events-in contract (JSON lines, Vulpine's own names only) and the recall-by-clock timeline
+- Producers: `meetctl` (the local two-leg path) and `meet-cloud` (the Media API path). meet-cloud does not send to a Gateway yet. Consumer: the Gateway's meeting inlet.
+- Builds on the events-in contract (JSON lines, Vulpine's own names only) and the recall-by-clock timeline
   (`[retrieval] timeline_path`).
 - Adapters decode; the Gateway owns the transcript store and the recall verbs. A stored segment answers
   `pi_recall_window` and "what was said at 22:30" like any other recall by clock. No raw audio and no vendor name
@@ -139,7 +138,7 @@ over the brain's mutation socket, not the events socket (request `meeting_minute
   becomes a doubt.
 - **Model**: one tool-free prompt on the brain lane, with the dictation tidy's launch and a bound of
   `[brain] minutes_deadline_secs` (default 45 s, at most 50). The transcript goes between nonce delimiters as data.
-  The prompt pack is a golden (the gateway):
+  The prompt pack is a golden:
   - invent nothing;
   - a proposal is not a decision;
   - list only decisions explicitly made;

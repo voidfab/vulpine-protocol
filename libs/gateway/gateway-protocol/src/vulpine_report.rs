@@ -1,4 +1,4 @@
-//! (core tool): vulpine's report on itself. The brain's `brain_vulpine_report` asks the
+//! Vulpine's report on itself. The brain's `brain_vulpine_report` asks the
 //! gateway's owner-local Admin socket for one topic and gets back one line to say, a few labeled facts and an
 //! optional `card.v1` for the visual panel. Everything is counts, closed words and names (a component, a suite, a
 //! tool, an hour of the day); never a transcript word, a path, an id or a hex token.

@@ -61,7 +61,7 @@ stt_source?: string | null,
  */
 utterance_id?: string | null,
 /**
- * (docs/contracts/capture.v1.md): a capture the turn
+ * See docs/contracts/capture.v1.md: a capture the turn
  * carries to the brain: the bundle's manifest and up to eight
  * annotated keyframes as images. Sent only to a gateway that offers
  * `capture_attachment` (an older one would drop it and run the words
@@ -149,7 +149,7 @@ always_llm_tidy?: boolean | null, } | { "type": "dictation_review", request_id: 
  */
 method?: string | null, chars?: number, binding_intact?: boolean | null, binding_reason?: string | null, } | { "type": "get_state" } | { "type": "mood_feedback", turn_id: string, verdict: MoodVerdict, } | { "type": "audio_playback_observed", turn_id: string, playback_id: string, active: boolean,
 /**
- * (stage 2a): how far into the turn's reply
+ * How far into the turn's reply
  * audio the client's output clock had reached, in milliseconds
  * cumulative over the reply's chunks, at the capture end of the
  * microphone frame this heartbeat follows — mapped through

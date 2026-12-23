@@ -5,7 +5,7 @@ import { ADMIN_PROTOCOL_VERSION } from './wire';
 export const HARDPOINT_SLOTS_MAX = 16 as const;
 export const HARDPOINT_IMPLEMENTATIONS_MAX = 32 as const;
 export const HARDPOINT_NAME_MAX = 64 as const;
-/**: the most voice names a voice check carries as the server's own list (`offered`). */
+/** The most voice names a voice check carries as the server's own list (`offered`). */
 export const HARDPOINT_VOICES_OFFERED_MAX = 64 as const;
 export const HARDPOINT_MODEL_ID_MAX = 128 as const;
 export const HARDPOINT_DIGEST_MAX = 128 as const;
@@ -135,6 +135,9 @@ const OP_OUTCOME_SET = new Set<string>(ADMIN_OP_OUTCOMES);
 const OP_RISK_SET = new Set<string>(ADMIN_OP_RISKS);
 
 const CONTROL_OR_BIDI_RE = /[\p{Cc}\u2028-\u202E\u2066-\u2069\uFEFF]/u;
+const LONE_SURROGATE_RE = /(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])/;
+const CONTRACT_VERSION_RE = /^(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})$/;
+const CONTRACT_MAX_LEN = HARDPOINT_NAME_MAX + 12;
 const HARDPOINT_ID_RE = /^[a-z0-9_-][a-z0-9_.-]{0,63}$/;
 const HARDPOINT_NAME_RE = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}$/;
 const PLAN_ID_RE = /^[A-Za-z0-9-]{1,64}$/;
@@ -145,8 +148,14 @@ const U64_MAX = 18_446_744_073_709_551_615n;
 const U32_MAX = 0xffff_ffff;
 const UTF8_ENCODER = new TextEncoder();
 
+function hasPollutingOwnKey(obj: object): boolean {
+  return Object.hasOwn(obj, '__proto__') || Object.hasOwn(obj, 'constructor') || Object.hasOwn(obj, 'prototype');
+}
+
 function isPlainObject(value: unknown): value is object {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+  if (ArrayBuffer.isView(value) || Object.prototype.toString.call(value) !== '[object Object]') return false;
+  return !hasPollutingOwnKey(value);
 }
 
 function own(obj: object, key: string): unknown {
@@ -158,7 +167,7 @@ function isInSet(value: unknown, set: ReadonlySet<string>): value is string {
 }
 
 function isU32(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= U32_MAX;
+  return typeof value === 'number' && !Object.is(value, -0) && Number.isInteger(value) && value >= 0 && value <= U32_MAX;
 }
 
 function isOptionalU32(value: unknown): boolean {
@@ -183,7 +192,7 @@ function isBoundedArray(value: unknown, max: number): value is unknown[] {
 
 function everyElement(items: readonly unknown[], check: (item: unknown) => boolean): boolean {
   for (let i = 0; i < items.length; i += 1) {
-    if (!check(items[i])) return false;
+    if (!Object.hasOwn(items, i) || !check(items[i])) return false;
   }
   return true;
 }
@@ -193,13 +202,13 @@ function isValidU32Pair(lo: unknown, hi: unknown): boolean {
 }
 
 function isContractVersionValid(ver: string): boolean {
-  const m = /^([0-9]+)\.([0-9]+)$/.exec(ver);
+  const m = CONTRACT_VERSION_RE.exec(ver);
   if (!m) return false;
   return Number(m[1]) <= 65_535 && Number(m[2]) <= 65_535;
 }
 
 function isContractValid(value: unknown): boolean {
-  if (typeof value !== 'string') return false;
+  if (typeof value !== 'string' || value.length > CONTRACT_MAX_LEN) return false;
   const parts = value.split(' ');
   return parts.length === 2 && isHardpointNameValid(parts[0]) && isContractVersionValid(parts[1]!);
 }
@@ -233,7 +242,9 @@ export function isHardpointNameValid(value: unknown): value is string {
 }
 
 function hasValidModelIdEdges(value: string): boolean {
-  return value.length > 0 && value.trim() === value && UTF8_ENCODER.encode(value).byteLength <= HARDPOINT_MODEL_ID_MAX;
+  if (value.length === 0 || value.length > HARDPOINT_MODEL_ID_MAX || value.trim() !== value) return false;
+  if (LONE_SURROGATE_RE.test(value)) return false;
+  return UTF8_ENCODER.encode(value).byteLength <= HARDPOINT_MODEL_ID_MAX;
 }
 
 function hasSafeModelIdPath(value: string): boolean {
@@ -271,7 +282,7 @@ export function isAdminOpPlanIdValid(value: unknown): value is string {
 }
 
 export function isAdminDecimalU64(value: unknown): value is string {
-  if (typeof value !== 'string' || !DECIMAL_U64_RE.test(value)) return false;
+  if (typeof value !== 'string' || value.length === 0 || value.length > 20 || !DECIMAL_U64_RE.test(value)) return false;
   try {
     return BigInt(value) <= U64_MAX;
   } catch {
@@ -280,7 +291,7 @@ export function isAdminDecimalU64(value: unknown): value is string {
   }
 }
 
-/**: the server's voice list is names only, bounded, without repeats (the Rust `offered_ok`). */
+/** The server's voice list is names only, bounded, without repeats (the Rust `offered_ok`). */
 function isOfferedValid(offered: unknown): boolean {
   if (!isBoundedArray(offered, HARDPOINT_VOICES_OFFERED_MAX)) return false;
   return everyElement(offered, isHardpointNameValid) && new Set(offered).size === offered.length;
@@ -449,8 +460,8 @@ function validateSlotLiveLatency(s: object, index: number): string | null {
 
 function validateSlotImplementationEntry(entry: unknown, seenImpls: Set<string>): boolean {
   if (!validateImplementation(entry) || !isPlainObject(entry)) return false;
-  const id = String(own(entry, 'id'));
-  if (seenImpls.has(id)) return false;
+  const id = own(entry, 'id');
+  if (typeof id !== 'string' || seenImpls.has(id)) return false;
   seenImpls.add(id);
   return true;
 }
@@ -460,7 +471,9 @@ function validateSlotImplementations(s: object, index: number): string | null {
   if (!isBoundedArray(impls, HARDPOINT_IMPLEMENTATIONS_MAX)) return `slots.${index}.implementations`;
   const seenImpls = new Set<string>();
   for (let i = 0; i < impls.length; i += 1) {
-    if (!validateSlotImplementationEntry(impls[i], seenImpls)) return `slots.${index}.implementations.${i}`;
+    if (!Object.hasOwn(impls, i) || !validateSlotImplementationEntry(impls[i], seenImpls)) {
+      return `slots.${index}.implementations.${i}`;
+    }
   }
   return null;
 }
@@ -489,6 +502,7 @@ function validateHardpointsSlots(slots: unknown): string | null {
   if (!isBoundedArray(slots, HARDPOINT_SLOTS_MAX)) return 'slots';
   const seenSlots = new Set<string>();
   for (let i = 0; i < slots.length; i += 1) {
+    if (!Object.hasOwn(slots, i)) return `slots.${i}`;
     const err = validateSlot(slots[i], i, seenSlots);
     if (err !== null) return err;
   }
@@ -500,9 +514,21 @@ export function validateAdminHardpoints(value: unknown): string | null {
   return validateHardpointsHeader(value) ?? validateHardpointsSlots(own(value, 'slots'));
 }
 
+function countCodePointsUpTo(text: string, maxChars: number): number {
+  let count = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const code = text.charCodeAt(i);
+    if (code >= 0xd800 && code <= 0xdbff) i += 1;
+    count += 1;
+    if (count > maxChars) return count;
+  }
+  return count;
+}
+
 function isTextLengthValid(text: string, maxChars: number, allowEmpty: boolean): boolean {
-  const len = Array.from(text).length;
-  return (allowEmpty || len > 0) && len <= maxChars;
+  if (text.length === 0) return allowEmpty;
+  if (text.length > maxChars * 2 || LONE_SURROGATE_RE.test(text)) return false;
+  return countCodePointsUpTo(text, maxChars) <= maxChars;
 }
 
 function isSafeOpText(text: unknown, maxChars: number, allowEmpty: boolean): text is string {

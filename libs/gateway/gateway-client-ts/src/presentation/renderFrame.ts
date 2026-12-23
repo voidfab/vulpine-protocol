@@ -1,5 +1,5 @@
 /**
- * (docs/contracts/answer-card.v1.md, addendum 2026-10-14): the
+ * See docs/contracts/answer-card.v1.md, addendum 2026-10-14: the
  * render frame as the Client Core relays it. The gateway sends `render` only
  * for a kind this client declared in `render_kinds` and has already checked
  * the body against the kind's closed shape; the Core checks the envelope
@@ -18,7 +18,7 @@ export interface RenderFrame {
   status: RenderStatus;
   /** How long to keep it, in ms; null = until replaced or dismissed. */
   ttlMs: number | null;
-  /** (card.v1): the turn the gateway stamped (the producer's open call's
+  /** The turn the gateway stamped (the producer's open call's
    * turn); null when absent (an older gateway, the preview door, the
    * gateway-events bar): a log then binds the render to the turn in flight. */
   turnId: string | null;
@@ -80,7 +80,7 @@ export function parseRenderFrame(event: unknown): RenderFrame | null {
   };
 }
 
-/**: what a skin did with a render (`drawn`, or a refusal
+/** What a skin did with a render (`drawn`, or a refusal
  * or a drop with its closed reason). */
 export type RenderReceipt =
   | { outcome: 'drawn' }

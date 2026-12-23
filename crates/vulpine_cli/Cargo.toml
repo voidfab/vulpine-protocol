@@ -1,0 +1,59 @@
+[package]
+name = "vulpine-cli"
+version = "0.1.0"
+description = "The vulpine command: check, run, pack and verify tool.v1 tools, fetch pinned speech and brain models, and talk to a running Vulpine voice gateway"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# The `vulpine` command. The library holds the logic, so another program can link it; blocking std I/O only.
+# toml 1.1 with preserve_order keeps a manifest's action and argument order, which the declaration's tags depend on.
+
+[lib]
+name = "vulpine_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vulpine"
+path = "src/main.rs"
+
+[features]
+default = []
+
+[dependencies]
+# A login item whose app is in the Trash unregisters itself and exits (first thing in main).
+vulpine-trashed-bundle = { path = "../vulpine_trashed_bundle" }
+# The vulpine config folder's XDG roots, and (feature `client`) the owner-socket client the pack and messages verbs use.
+vulpine-gateway-admin-socket = { path = "../../libs/gateway/gateway-admin-socket", default-features = false, features = ["client"] }
+# `vulpine pack check|build` and the tools index's `packs[]` entries, over extension-pack.v1's one validator.
+extension_pack = { path = "../extension_pack" }
+tokio = { version = "1", features = ["rt", "time"] }
+vulpine-protocol = { path = "../../libs/gateway/gateway-protocol" }
+# `vulpine messages send|inbox` bind as a device through the shell-neutral Rust client.
+# `rustls-tls`: a gateway on another machine is reached over wss:// (rustls with ring, as ureq below already has it).
+vulpine-gateway-client = { path = "../../libs/gateway/gateway-client", features = ["rustls-tls"] }
+# A tool pack is a gzip-wrapped ustar; the ustar reader and writer are our own (src/ustar.rs), stricter than the tar
+# crate.
+flate2 = "1.1"
+# `vulpine models` reads free space with rustix's safe statvfs. `process` and `event` are src/child_run.rs: a child's end read without reaping it, the kill of its
+# group, and one poll over its pipes.
+rustix = { version = "1", features = ["event", "fs", "process"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+toml = { version = "1.1", features = ["preserve_order"] }
+# `vulpine models fetch` speaks https through ureq with rustls (ring, webpki roots).
+ureq = { version = "3.4", default-features = false, features = ["rustls"] }
+# `vulpine tool enable|disable` edits tools.toml keeping its comments and layout.
+toml_edit = { version = "0.25.12", default-features = false, features = ["parse", "display"] }
+# The helper-manifest stream `vulpine tool adopt` and `check --helper` read, the same crate
+# the helpers print it with.
+vulpine-helper-manifest = { path = "../helper_manifest" }
+
+[dev-dependencies]
+tempfile = "3.12"
+
+# The root Cargo.toml's [workspace.lints].
+[lints]
+workspace = true

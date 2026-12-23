@@ -36,14 +36,14 @@ pub enum RenderComponentKind {
     /// cell count is bounded instead.
     #[serde(rename = "heatmap.v1")]
     Heatmap,
-    /// (docs/contracts/panel-card.v1.md): one constrained composite —
+    /// See docs/contracts/panel-card.v1.md: one constrained composite —
     /// a header, a headline number, one to four typed blocks
     /// (`PanelBlockKind`), a footer note — with a spoken one-line `summary`.
     /// Its body is a `CardSpec`; never downsampled as a whole (its line,
     /// area and step chart blocks are).
     #[serde(rename = "card.v1")]
     Card,
-    /// (docs/contracts/visual.v1.md): a script visual — a
+    /// See docs/contracts/visual.v1.md: a script visual — a
     /// sandboxed Luau program whose view is a `ui.*` tree (layout, text,
     /// stats, tables, charts, controls, canvases, 3D scenes, Shadertoy-style
     /// shaders) that a frontend draws in its own theme. Its body is a
@@ -52,14 +52,14 @@ pub enum RenderComponentKind {
     /// card projection (`visual_card`). Never downsampled.
     #[serde(rename = "visual.v1")]
     Visual,
-    /// (docs/contracts/file.v1.md): a file the gateway shows from
+    /// See docs/contracts/file.v1.md: a file the gateway shows from
     /// its own disk (an image, a PDF, a text, anything): its name, type, size
     /// and SHA-256 (`FileSpec`); a frontend that declared it fetches the bytes
     /// by hash (`file_fetch`), and one that declared `card.v1` but not this
     /// kind gets the file's card projection (`file_card`). Never downsampled.
     #[serde(rename = "file.v1")]
     File,
-    /// (docs/contracts/page.v1.md): a web page the gateway names from its own registry
+    /// See docs/contracts/page.v1.md: a web page the gateway names from its own registry
     /// (`[panels.pages]`): its name, title, summary and `https` URL (`PageSpec`). A frontend that declared it hosts
     /// the page in a sandboxed frame; one that declared `card.v1` but not this kind gets the page's card projection
     /// (`page_card`), which says the panel cannot show web pages. Never downsampled.

@@ -1,8 +1,8 @@
 # panel-card.v1: golden and invalid cards
 
 Contract: `docs/contracts/panel-card.v1.md`. Types: `CardSpec`, `PanelBlock`,
-`PanelBlockKind` and the block types in a gateway crate
-(ts-rs bindings in `packages/protocol/src/generated/`).
+`PanelBlockKind` and the block types in `libs/gateway/gateway-protocol`
+(TypeScript bindings in `libs/gateway/gateway-protocol-ts/src/generated/`).
 
 Every card here is synthetic: no household data, no names, nothing copied
 from an image.
@@ -20,9 +20,8 @@ and `card_shape_at` names the path.
 
 `cargo test -p vulpine-protocol panel_card` runs both sets.
 
-are the cards the tools that fill their own panels build
-from synthetic inputs (the brain's catalog, inputs
-in `panels-fixtures.ts`): the forecast, the current weather and the fleet. The
+`tools/*.json` are the cards the tools that fill their own panels build
+from synthetic inputs: the forecast, the current weather and the fleet. The
 tool tests pin each card member for member (`bun test panels.test.ts` in
 the extension); the gateway's producer tests (`cargo test -p vulpine-voice-gateway
 render_producer`) route each one and validate it, so one card is proved in both

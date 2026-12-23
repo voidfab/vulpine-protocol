@@ -56,7 +56,7 @@ mod tests {
     #[test]
     fn only_the_old_file_name_is_the_old_name() {
         assert!(BRAIN.started_by_old_name("brainctl"));
-        assert!(BRAIN.started_by_old_name("/h/.local/state/foxline/bin/brainctl"));
+        assert!(BRAIN.started_by_old_name("/h/.local/state/vulpine/bin/brainctl"));
         assert!(!BRAIN.started_by_old_name("/h/bin/vulpine-brain"));
         assert!(!BRAIN.started_by_old_name("/h/bin/brainctl.incoming"));
         assert!(!BRAIN.started_by_old_name("/h/brainctl/vulpine-brain"));

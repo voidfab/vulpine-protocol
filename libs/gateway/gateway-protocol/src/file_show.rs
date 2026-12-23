@@ -1,4 +1,4 @@
-//! (docs/contracts/file.v1.md): the body of `file.v1`, a file the gateway shows from its own
+//! See docs/contracts/file.v1.md: the body of `file.v1`, a file the gateway shows from its own
 //! disk, its bounds, the words a frontend and a card say about it, and its card projection.
 //!
 //! The render carries no bytes: a mutation line is bounded at 8 KiB. It names the file (its name, sniffed type, size

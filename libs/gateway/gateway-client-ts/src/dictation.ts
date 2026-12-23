@@ -1,5 +1,5 @@
 /**
- * /: the hold-to-talk dictation frames.
+ * The hold-to-talk dictation frames.
  *
  * Both are OPTIONAL protocol-5 additions (master is protocol 5, no bump): a
  * gateway without the mode refuses the control and never streams the partial;
@@ -41,16 +41,16 @@ export type DictationHoldControl = {
    * shortcut's config says otherwise. */
   literal: boolean;
   focus?: DictationFocusIdentity;
-  /**: `remote` when the hold's capture is fed from outside the
+  /** `remote` when the hold's capture is fed from outside the
    * client (`vulpine-glyphctl dictation feed`); absent = the client's microphone. */
   source?: DictationHoldSource;
-  /**: 3-mode delivery (`literal` | `clean_paste` | `review`). */
+  /** 3-mode delivery (`literal` | `clean_paste` | `review`). */
   delivery?: DictationDeliveryMode;
-  /**: opt-in to bypass the 12-cue restart gate and run LLM tidy. */
+  /** Opt-in to bypass the 12-cue restart gate and run LLM tidy. */
   always_llm_tidy?: boolean;
 };
 
-/**: where a hold's capture comes from (protocol `DictationHoldSource`). */
+/** Where a hold's capture comes from (protocol `DictationHoldSource`). */
 export type DictationHoldSource = 'mic' | 'remote';
 
 export type DictationHoldOptions = {
@@ -213,7 +213,7 @@ export function buildDictationHoldControl(state: unknown, options: unknown = {})
 export type DictationPartial = {
   text: string;
   sessionId: string | null;
-  /**: present only while the loadout streams the hold
+  /** Present only while the loadout streams the hold
    * (`[dictation] stream`): how much of `text` is settled. */
   stableChars?: number;
 };
@@ -266,7 +266,7 @@ export function parseDictationPartial(event: unknown): DictationPartial | null {
   return applyOptionalStableChars({ text, sessionId: cleanSessionId }, event);
 }
 
-// --- /: the settle, the review, the insert proof ---------------------
+// --- The settle, the review, the insert proof ---------------------
 
 /** A settled dictation (`dictation_text`). `source: hold` = this client types it. */
 export type DictationSettled = {
@@ -274,14 +274,14 @@ export type DictationSettled = {
   text: string;
   literal: boolean;
   source: 'hold' | 'verb';
-  /**: present (true) only when the hold streamed (`stream`). */
+  /** Present (true) only when the hold streamed (`stream`). */
   streamed?: true;
-  /**: present (true) only when the dictation ended on "send it" / "enter" / "niner over":
+  /** Present (true) only when the dictation ended on "send it" / "enter" / "niner over":
    * the words came without it, and Enter is pressed after the insert. */
   submit?: true;
-  /**: resolved delivery mode (`literal` | `clean_paste` | `review`). */
+  /** Resolved delivery mode (`literal` | `clean_paste` | `review`). */
   delivery?: DictationDeliveryMode;
-  /**: true when focus changed during the hold; do not auto-paste, show Copy fallback. */
+  /** True when focus changed during the hold; do not auto-paste, show Copy fallback. */
   focusLost?: true;
   expectedBundleId?: string;
   actualBundleId?: string;
@@ -298,7 +298,7 @@ export type DictationTidyVerdict = {
   source: string | null;
 };
 
-/** `style`: — the style the gateway applied, when its reply
+/** `style`: the style the gateway applied, when its reply
  * says (optional; an older gateway omits it and the client shows `auto`). */
 export type DictationTidy = { requestId: string; text: string; guard: DictationTidyVerdict; style?: string };
 
@@ -492,7 +492,7 @@ export function buildDictationErasedControl(
 }
 
 /**
- * (the delivery race, 2026-10-04): the screen agent refused the
+ * The screen agent refused the
  * hold's insert at the moment of typing — `target_changed_app` when the
  * frontmost app is no longer the one the key went down on, or any other of
  * its refusal words. Reason words and bundle ids only, never the words.

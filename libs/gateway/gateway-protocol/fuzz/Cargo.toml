@@ -1,13 +1,13 @@
 # the wire's decoders: the frames a gateway and a client read off the WebSocket, the Admin's owner-socket
 # frames, peer messages and the decision.v1 reply guard.
 # cargo-fuzz's layout: a workspace of its own, so no workspace cargo command builds it, and a Cargo.lock that is not
-# committed (seeds it from the shipped workspace's lock). Build and run through that tool on a
-# build host (nightly), never on a client Mac.
+# committed. Run it with cargo-fuzz on a nightly toolchain.
 [package]
 name = "vulpine-protocol-fuzz"
 version = "0.0.0"
 edition = "2021"
 publish = false
+license = "MIT OR Apache-2.0"
 
 [package.metadata]
 cargo-fuzz = true

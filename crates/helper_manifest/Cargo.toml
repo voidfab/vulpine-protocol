@@ -5,6 +5,7 @@ description = "A runtime helper's conventions: the old-name note of a renamed he
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 
 # A helper that backs a tool (brainctl, roomctl, herdrctl) prints the tool.v1
 # manifests of the tools it backs on `--vulpine-manifest`. The bytes are the catalog's own files, embedded with

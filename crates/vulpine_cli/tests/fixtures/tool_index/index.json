@@ -1,0 +1,133 @@
+{
+  "schema": "vulpine.tool-index.v1",
+  "written_at": "2026-11-02T18:00:00Z",
+  "written_by": "fixture",
+  "tools": [
+    {
+      "name": "brain_fix",
+      "version": "1.0.0",
+      "summary": "Report the fixture gateway's health",
+      "kind": "native",
+      "manifest": "tools/brain_fix/tool.toml",
+      "manifest_sha256": "sha256:e75ba918a85ca5c3ad0a15f2861b6abcfac12ec8d6f968d417c578057c9d7812",
+      "origin": "local",
+      "signer": "none",
+      "path": "tools/brain_fix/tool.toml",
+      "sha256": "sha256:e75ba918a85ca5c3ad0a15f2861b6abcfac12ec8d6f968d417c578057c9d7812",
+      "installed_at": "2026-11-02T18:00:00Z",
+      "installed_by": "cli",
+      "requires": [
+        "gateway"
+      ],
+      "doors": [
+        "gateway"
+      ],
+      "invocable": true,
+      "last_used": null,
+      "calls_30d": null,
+      "loadouts": []
+    },
+    {
+      "name": "fix_cli",
+      "version": "1.0.0",
+      "summary": "Count the fixture's things",
+      "kind": "cli",
+      "manifest": "tools/fix_cli/tool.toml",
+      "manifest_sha256": "sha256:ea430c07a7dde8b3af3ea2a07bfda8c932a1cccf17f8a7b57ac3e027f9b059b8",
+      "origin": "local",
+      "signer": "none",
+      "path": "tools/fix_cli/bin/fix_cli.sh",
+      "sha256": "sha256:494597048fb1e6df2a48c8675a6fc2869679a5c7a2908085d2598fa8f394ad24",
+      "installed_at": "2026-11-02T18:00:00Z",
+      "installed_by": "cli",
+      "requires": [],
+      "doors": [
+        "gateway",
+        "pi",
+        "cli",
+        "mcp"
+      ],
+      "invocable": true,
+      "last_used": null,
+      "calls_30d": null,
+      "loadouts": []
+    },
+    {
+      "name": "fix_drift",
+      "version": "1.0.0",
+      "summary": "Read the fixture's drifted thing",
+      "kind": "pi_extension",
+      "manifest": "tools/fix_drift/tool.toml",
+      "manifest_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "origin": "local",
+      "signer": "none",
+      "path": "tools/fix_drift/tool.toml",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "installed_at": "2026-11-02T18:00:00Z",
+      "installed_by": "cli",
+      "requires": [],
+      "doors": [
+        "gateway",
+        "pi",
+        "cli",
+        "mcp"
+      ],
+      "invocable": true,
+      "last_used": null,
+      "calls_30d": null,
+      "loadouts": []
+    },
+    {
+      "name": "fix_gone",
+      "version": "1.0.0",
+      "summary": "A tool whose files were removed",
+      "kind": "pi_extension",
+      "manifest": "tools/fix_gone/tool.toml",
+      "manifest_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "origin": "local",
+      "signer": "none",
+      "path": "tools/fix_gone/tool.toml",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "installed_at": "2026-11-02T18:00:00Z",
+      "installed_by": "cli",
+      "requires": [],
+      "doors": [
+        "gateway",
+        "pi",
+        "cli",
+        "mcp"
+      ],
+      "invocable": true,
+      "last_used": null,
+      "calls_30d": null,
+      "loadouts": []
+    },
+    {
+      "name": "fix_ok",
+      "version": "1.0.0",
+      "summary": "List the fixture's things",
+      "kind": "pi_extension",
+      "manifest": "tools/fix_ok/tool.toml",
+      "manifest_sha256": "sha256:9b2404901bd61ddfec6b27454484eac1b9cb626be5a0d70fe9fd00f40dc33bb1",
+      "origin": "local",
+      "signer": "none",
+      "path": "tools/fix_ok/tool.toml",
+      "sha256": "sha256:9b2404901bd61ddfec6b27454484eac1b9cb626be5a0d70fe9fd00f40dc33bb1",
+      "installed_at": "2026-11-02T18:00:00Z",
+      "installed_by": "cli",
+      "requires": [],
+      "doors": [
+        "gateway",
+        "pi",
+        "cli",
+        "mcp"
+      ],
+      "invocable": true,
+      "last_used": null,
+      "calls_30d": null,
+      "loadouts": [
+        "fixture"
+      ]
+    }
+  ]
+}

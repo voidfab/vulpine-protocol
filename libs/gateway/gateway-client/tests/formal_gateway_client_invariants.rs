@@ -73,7 +73,7 @@ impl SplitMix64 {
 fn scratch_dir(label: &str) -> PathBuf {
     let seq = SCRATCH_SEQ.fetch_add(1, Ordering::Relaxed);
     let dir = std::env::temp_dir().join(format!(
-        "vulpine-gwclient-fv51-{label}-{}-{seq}",
+        "vulpine-gwclient-t51-{label}-{}-{seq}",
         std::process::id()
     ));
     drop(fs::remove_dir_all(&dir));

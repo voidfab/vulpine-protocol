@@ -62,7 +62,7 @@ pub struct AdminEffortHistogram {
     pub total: u32,
 }
 
-/// (Decision 7): friction records counted from the
+/// Friction records counted from the
 /// private `friction-<YYYYMMDD>.jsonl` files beside the receipt (UTC days).
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]

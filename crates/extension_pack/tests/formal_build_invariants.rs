@@ -11,19 +11,19 @@ fn fresh_dir(tag: &str) -> std::path::PathBuf {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_nanos();
-    let dir = std::env::temp_dir().join(format!("fv113-ext-{tag}-{}-{nonce}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("test-ext-{tag}-{}-{nonce}", std::process::id()));
     fs::create_dir_all(&dir).unwrap();
     dir
 }
 
 #[test]
-fn fv113_fat64_macho_magic_detected() {
+fn fat64_macho_magic_detected() {
     assert!(is_macho(&[0xca, 0xfe, 0xba, 0xbf, 0x00]));
     assert!(is_macho(&[0xbf, 0xba, 0xfe, 0xca, 0x00]));
 }
 
 #[test]
-fn fv113_invalid_component_id_cannot_probe_outside_folder() {
+fn invalid_component_id_cannot_probe_outside_folder() {
     let root = fresh_dir("probe");
     let pack_dir = root.join("pack");
     fs::create_dir_all(&pack_dir).unwrap();
@@ -88,7 +88,7 @@ carrier = "inline"
 }
 
 #[test]
-fn fv113_build_refuses_symlinked_out_component_dir() {
+fn build_refuses_symlinked_out_component_dir() {
     let root = fresh_dir("outlink");
     let src = root.join("src");
     let out = root.join("out");
@@ -156,12 +156,12 @@ carrier = "inline"
 }
 
 #[test]
-fn fv113_component_type_compiles() {
+fn component_type_compiles() {
     let _ = std::mem::size_of::<Component>();
 }
 
 #[test]
-fn fv113_fifo_manifest_inline_and_symlinked_out_dir_fail_closed() {
+fn fifo_manifest_inline_and_symlinked_out_dir_fail_closed() {
     use extension_pack::record::{bundled_ids_from_repo, load, LoadError};
     use std::process::Command;
     use std::time::{Duration, Instant};

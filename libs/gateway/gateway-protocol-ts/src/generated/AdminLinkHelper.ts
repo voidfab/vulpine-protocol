@@ -2,7 +2,7 @@
 import type { AdminDecimalU64 } from "./AdminDecimalU64";
 
 /**
- * (the helper probe): another fleet host's census answer for a peer the gateway cannot
+ * Another fleet host's census answer for a peer the gateway cannot
  * reach, so a host that is down is told apart from the gateway's own link to it being severed.
  */
 export type AdminLinkHelper = {

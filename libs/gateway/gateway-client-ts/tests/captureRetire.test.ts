@@ -23,7 +23,7 @@ import {
 type JsonValue = string | number | boolean | null | undefined | readonly JsonValue[] | { [key: string]: JsonValue };
 type JsonRecord = Record<string, JsonValue>;
 
-// / (2026-10-04): a mic switch stops one streamer and
+// A mic switch stops one streamer and
 // starts a NEW one. The old capture's AudioContext close() is kept, and the
 // new start() waits on it (bounded) before it opens the device and builds
 // its own context: WebKit tears the CoreAudio unit down inside close().

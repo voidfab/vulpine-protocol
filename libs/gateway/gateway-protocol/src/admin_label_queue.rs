@@ -115,7 +115,7 @@ pub struct AdminLabelQueueItem {
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 #[ts(export)]
 pub struct AdminLabelContext {
-    /// The question this turn asks ("Was this meant for fox9?", "vulpine dropped this: was it for fox9?").
+    /// The question this turn asks ("Was this meant for Vulpine?", "vulpine dropped this: was it for Vulpine?").
     pub question: String,
     /// The router's score as a sentence ("The model thought 7% likely it was for vulpine; the gate dropped it.").
     pub score_says: String,
@@ -201,7 +201,7 @@ pub struct AdminLabelQueue {
     pub wakeless: Option<AdminLabelWakeless>,
 }
 
-/// (2026-11-07 addendum): the route bar's live wake-less block binds only on at least
+/// The route bar's live wake-less block binds only on at least
 /// [`Self::per_class`] owner-verified wake-less turns of each class (addressed, not) that the served build answered. The
 /// queue reserves part of every sitting for wake-less turns (the wake word not in the words, vulpine's own voice held
 /// out), some of them drawn uniformly, and counts how far the block has come. Counts only: no words, no ids.

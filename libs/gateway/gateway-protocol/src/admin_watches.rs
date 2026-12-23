@@ -1,4 +1,4 @@
-//! (H1 of): the Admin's view of the gateway's watches
+//! The Admin's view of the gateway's watches
 //! ("tell me when X"). The brain sets a watch with `brain_watch_set`; the gateway keeps it on its own disk and speaks
 //! its line through the announcement governor when the condition happens. The Admin lists the open watches
 //! (`AdminRequest::GetWatches`) and cancels one (`AdminRequest::CancelWatch`), both owner-local.

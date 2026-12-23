@@ -1,9 +1,8 @@
 # contracts/schema
 
 One JSON Schema (draft-07) per wire, generated from the Rust types in `libs/gateway/gateway-protocol`; ts-rs turns the same types
-into `libs/gateway/gateway-protocol-ts/src/generated`. A client in any language can generate its models from these files.
-diffs them between builds and refuses breaking (`major`) changes on
-`public` schemas under the same filename.
+into `libs/gateway/gateway-protocol-ts/src/generated`. A client in any language can generate its models from these files. A breaking
+change to a `public` schema takes a new version and a new filename.
 
 ## What is here
 

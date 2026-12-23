@@ -2,7 +2,7 @@
 import type { AdminOwnerReadiness } from "./AdminOwnerReadiness";
 
 /**
- * (2026-10-11): an Admin session row's owner readiness,
+ * An Admin session row's owner readiness,
  * one slot per [`ReadinessOwner`]; a slot is absent until that owner's
  * first change on the connection (an owner never changed is ready).
  */

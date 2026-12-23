@@ -253,7 +253,7 @@ fn question() -> impl Strategy<Value = DecisionQuestion> {
     prop_oneof![
         Just(DecisionQuestion {
             kind: DecisionQuestionType::Noul,
-            instructions: Some(json!("is this addressed to fox9")),
+            instructions: Some(json!("is this addressed to Vulpine")),
             criteria: None,
         }),
         prop::sample::subsequence(OPTIONS, 1..=OPTIONS.len()).prop_map(|options| {
@@ -273,7 +273,7 @@ fn question() -> impl Strategy<Value = DecisionQuestion> {
 
 fn request() -> impl Strategy<Value = DecisionRequest> {
     prop::collection::btree_map("q[0-9]", question(), 1..5).prop_map(|questions| DecisionRequest {
-        model: "fox9-router".into(),
+        model: "test-router".into(),
         state: json!({ "utterance": "turn the office light on" }),
         questions,
     })
@@ -401,7 +401,7 @@ fn reply(
         })
         .collect();
     parts.prop_map(|answers| DecisionAnswer {
-        model: "fox9-router".into(),
+        model: "test-router".into(),
         answers: answers.into_iter().collect(),
         usage: None,
     })

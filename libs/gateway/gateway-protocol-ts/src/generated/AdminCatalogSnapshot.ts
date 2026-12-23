@@ -5,7 +5,7 @@ import type { AdminCatalogPackage } from "./AdminCatalogPackage";
 import type { AdminDecimalU64 } from "./AdminDecimalU64";
 
 /**
- * /: the Catalog projection. Read-only: the gateway
+ * The Catalog projection. Read-only: the gateway
  * reads the index file at request time and keeps no state.
  */
 export type AdminCatalogSnapshot = { protocol_version: number,
@@ -23,11 +23,11 @@ index_path: string,
  */
 inputs_digest: string | null,
 /**
- * The `catalog/` namespace exists ('s move has happened).
+ * The `catalog/` namespace exists (the move to it has happened).
  */
 migrated: boolean, packages: Array<AdminCatalogPackage>, failures: Array<AdminCatalogFailure>,
 /**
- * (CAT-02): the bind-time Catalog check — its mode
+ * The bind-time Catalog check — its mode
  * and what the binds since the gateway started found. The packages a
  * bind found drifted or unindexed are `failures` with `by: "bind"`.
  * Absent from an older gateway.

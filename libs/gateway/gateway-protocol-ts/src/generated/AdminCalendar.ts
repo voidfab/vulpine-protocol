@@ -5,7 +5,8 @@ import type { AdminDecimalU64 } from "./AdminDecimalU64";
 /**
  * One write into the operator's focused element. Counts and
  * the verification only — the words never cross the socket back.
- * /: one calendar read through the grant holder.
+ *
+ * One calendar read through the grant holder.
  * Titles and times are the operator's own: this shape exists for the
  * owner-local Admin socket and the brain tool behind it, nothing else.
  */

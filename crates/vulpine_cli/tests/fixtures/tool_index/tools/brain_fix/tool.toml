@@ -1,0 +1,14 @@
+# The tool-index.v1 fixture: a native tool. It needs the gateway, so its only door is the gateway and
+# it is not invocable from any other door.
+schema = "vulpine.tool.v1"
+name = "brain_fix"
+version = "1.0.0"
+purpose = "Report the fixture gateway's health"
+latency_budget_ms = 800
+
+[handler]
+kind = "native"
+
+[actions.get]
+summary = "the health line"
+approval = "free"

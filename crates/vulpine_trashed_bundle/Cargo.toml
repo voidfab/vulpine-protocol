@@ -1,0 +1,20 @@
+[package]
+name = "vulpine-trashed-bundle"
+version = "0.1.0"
+description = "A Vulpine Gateway login item that finds its app in the Trash takes its registrations away and exits"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# Std only, so the gateway, the vulpine command and the reach helper can all link it and call `reap_if_trashed` first thing.
+
+[lib]
+name = "vulpine_trashed_bundle"
+path = "src/lib.rs"
+
+[dependencies]
+
+# The root Cargo.toml's [workspace.lints].
+[lints]
+workspace = true

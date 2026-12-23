@@ -215,7 +215,7 @@ async fn formal_r14_url_cap_wav_bounds_symlink_fifo_and_atomic_write_invariants(
     #[cfg(unix)]
     {
         use std::os::unix::fs::{symlink, PermissionsExt as _};
-        let tmp = std::env::temp_dir().join(format!("r14-stt-wire-{}", std::process::id()));
+        let tmp = std::env::temp_dir().join(format!("test-stt-wire-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&tmp);
         std::fs::create_dir_all(&tmp).unwrap();
 

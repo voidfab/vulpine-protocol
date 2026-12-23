@@ -209,6 +209,7 @@ import {
   MAX_UTTERANCE_TEXT_CHARS,
   QUEUE_STEER_MAX_BYTES,
   QUEUE_STEER_MAX_CHARS,
+  collectOwnBounded,
   isBoundedApprovalField,
   isU32,
   isUnitFinite,
@@ -550,6 +551,17 @@ export {
   type MicrophoneVadHintSample,
 } from './echoResidual';
 export {
+  hasLoneSurrogate,
+  hasUnsafeControlOrInvisible,
+  hasUnsafeMultilineControlOrInvisible,
+  isBoundedSingleLineWord,
+  isBoundedUtf8Word,
+  normalizeBoundedInlineText,
+  normalizeBoundedMultilineText,
+  stripUnsafeEscapesAndInvisibles,
+  type StripUnsafeOptions,
+} from '#textBoundary';
+export {
   appendVoiceDiagnostic,
   confirmModelSelection,
   initialModelSelection,
@@ -616,6 +628,8 @@ const CLOSE_NORMAL = 1000;
 const MAX_LIST_SESSIONS_PENDING = 16;
 const DEFAULT_HELLO_TIMEOUT_MS = 5000;
 const MAX_BACKGROUND_WORK_EVENT_IDS = 64;
+const MAX_INBOUND_HELLO_FEATURES = 256;
+const MAX_RESAMPLE_OUTPUT_SAMPLES = 4_000_000;
 
 const PRE_ADMISSION_EVENT_TYPES = new Set(['hello', 'capabilities_accepted', 'error', 'audio_reset', 'update_needed']);
 
@@ -722,7 +736,7 @@ export class StreamingAudioPlayer {
     wallNow?: () => number;
   } = {}) {
     this.wallNow = options.wallNow ?? (() => Date.now());
-    this.resumeTimeoutMs = clampFiniteOption(options.resumeTimeoutMs, 0, Number.MAX_SAFE_INTEGER, 1_000);
+    this.resumeTimeoutMs = clampFiniteOption(options.resumeTimeoutMs, 0, MAX_TIMER_DELAY_MS, 1_000);
     this.now = options.now ?? (() => globalThis.performance.now());
     this.scheduleAudible = options.scheduleAudible
       ?? ((callback, delayMs) => globalThis.setTimeout(callback, delayMs));
@@ -831,13 +845,14 @@ export class StreamingAudioPlayer {
     return this.ctx !== undefined && String(this.ctx.state) === 'interrupted';
   }
 
-  private tryFastContext(generation: number): AudioContext | undefined {
+  private tryFastContext(generation: number): { ctx: AudioContext; sync?: Promise<void> } | undefined {
     if (generation !== this.playbackGeneration) return undefined;
     this.retireClosedContextIfNeeded();
     if (this.hasBlockedContextSetup()) return undefined;
     const ctx = this.ctx ?? this.buildOutputContext();
     if (generation !== this.playbackGeneration || this.ctx !== ctx) return undefined;
-    return this.reconcileContextState(ctx) ? undefined : ctx;
+    const sync = this.reconcileContextState(ctx);
+    return sync ? { ctx, sync } : { ctx };
   }
 
   private async prepareSlowContext(generation: number): Promise<'ok' | 'retry' | 'aborted'> {
@@ -863,7 +878,12 @@ export class StreamingAudioPlayer {
 
   private async ensureContext(generation = this.playbackGeneration): Promise<AudioContext | undefined> {
     const fast = this.tryFastContext(generation);
-    if (fast) return fast;
+    if (fast) {
+      if (!fast.sync) return fast.ctx;
+      await fast.sync;
+      if (generation !== this.playbackGeneration) return undefined;
+      if (this.ctx === fast.ctx) return fast.ctx;
+    }
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const result = await this.ensureContextAttempt(generation);
       if (result !== 'retry') return result;
@@ -1232,6 +1252,7 @@ export class StreamingAudioPlayer {
   private scheduleBuffer(buffer: AudioBuffer, turnId: string, playbackId: string, lookaheadSeconds: number, bytes = 0) {
     const ctx = this.ctx;
     if (!ctx || !this.analyser) return;
+    if (!Number.isFinite(ctx.currentTime) || !Number.isFinite(buffer.duration) || buffer.duration <= 0) return;
     const { startAt, drained, priorEndAt } = this.chunkStart(ctx, lookaheadSeconds, turnId);
     const bufferAheadBefore = Math.max(0, this.nextPlaybackStartAt - ctx.currentTime);
     const candidateBufferAhead = Math.max(0, startAt + buffer.duration - ctx.currentTime);
@@ -1309,7 +1330,7 @@ export class StreamingAudioPlayer {
       while (this.segments.length > StreamingAudioPlayer.maxPlaybackSegments) this.segments.shift();
     }
     segment.chunks += 1;
-    segment.bytes += Math.max(0, Math.floor(bytes));
+    segment.bytes += Number.isFinite(bytes) && bytes > 0 ? Math.floor(bytes) : 0;
     segment.pending += 1;
     segment.end_ms = null;
     this.segmentForSource.set(source, segment);
@@ -1347,6 +1368,7 @@ export class StreamingAudioPlayer {
   stop() {
     this.playbackGeneration += 1;
     flushWaitCancels(this.retireWaitCancels);
+    flushWaitCancels(this.resumeWaiters);
     this.notifyPlaybackCapacity();
     this.enqueueTail = Promise.resolve();
     this.pendingWavDecodes.clear();
@@ -1447,7 +1469,10 @@ export class StreamingAudioPlayer {
 
   private scheduleAudibleArm(arm: AudibleArm) {
     if (!this.ctx) return;
-    const delayMs = Math.max(0, Math.round((arm.startAt - this.ctx.currentTime) * 1000));
+    const rawDelayMs = (arm.startAt - this.ctx.currentTime) * 1000;
+    const delayMs = Number.isFinite(rawDelayMs)
+      ? Math.min(MAX_TIMER_DELAY_MS, Math.max(0, Math.round(rawDelayMs)))
+      : 0;
     const handle = this.scheduleAudible(() => this.fireAudibleArm(arm), delayMs);
     if (this.audibleArm === arm) arm.handle = handle;
   }
@@ -1621,6 +1646,9 @@ export class StreamingAudioPlayer {
     bytes = 0,
   ) {
     if (!this.hasLiveOutput(generation)) return undefined;
+    if (!Number.isFinite(buffer.duration) || buffer.duration <= 0 || !Number.isFinite(this.ctx!.currentTime)) {
+      return undefined;
+    }
     if (lookaheadSeconds + buffer.duration > this.maxBufferedPlaybackSeconds) {
       return this.scheduleBuffer(buffer, turnId, playbackId, lookaheadSeconds, bytes);
     }
@@ -1660,8 +1688,9 @@ export class StreamingAudioPlayer {
 
   getLevel() {
     if (!this.analyser || !this.playing || this.pausedFor) return 0;
-    const data = new Uint8Array(this.analyser.fftSize);
-    if (data.length === 0) return 0;
+    const fftSize = this.analyser.fftSize;
+    if (!Number.isSafeInteger(fftSize) || fftSize <= 0) return 0;
+    const data = new Uint8Array(fftSize);
     this.analyser.getByteTimeDomainData(data);
     let sum = 0;
     for (const v of data) {
@@ -1674,13 +1703,19 @@ export class StreamingAudioPlayer {
   getMouth(): MouthReading {
     const analyser = this.mouthAnalyser;
     if (!analyser || !this.ctx) return CLOSED_MOUTH;
-    const frame = new Float32Array(analyser.fftSize);
-    const spectrum = new Float32Array(analyser.frequencyBinCount);
+    const fftSize = analyser.fftSize;
+    const binCount = analyser.frequencyBinCount;
+    if (!Number.isSafeInteger(fftSize) || fftSize <= 0 || !Number.isSafeInteger(binCount) || binCount <= 0) {
+      return CLOSED_MOUTH;
+    }
+    const frame = new Float32Array(fftSize);
+    const spectrum = new Float32Array(binCount);
     if (this.playing && !this.pausedFor) {
       analyser.getFloatTimeDomainData(frame);
       analyser.getFloatFrequencyData(spectrum);
       for (let i = 0; i < spectrum.length; i += 1) {
-        spectrum[i] = Number.isFinite(spectrum[i]) ? Math.pow(10, spectrum[i] / 20) : 0;
+        const linear = Number.isFinite(spectrum[i]) ? Math.pow(10, spectrum[i] / 20) : 0;
+        spectrum[i] = Number.isFinite(linear) ? linear : 0;
       }
     }
     const out = estimateMouth(frame, spectrum, this.ctx.sampleRate, this.mouthState);
@@ -1688,30 +1723,38 @@ export class StreamingAudioPlayer {
     return out.reading;
   }
 
-  getPitch(now = performance.now()): number | null {
+  private readActiveMouthFrame(): Float32Array | null {
     const analyser = this.mouthAnalyser;
-    if (!analyser || !this.ctx || !this.playing || this.pausedFor) {
+    if (!analyser || !this.ctx || !this.playing || this.pausedFor) return null;
+    const fftSize = analyser.fftSize;
+    if (!Number.isSafeInteger(fftSize) || fftSize <= 0) return null;
+    const frame = new Float32Array(fftSize);
+    analyser.getFloatTimeDomainData(frame);
+    return frame;
+  }
+
+  getPitch(now = performance.now()): number | null {
+    if (!this.mouthAnalyser || !this.ctx || !this.playing || this.pausedFor) {
       this.pitchReading = { at: -Infinity, hz: null };
       return null;
     }
     const safeNow = Number.isFinite(now) ? now : performance.now();
     if (safeNow - this.pitchReading.at < PITCH_HOP_MS) return this.pitchReading.hz;
-    const frame = new Float32Array(analyser.fftSize);
-    analyser.getFloatTimeDomainData(frame);
+    const frame = this.readActiveMouthFrame();
+    if (!frame) return null;
     this.pitchReading = { at: safeNow, hz: estimatePitch(frame, this.ctx.sampleRate) };
     return this.pitchReading.hz;
   }
 
   getBands(now = performance.now()): number[] | null {
-    const analyser = this.mouthAnalyser;
-    if (!analyser || !this.ctx || !this.playing || this.pausedFor) {
+    if (!this.mouthAnalyser || !this.ctx || !this.playing || this.pausedFor) {
       this.bandsReading = { at: -Infinity, bands: null };
       return null;
     }
     const safeNow = Number.isFinite(now) ? now : performance.now();
     if (safeNow - this.bandsReading.at < BANDS_HOP_MS) return this.bandsReading.bands;
-    const frame = new Float32Array(analyser.fftSize);
-    analyser.getFloatTimeDomainData(frame);
+    const frame = this.readActiveMouthFrame();
+    if (!frame) return null;
     const bands = estimateBands(frame, this.ctx.sampleRate);
     this.bandsReading = { at: safeNow, bands: bands ? Array.from(bands) : null };
     return this.bandsReading.bands;
@@ -1822,7 +1865,10 @@ export class StreamingAudioPlayer {
   }
 
   private recordPlayback(buffer: AudioBuffer | null, startAt: number, turnId: string, playbackId: string) {
-    if (!buffer) return;
+    if (!buffer || buffer.length <= 0 || !Number.isFinite(startAt)) return;
+    if (!Number.isFinite(buffer.duration) || buffer.duration <= 0 || !Number.isFinite(buffer.sampleRate) || buffer.sampleRate <= 0) {
+      return;
+    }
     const chunkIndex = Number(playbackId);
     const previous = this.playbackMediaCursor.get(turnId);
     const continues = previous !== undefined && Number.isFinite(chunkIndex) && chunkIndex > previous.lastIndex;
@@ -1913,9 +1959,22 @@ export class StreamingAudioPlayer {
 
   private resampleForOutput(buffer: AudioBuffer) {
     if (!this.ctx || buffer.sampleRate === this.ctx.sampleRate) return buffer;
-    const outputLength = Math.max(1, Math.round(buffer.length * this.ctx.sampleRate / buffer.sampleRate));
-    const output = this.ctx.createBuffer(1, outputLength, this.ctx.sampleRate);
+    if (
+      buffer.length <= 0
+      || !Number.isFinite(buffer.sampleRate)
+      || buffer.sampleRate <= 0
+      || !Number.isFinite(this.ctx.sampleRate)
+      || this.ctx.sampleRate <= 0
+    ) {
+      return buffer;
+    }
     const source = buffer.getChannelData(0);
+    if (source.length === 0) return buffer;
+    const rawOutputLength = Math.round((buffer.length * this.ctx.sampleRate) / buffer.sampleRate);
+    if (!Number.isFinite(rawOutputLength) || rawOutputLength <= 0 || rawOutputLength > MAX_RESAMPLE_OUTPUT_SAMPLES) {
+      return buffer;
+    }
+    const output = this.ctx.createBuffer(1, rawOutputLength, this.ctx.sampleRate);
     const destination = output.getChannelData(0);
     const sourcePerOutput = buffer.sampleRate / this.ctx.sampleRate;
     for (let index = 0; index < destination.length; index += 1) {
@@ -1923,7 +1982,9 @@ export class StreamingAudioPlayer {
       const left = Math.min(source.length - 1, Math.floor(sourceAt));
       const right = Math.min(source.length - 1, left + 1);
       const fraction = sourceAt - left;
-      destination[index] = source[left] * (1 - fraction) + source[right] * fraction;
+      const leftSample = Number.isFinite(source[left]) ? source[left] : 0;
+      const rightSample = Number.isFinite(source[right]) ? source[right] : 0;
+      destination[index] = leftSample * (1 - fraction) + rightSample * fraction;
     }
     return output;
   }
@@ -1992,11 +2053,16 @@ function retainedGatewayMessageBytes(event: MessageEvent): number {
   return 0;
 }
 
-function closeRaceSocket(ws: WebSocket, code: number, reason: string) {
+function detachGatewaySocket(ws: WebSocket | undefined) {
+  if (!ws) return;
   ws.onopen = null;
   ws.onmessage = null;
   ws.onerror = null;
   ws.onclose = null;
+}
+
+function closeRaceSocket(ws: WebSocket, code: number, reason: string) {
+  detachGatewaySocket(ws);
   try {
     ws.close(code, reason);
   } catch {
@@ -2942,6 +3008,7 @@ export class VoiceGatewayClient {
     this.rejectPendingProfileSelection();
     this.resetSessionState();
     this.disarmHelloTimeout();
+    detachGatewaySocket(ws);
     try {
       ws?.close();
     } catch {
@@ -2987,10 +3054,13 @@ export class VoiceGatewayClient {
   }
 
   private receiptMatchesAudio(event: Extract<ServerEvent, { type: 'capabilities_accepted' }>): boolean {
-    if (event.input_channels !== 1) return false;
-    if (this.textOnly) return event.binary_audio === false;
-    if (event.binary_audio === false) return this.offerAllowsNoBinaryAudio(event.input_sample_rate_hz);
-    return event.binary_audio === true && this.offerAllowsBinarySampleRate(event.input_sample_rate_hz);
+    const inputChannels = ownProp(event, 'input_channels');
+    const binaryAudio = ownProp(event, 'binary_audio');
+    const sampleRateHz = ownProp(event, 'input_sample_rate_hz');
+    if (inputChannels !== 1) return false;
+    if (this.textOnly) return binaryAudio === false;
+    if (binaryAudio === false) return this.offerAllowsNoBinaryAudio(sampleRateHz);
+    return binaryAudio === true && typeof sampleRateHz === 'number' && this.offerAllowsBinarySampleRate(sampleRateHz);
   }
 
   hasAcceptedFeature(feature: string): boolean {
@@ -3905,6 +3975,7 @@ export class VoiceGatewayClient {
     this.ws = undefined;
     this.clearTransportTimersAndPending();
     this.trace('gateway_connection_retired', { code: closeCode, reason });
+    detachGatewaySocket(ws);
     try {
       ws.close(closeCode, reason);
     } catch {
@@ -4234,13 +4305,11 @@ export class VoiceGatewayClient {
   private handleModelsAvailableEvent(event: Extract<ServerEvent, { type: 'models_available' }>): Promise<void> {
     const current = normalizeBoundedInlineText(ownProp(event, 'current'), MAX_MODEL_CHARS, MAX_MODEL_BYTES);
     this.noteAvailableModel(current);
-    const rawModels = ownProp(event, 'models');
-    const models = Array.isArray(rawModels)
-      ? rawModels.slice(0, MAX_INBOUND_MODELS).flatMap((item) => {
-        const clean = normalizeBoundedInlineText(item, MAX_MODEL_CHARS, MAX_MODEL_BYTES);
-        return clean ? [clean] : [];
-      })
-      : [];
+    const models = collectOwnBounded(
+      ownProp(event, 'models'),
+      MAX_INBOUND_MODELS,
+      (item) => normalizeBoundedInlineText(item, MAX_MODEL_CHARS, MAX_MODEL_BYTES),
+    );
     return this.emitAndWait({ type: 'models_available', models, current });
   }
 
@@ -4297,8 +4366,8 @@ export class VoiceGatewayClient {
     if (
       this.handshakeStage !== 'awaiting_gateway_hello'
       || this.protocolVersion !== PROTOCOL_VERSION
-      || event.protocol_version !== this.protocolVersion
-      || event.binary_audio !== true
+      || ownProp(event, 'protocol_version') !== this.protocolVersion
+      || ownProp(event, 'binary_audio') !== true
     ) {
       this.retireGatewayConnection(ws, generation, CLOSE_PROTOCOL_ERROR, 'incompatible gateway hello');
       await this.emitAndWait({ type: 'error', message: 'protocol_handshake_failed: incompatible gateway hello' });
@@ -4316,7 +4385,7 @@ export class VoiceGatewayClient {
     }
     this.loadedOwner = loaded;
     this.gatewayFeatures = new Set(
-      Array.isArray(event.features) ? event.features.filter((name): name is string => typeof name === 'string') : [],
+      collectOwnBounded(ownProp(event, 'features'), MAX_INBOUND_HELLO_FEATURES, (name) => (typeof name === 'string' ? name : null)),
     );
     this.unofferedTraced = new Set();
     this.handshakeStage = 'awaiting_capabilities';
@@ -4381,7 +4450,7 @@ export class VoiceGatewayClient {
     this.startSessionPending = true;
     this.handshakeStage = 'accepted';
     this.acceptedFeatures = new Set(
-      Array.isArray(event.features) ? event.features.filter((name): name is string => typeof name === 'string') : [],
+      collectOwnBounded(ownProp(event, 'features'), MAX_INBOUND_HELLO_FEATURES, (name) => (typeof name === 'string' ? name : null)),
     );
     this.armLiveness(ws, generation);
   }
@@ -4409,7 +4478,7 @@ export class VoiceGatewayClient {
       await this.emitAndWait({ type: 'error', message: 'protocol_handshake_failed: incompatible capability receipt' });
       return;
     }
-    const owner = this.validateAcceptedOwner(event.owner);
+    const owner = this.validateAcceptedOwner(ownProp(event, 'owner'));
     if (!owner) {
       this.holdOwnerAdmission(ws, generation, 'owner_receipt_invalid');
       return;
@@ -4829,9 +4898,11 @@ export class VoiceGatewayClient {
       case 'render': return this.handleRenderEvent(event);
       case 'reading_progress': return this.handleReadingProgressEvent(event);
       case 'tool_receipt': return this.handleToolReceiptEvent(event);
-      case 'frontend_tools_negotiated':
-        this.trace('frontend_tools_negotiated', { tools: event.tools });
+      case 'frontend_tools_negotiated': {
+        const tools = collectOwnBounded(ownProp(event, 'tools'), MAX_INBOUND_HELLO_FEATURES, (t) => (typeof t === 'string' ? t : null));
+        this.trace('frontend_tools_negotiated', { tools });
         return Promise.resolve();
+      }
       case 'frontend_tool_call': {
         const name = ownProp(event, 'name');
         if (!isBoundedUtf8Word(name, MAX_TOOL_NAME_CHARS, MAX_TOOL_NAME_BYTES) || /\s/.test(name)) return Promise.resolve();
@@ -4907,18 +4978,18 @@ export class VoiceGatewayClient {
       return;
     }
     const fingerprint = Object.freeze({
-      core: JSON.stringify([event.work_id, event.continuity_id, event.state, event.generation, event.settled_at_ms]),
-      payload: event.payload_retained ? JSON.stringify([event.result, event.failure]) : null,
+      core: JSON.stringify([settlement.workId, settlement.continuityId, settlement.state, settlement.generation, settlement.settledAtMs]),
+      payload: settlement.payloadRetained ? JSON.stringify([settlement.result ?? null, settlement.failure ?? null]) : null,
     });
     const events = this.backgroundWorkEvents ??= new Map<string, Readonly<{ core: string; payload: string | null }>>();
-    const previous = events.get(event.event_id);
+    const previous = events.get(settlement.eventId);
     if (previous !== undefined) {
-      await this.handleDuplicateBackgroundWork(ws, generation, event.event_id, previous, fingerprint);
+      await this.handleDuplicateBackgroundWork(ws, generation, settlement.eventId, previous, fingerprint);
       return;
     }
-    this.recordBackgroundWorkFingerprint(events, event.event_id, fingerprint);
+    this.recordBackgroundWorkFingerprint(events, settlement.eventId, fingerprint);
     await this.emitAndWait(settlement);
-    if (this.isCurrentConnection(ws, generation)) this.sendBackgroundWorkAck(ws, event.event_id);
+    if (this.isCurrentConnection(ws, generation)) this.sendBackgroundWorkAck(ws, settlement.eventId);
   }
 
   private async handleHerdrEvent(
@@ -4991,15 +5062,20 @@ export class VoiceGatewayClient {
 
   private async handleAvatarActionEvent(event: Extract<ServerEvent, { type: 'avatar_action' }>) {
     const declared = { actions: this.avatarActions, vocabulary: this.avatarVocabulary };
-    const receipt = avatarReceipt(event.action, declared);
-    this.trace('avatar_action_received', { action: event.action, receipt: { ...receipt } });
-    const wire = avatarReceiptControl(event.action_id, receipt, declared);
+    const rawAction = ownProp(event, 'action');
+    const rawActionId = ownProp(event, 'action_id');
+    const receipt = avatarReceipt(rawAction, declared);
+    this.trace('avatar_action_received', {
+      action: isPlainObject(rawAction) ? plainObjectEntries(rawAction) : null,
+      receipt: { ...receipt },
+    });
+    const wire = avatarReceiptControl(rawActionId, receipt, declared);
     if (wire && wire.type === 'avatar_receipt' && wire.outcome === 'drawn' && !this.avatarRigPresent) {
       this.trySendControl({ ...wire, outcome: 'refused', reason: 'no_rig' });
     } else if (wire) {
       this.trySendControl(wire);
     }
-    const appliedAction = receipt.outcome === 'applied' ? plainObjectEntries(event.action) : null;
+    const appliedAction = receipt.outcome === 'applied' ? plainObjectEntries(rawAction) : null;
     if (appliedAction) {
       await this.emitAndWait({ type: 'avatar_action', action: appliedAction, receipt });
     }
@@ -5008,7 +5084,8 @@ export class VoiceGatewayClient {
   private async handleRenderEvent(event: Extract<ServerEvent, { type: 'render' }>) {
     const render = parseRenderFrame(event);
     if (!render) {
-      this.trace('render_invalid', { kind: typeof event.kind === 'string' ? event.kind.slice(0, 40) : null });
+      const rawKind = ownProp(event, 'kind');
+      this.trace('render_invalid', { kind: typeof rawKind === 'string' ? rawKind.slice(0, 40) : null });
       const dropped = malformedRenderReceipt(event);
       if (dropped) this.trySendControl(dropped);
       return;
@@ -5291,6 +5368,7 @@ export class VoiceGatewayClient {
         /* REASON: predecessor socket is already retired */
       }
     }
+    detachGatewaySocket(ws);
     try {
       ws?.close(CLOSE_NORMAL, 'session restart');
     } catch {

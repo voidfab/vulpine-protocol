@@ -1,5 +1,4 @@
-//! (and "an Admin self-lookup that lists supported but disabled features"): the
-//! setup census. One row per connector, grant and integration vulpine ships (the grant holder and the calendar, file
+//! The setup census: what is supported, and what of it is off. One row per connector, grant and integration vulpine ships (the grant holder and the calendar, file
 //! access, Home Assistant, the cameras, the room speakers, the fleet and its links, the notify topic, the puck, the
 //! decision model, the provider feeds, tool search, ...) with its state (`ok`, `not_set_up`, `degraded` or `off`) and,
 //! for every row that is not `ok`, the ONE next step; and every config switch that ships and is off, with what turning
@@ -32,7 +31,7 @@ pub const SETUP_CENSUS_DESCRIPTION_MAX: usize = 400;
 /// `state`'s closed words: `ok` (set up and healthy), `not_set_up` (on, but never seen or missing its setup),
 /// `degraded` (set up, and a Health row says it is not healthy) and `off` (its config switch is off).
 pub const SETUP_STATES: [&str; 4] = ["ok", "not_set_up", "degraded", "off"];
-/// (connector.v1): the most connectors one census carries.
+/// The most connectors one census carries.
 pub const SETUP_CONNECTIONS_MAX: usize = 32;
 /// The most tools one connector unlocks.
 pub const SETUP_CONNECTION_TOOLS_MAX: usize = 8;
@@ -101,7 +100,7 @@ pub struct AdminDisabledSwitch {
     pub summary: Option<String>,
 }
 
-/// (docs/contracts/connector.v1.md): one connector, a third-party account linked on the gateway's
+/// See docs/contracts/connector.v1.md: one connector, a third-party account linked on the gateway's
 /// host (WhatsApp, Gmail, the Dot). It joins the census row with the same `id`, which carries its state, why and
 /// next step; this adds what connecting it unlocks, the one action, and the "Show me how" steps read from the README
 /// that walks it. The Admin's Setup section and the Glyph's welcome window draw one row per connection, so a
@@ -123,7 +122,7 @@ pub struct AdminSetupConnection {
     /// The README's steps, in order (they may name a command or a path; the Admin socket hides paths word by word).
     pub steps: Vec<String>,
     /// What it does once connected and what its adapter last said, as labeled facts
-    /// (`Cadence`, `Reads aloud`, `Sources`, `Last fetched`); absent from a gateway before.
+    /// (`Cadence`, `Reads aloud`, `Sources`, `Last fetched`); absent from an older gateway.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     #[ts(as = "Option<Vec<AdminSetupConnectionFact>>", optional)]
     pub facts: Vec<AdminSetupConnectionFact>,
@@ -324,7 +323,7 @@ mod tests {
                 tools: vec!["pi_home".to_string()],
                 action: "Connect Home Assistant".to_string(),
                 guide: "runtime/home/README.md".to_string(),
-                steps: vec!["Run `homectl doctor` on the mini.".to_string()],
+                steps: vec!["Run `homectl doctor` on the gateway host.".to_string()],
                 facts: vec![AdminSetupConnectionFact {
                     label: "Cadence".to_string(),
                     says: "Every 30 minutes.".to_string(),
@@ -360,7 +359,7 @@ mod tests {
         let wire = serde_json::to_string(&none.connections[0]).unwrap();
         assert!(
             !wire.contains("facts"),
-            "no facts: the field is left out, as before DB4"
+            "no facts: the field is left out, as before"
         );
     }
 

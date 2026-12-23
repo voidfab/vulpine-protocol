@@ -1,4 +1,4 @@
-//! (docs/contracts/page.v1.md): the body of `page.v1`, a web page the gateway names from its own
+//! See docs/contracts/page.v1.md: the body of `page.v1`, a web page the gateway names from its own
 //! registry (`[panels.pages]`), its bounds and the card a frontend that cannot host a web page is sent.
 //!
 //! The brain never sends a URL: it names a page (`pi_show_page {name}`) or the operator says one of its aliases (the

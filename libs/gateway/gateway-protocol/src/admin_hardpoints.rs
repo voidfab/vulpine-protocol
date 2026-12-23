@@ -1,4 +1,4 @@
-//! (docs/contracts/hardpoint.v1.md): the Hardpoints card. One row per open hardpoint
+//! See docs/contracts/hardpoint.v1.md: the Hardpoints card. One row per open hardpoint
 //! slot (`stt` and `tts` in hardpoint.v1.0): the slot's contract and version, its built-in, its turn-budget leg, the
 //! implementations the runtime root's Catalog offers for it (each admitted or refused with a closed reason), and the
 //! slot's last bind: desired, effective, provenance, state, the qualification receipt (outcome and measured ms) and

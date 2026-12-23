@@ -1,0 +1,8 @@
+schema = "vulpine.tool.v1"
+name = "manifest_shape"
+version = "1.0.0"
+[handler]
+kind = "pi_extension"
+[actions.get]
+summary = "x"
+approval = "free"

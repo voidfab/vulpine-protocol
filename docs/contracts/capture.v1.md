@@ -1,10 +1,8 @@
 # capture.v1 — a capture: annotated keyframes, marks, narration and OCR, from a frontend to the brain
 
-- Status: **landed on protocol 5, additive**. Decided in
-.
+- Status: **landed on protocol 5, additive**.
 - Scope: show Vulpine, don't describe. A button on the conversation window lets the operator screenshot, annotate
-  and record. The brain receives Scrawl's shape (MIT, Copyright 2026 Kit Langton; credited in
-): the annotated keyframes as images, the marks, the narration transcript, and each
+  and record. The brain receives Scrawl's shape (MIT, Copyright 2026 Kit Langton): the annotated keyframes as images, the marks, the narration transcript, and each
   keyframe's OCR text, so the exact identifiers on the screen arrive as text too.
 - Never a local vision model for screens. The frames go to the remote brain's provider.
 
@@ -69,7 +67,7 @@ A transcript line: `t_ms` and `text` (1..=2,000 characters). A still has none un
 A recording adds three optional fields: `transcriber` (`{engine, skipped}`: `gateway`, `apple_speech_analyzer` or
 `none`, plus one line per engine tried before it, at most 8), `video` (the raw movie's path; private, never sent) and
 `stopped_by` (`button`, `shortcut`, `cap`, `stdin`, `signal`). A recorder that knows only the frame leaves
-`target.mode` out. The recorder (a gateway crate) writes each picked keyframe (at most 8) as a
+`target.mode` out. The recorder writes each picked keyframe (at most 8) as a
 JPEG of its marked frame, at the first quality that fits 3,750,000 bytes, while the images together fit 9 MiB. A
 bundle without `send/` copies is sent as words only. The recorder runs `check_capture_manifest` before writing.
 
@@ -130,21 +128,20 @@ ONE call from the frontend to the gateway: the typed turn `text_utterance` with 
   `vulpine-glyphctl capture send <id>`.
 - Vulpine.app (the Mac apps) reads `<store>/<id>/capture.json` and the `send/` files (the id must match the id rule, the
   folder must be inside the store and owned by the user), builds the attachment, and sends the one `text_utterance`.
-- The recorder (a gateway crate) writes the same bundle with more keyframes, `duration_ms` and a transcript.
+- The recorder writes the same bundle with more keyframes, `duration_ms` and a transcript.
   The header's **Record** button (a frontend) calls `capture_record::record` on a
   window the operator clicks, shows **Stop** while it records, and pauses Vulpine.app's microphone for the narration.
   Then it sends the bundle as a still's Send does. `vulpine-glyphctl capture --record` runs the recorder from a shell
   and prints the bundle's id.
 
 Screen Recording is a REQUIRED grant for the app that captures. The conversation window runs inside Vulpine.app's
-bundle, so its welcome window (a gateway crate) lists Screen Recording as required while the
+bundle, so its welcome window lists Screen Recording as required while the
 Capture button is on. Recording also needs the Microphone grant.
 
 ## Clip transcription
 
 A recording's narration goes first to Vulpine's own speech-to-text: the gateway's door verb `transcribe_clip`
-(`vulpine_protocol::CLIP_TRANSCRIBE_TOOL`), an `invoke_tool` the gateway answers itself
-(the gateway). It is never a brain tool, has no runner, and speaks nothing.
+(`vulpine_protocol::CLIP_TRANSCRIBE_TOOL`), an `invoke_tool` the gateway answers itself. It is never a brain tool, has no runner, and speaks nothing.
 
 - The way there: the recorder runs `vulpine-glyphctl capture transcribe --wav <raw/audio.wav>`, which reads the WAV
   (bounded first), and Vulpine.app sends it on its own session as `{"wav_base64": "<the WAV in standard base64>"}`.

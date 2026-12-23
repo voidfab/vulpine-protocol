@@ -1,0 +1,216 @@
+{
+  "$comment": "Shared cross-surface parity fixture for C0/DEL/C1 controls, bidi overrides/isolates/marks, soft-hyphen, zero-width and invisible formatters, lone surrogates, and multi-pass ANSI/OSC/DCS/SOS/PM/APC/screen-title escape stripping. ASCII only: every non-ASCII or control code point is a JSON escape.",
+  "schema": "text-boundary-parity.v1",
+  "unsafe_detection": {
+    "must_reject": [
+      { "id": "c0_nul", "input": "a\u0000b", "category": "c0" },
+      { "id": "c0_bel", "input": "a\u0007b", "category": "c0" },
+      { "id": "c0_tab", "input": "a\tb", "category": "c0" },
+      { "id": "c0_lf", "input": "a\nb", "category": "c0" },
+      { "id": "c0_cr", "input": "a\rb", "category": "c0" },
+      { "id": "c0_esc", "input": "a\u001bb", "category": "c0" },
+      { "id": "c0_us", "input": "a\u001fb", "category": "c0" },
+      { "id": "del_7f", "input": "a\u007fb", "category": "del" },
+      { "id": "c1_pad", "input": "a\u0080b", "category": "c1" },
+      { "id": "c1_nel", "input": "a\u0085b", "category": "c1" },
+      { "id": "c1_dcs", "input": "a\u0090b", "category": "c1" },
+      { "id": "c1_csi", "input": "a\u009bb", "category": "c1" },
+      { "id": "c1_apc", "input": "a\u009fb", "category": "c1" },
+      { "id": "soft_hyphen", "input": "a\u00adb", "category": "invisible" },
+      { "id": "cgj_034f", "input": "a\u034fb", "category": "invisible" },
+      { "id": "alm_061c", "input": "a\u061cb", "category": "bidi" },
+      { "id": "mvs_180e", "input": "a\u180eb", "category": "invisible" },
+      { "id": "zwsp_200b", "input": "a\u200bb", "category": "zero_width" },
+      { "id": "zwnj_200c", "input": "a\u200cb", "category": "zero_width" },
+      { "id": "zwj_200d", "input": "a\u200db", "category": "zero_width" },
+      { "id": "lrm_200e", "input": "a\u200eb", "category": "bidi" },
+      { "id": "rlm_200f", "input": "a\u200fb", "category": "bidi" },
+      { "id": "lsep_2028", "input": "a\u2028b", "category": "separator" },
+      { "id": "psep_2029", "input": "a\u2029b", "category": "separator" },
+      { "id": "bidi_lre_202a", "input": "a\u202ab", "category": "bidi" },
+      { "id": "bidi_rle_202b", "input": "a\u202bb", "category": "bidi" },
+      { "id": "bidi_pdf_202c", "input": "a\u202cb", "category": "bidi" },
+      { "id": "bidi_lro_202d", "input": "a\u202db", "category": "bidi" },
+      { "id": "bidi_rlo_202e", "input": "a\u202eb", "category": "bidi" },
+      { "id": "word_joiner_2060", "input": "a\u2060b", "category": "zero_width" },
+      { "id": "invis_fn_2061", "input": "a\u2061b", "category": "invisible" },
+      { "id": "bidi_lri_2066", "input": "a\u2066b", "category": "bidi" },
+      { "id": "bidi_rli_2067", "input": "a\u2067b", "category": "bidi" },
+      { "id": "bidi_fsi_2068", "input": "a\u2068b", "category": "bidi" },
+      { "id": "bidi_pdi_2069", "input": "a\u2069b", "category": "bidi" },
+      { "id": "bom_feff", "input": "\ufeffhello", "category": "zero_width" },
+      { "id": "interlinear_fff9", "input": "a\ufff9b", "category": "invisible" },
+      { "id": "tag_e0001", "input": "a\udb40\udc01b", "category": "invisible" },
+      { "id": "tag_e007f", "input": "a\udb40\udc7fb", "category": "invisible" }
+    ],
+    "must_allow": [
+      { "id": "ascii", "input": "plain ascii 0123" },
+      { "id": "latin_accent", "input": "caf\u00e9 na\u00efve" },
+      { "id": "em_dash", "input": "a \u2014 b" },
+      { "id": "cjk", "input": "\u65e5\u672c\u8a9e" },
+      { "id": "emoji_pair", "input": "fox \ud83e\udd8a" },
+      { "id": "nbsp_00a0", "input": "non\u00a0breaking" },
+      { "id": "hair_space_200a", "input": "hair\u200aspace" },
+      { "id": "narrow_nbsp_202f", "input": "narrow\u202fnbsp" },
+      { "id": "ideographic_space_3000", "input": "wide\u3000space" },
+      { "id": "bom_neighbor_fefe", "input": "neighbor\ufefe" }
+    ]
+  },
+  "multiline_detection": {
+    "must_allow": [
+      "line 1\nline 2",
+      "col1\tcol2",
+      "win\r\nline"
+    ],
+    "must_reject": [
+      "nul\u0000here",
+      "esc\u001b[31mred",
+      "c1\u0085nel",
+      "soft\u00adhyphen",
+      "zwsp\u200bhere",
+      "zwnj\u200chere",
+      "zwj\u200dhere",
+      "wj\u2060here",
+      "bom\ufeffhere",
+      "rlo\u202ehere",
+      "lri\u2066here\u2069",
+      "lsep\u2028here",
+      "psep\u2029here"
+    ]
+  },
+  "strip_cases": [
+    {
+      "id": "csi_sgr_basic",
+      "input": "\u001b[31;1mAlert\u001b[0m",
+      "strip": "Alert",
+      "space": "Alert",
+      "preserve_whitespace": "Alert"
+    },
+    {
+      "id": "csi_unterminated_tail",
+      "input": "ok\u001b[38;5;196",
+      "strip": "ok",
+      "space": "ok",
+      "preserve_whitespace": "ok"
+    },
+    {
+      "id": "c1_csi_sgr",
+      "input": "\u009b31mred\u009b0m",
+      "strip": "red",
+      "space": "red",
+      "preserve_whitespace": "red"
+    },
+    {
+      "id": "osc_bel_title",
+      "input": "\u001b]0;Window Title\u0007Visible",
+      "strip": "Visible",
+      "space": "Visible",
+      "preserve_whitespace": "Visible"
+    },
+    {
+      "id": "osc8_hyperlink_st",
+      "input": "\u001b]8;;https://evil.invalid\u001b\\Link\u001b]8;;\u001b\\",
+      "strip": "Link",
+      "space": "Link",
+      "preserve_whitespace": "Link"
+    },
+    {
+      "id": "c1_osc_c1_st",
+      "input": "\u009d0;SMUGGLED\u001b[31m\u009cVisible",
+      "strip": "Visible",
+      "space": "Visible",
+      "preserve_whitespace": "Visible"
+    },
+    {
+      "id": "dcs_nested_csi",
+      "input": "\u001bP1$r\u001b[31mpayload\u001b\\Ready",
+      "strip": "Ready",
+      "space": "Ready",
+      "preserve_whitespace": "Ready"
+    },
+    {
+      "id": "dcs_nested_osc_and_csi",
+      "input": "\u001bP1$r\u001b[3\u001b]0;spoof\u00071mpayload\u001b\\Visible",
+      "strip": "Visible",
+      "space": "Visible",
+      "preserve_whitespace": "Visible"
+    },
+    {
+      "id": "sos_pm_apc_screen_title",
+      "input": "\u001bXsos\u001b\\\u001b^pm\u001b\\\u001b_apc\u001b\\\u001bkscreen\u001b\\Clean",
+      "strip": "Clean",
+      "space": "Clean",
+      "preserve_whitespace": "Clean"
+    },
+    {
+      "id": "c1_dcs_sos_pm_apc",
+      "input": "\u0090dcs\u009c\u0098sos\u009c\u009epm\u009c\u009fapc\u009cDone",
+      "strip": "Done",
+      "space": "Done",
+      "preserve_whitespace": "Done"
+    },
+    {
+      "id": "nested_osc_in_osc",
+      "input": "\u001b]0;outer\u001b]0;SMUGGLED\u0007tail\u0007OK",
+      "strip": "OK",
+      "space": "OK",
+      "preserve_whitespace": "OK"
+    },
+    {
+      "id": "osc_in_csi",
+      "input": "\u001b[3\u001b]0;SMUGGLED\u00071mOK",
+      "strip": "OK",
+      "space": "OK",
+      "preserve_whitespace": "OK"
+    },
+    {
+      "id": "non_intro_esc_in_osc",
+      "input": "\u001b]0;spoof\u001b(0_title\u0007ok",
+      "strip": "ok",
+      "space": "ok",
+      "preserve_whitespace": "ok"
+    },
+    {
+      "id": "esc_m_in_osc_st",
+      "input": "\u001b]2;spoof\u001bM_title\u001b\\ok",
+      "strip": "ok",
+      "space": "ok",
+      "preserve_whitespace": "ok"
+    },
+    {
+      "id": "invisible_split_escapes",
+      "input": "\u001b\u200b]0;SMUGGLED\u0007\u001b\ufeffkSMUGGLED\u001b\\\u001b\u200dPSMUGGLED\u001b\\\u001b\u2060[31m\u001b\u00ad]0;SMUGGLED\u0007Safe",
+      "strip": "Safe",
+      "space": "Safe",
+      "preserve_whitespace": "Safe"
+    },
+    {
+      "id": "nul_split_csi",
+      "input": "\u001b\u0000[31mClean",
+      "strip": "Clean",
+      "space": "Clean",
+      "preserve_whitespace": "Clean"
+    },
+    {
+      "id": "unterminated_nested_osc_dcs",
+      "input": "\u001b]0;outer\u001bP1$rinner",
+      "strip": "",
+      "space": "",
+      "preserve_whitespace": ""
+    },
+    {
+      "id": "bidi_zero_width_soft_hyphen_mix",
+      "input": "\ufeff\u202aHe\u200bl\u200cl\u200do\u00ad\u2060\u200e\u200f\u202e\u2066!\u2069",
+      "strip": "Hello!",
+      "space": "Hello!",
+      "preserve_whitespace": "Hello!"
+    },
+    {
+      "id": "whitespace_and_separators",
+      "input": "line1\nline2\tcol\r\u2028next\u2029end",
+      "strip": "line1line2colnextend",
+      "space": "line1 line2 col  next end",
+      "preserve_whitespace": "line1\nline2\tcol\rnextend"
+    }
+  ]
+}

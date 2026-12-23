@@ -2,7 +2,7 @@
  * The bytes a browser exchanges with a reach door. The contract is
  * docs/contracts/reach-door.v1.md; the Rust side is `reach_core::door` and `reach_core::door_link`, and the two are
  * held together by shared vectors (tests/reachDoorWire.test.ts) and by a real browser dialing a real door
- * (the web frontend/ probe).
+ * (the web frontend's probe).
  *
  * Pure functions over bytes: no network, no WebCrypto, nothing of the DOM. Plain TypeScript: does not
  * accept Effect's bundle cost for browser-clean `packages/`.
@@ -343,13 +343,13 @@ export interface DoorLink {
   rtcPort: number | null;
   /** A one-use invitation token, when the link pairs. */
   token: Bytes | null;
-  /**: the invitation is for a passkey; the value is whether its row asks for user verification. Only with a token. */
+  /** The invitation is for a passkey; the value is whether its row asks for user verification. Only with a token. */
   passkey: boolean | null;
-  /**: a relay door to dial when the hosts do not answer. */
+  /** A relay door to dial when the hosts do not answer. */
   relay: DoorRelay | null;
 }
 
-/**: a relay door as a link names it: where it is, and its UDP port for each door kind. */
+/** A relay door as a link names it: where it is, and its UDP port for each door kind. */
 export interface DoorRelay {
   host: string;
   port: number;

@@ -1,7 +1,7 @@
-//! (step 1): the XDG roots are `~/.config/vulpine` and `~/.local/state/vulpine`
+//! The XDG roots are `~/.config/vulpine` and `~/.local/state/vulpine`
 //! (`~/.cache/vulpine` too, for the tools; the gateway keeps nothing there). For ONE release the gateway still reads
 //! an install that has only the old root: the vulpine root wins when it exists, else the first old root that exists
-//! (`foxline`, then the `fox9` state root opened), else the vulpine root (a new install). A fall-back is
+//! (`foxline`, then the `fox9` state root), else the vulpine root (a new install). A fall-back is
 //! logged once per root. The install creates the vulpine roots and points the old names at them with a symlink
 //! only where no old root exists, so a new install and an old one both resolve to one real directory; moving an
 //! existing operator root is the install's job (never done by the gateway).

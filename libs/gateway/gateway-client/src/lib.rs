@@ -1,5 +1,4 @@
-//! `vulpine_client`: the shell-neutral Rust client of the Voice Gateway
-//! .
+//! `vulpine_client`: the shell-neutral Rust client of the Voice Gateway.
 //!
 //! One tokio worker task owns the WebSocket. It runs the bind the TypeScript
 //! Client Core runs (libs/gateway/gateway-client-ts/src/index.ts: the gateway `hello`,
@@ -10,16 +9,15 @@
 //! as. A shell talks to it through [`GatewayClient`] (commands) and
 //! [`ClientStreams`] (typed events, gateway PCM, render frames).
 //!
-//! The dependency rule (the vet's goddard and pioneer entries): this crate
+//! The dependency rule: this crate
 //! depends on `libs/gateway/gateway-protocol` and the async transport only. No UI crate and
 //! no gateway crate, so a GPUI shell, a TUI and an iOS FFI share it without
 //! reaching gateway-owned code.
 //!
-//! Round 2: `wss://` with the `rustls-tls` feature
-//! percent jitter on the backoff (549), the owner receipt kept
-//! in a 0600 file so a restarted shell resumes (550, [`OwnerStore`]) and an
-//! observer's answer to the observed session's dialog, proven by that
-//! session's owner receipt (613, [`GatewayClient::answer_observed`]).
+//! It also carries `wss://` with the `rustls-tls` feature, percent jitter on the
+//! backoff, the owner receipt kept in a 0600 file so a restarted shell resumes
+//! ([`OwnerStore`]), and an observer's answer to the observed session's dialog,
+//! proven by that session's owner receipt ([`GatewayClient::answer_observed`]).
 
 mod backoff;
 mod close_policy;
@@ -88,8 +86,7 @@ pub const CLOSE_MESSAGE_PROCESSING_FAILED: u16 = 4011;
 pub const CLOSE_GATEWAY_SILENT: u16 = 4014;
 
 /// The microphone rate the gateway requires of a frontend that declares PCM
-/// (its recogniser's rate). A text-only `ui` client declares none
-/// .
+/// (its recogniser's rate). A text-only `ui` client declares none.
 pub const GATEWAY_INPUT_SAMPLE_RATE_HZ: u32 = 24_000;
 
 /// The feature names the TypeScript Client Core declares (`CLIENT_FEATURES`).
@@ -184,8 +181,8 @@ impl SessionRequest {
 
 #[derive(Debug, Clone)]
 pub struct ClientConfig {
-    /// `ws://host:port[/path]`, or `wss://` with the `rustls-tls` feature
-    /// . No credentials in the URL.
+    /// `ws://host:port[/path]`, or `wss://` with the `rustls-tls` feature.
+    /// No credentials in the URL.
     pub gateway_url: String,
     /// The `client` name in the hello (the Admin's Voice panel shows it).
     pub client_id: String,
@@ -306,7 +303,7 @@ pub struct RenderFrame {
     pub data: RenderData,
     pub status: RenderStatus,
     pub ttl_ms: Option<u32>,
-    /// (`card.v1`): the turn the render belongs to, as the gateway
+    /// The turn the render belongs to, as the gateway
     /// stamped it; `None` from an older gateway or an unbound producer (the
     /// shell then binds it to the turn in flight).
     pub turn_id: Option<String>,
@@ -883,7 +880,7 @@ impl GatewayClient {
         self.command(Command::Feature { word, on })
     }
 
-    /// (the sheet's Persona and Voice picks): the persona and voice every later `start_session`
+    /// The persona and voice every later `start_session`
     /// asks for (`None`: the gateway's own). Only the request is kept; the caller ends the session and
     /// [`GatewayClient::reconnect`]s for it to take.
     pub fn set_profile(

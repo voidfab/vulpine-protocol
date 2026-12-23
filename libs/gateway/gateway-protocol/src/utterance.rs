@@ -1,4 +1,4 @@
-//! (epic): utterance.v1, one typed record per committed spoken utterance
+//! utterance.v1, one typed record per committed spoken utterance
 //! (`docs/contracts/utterance.v1.md`), and the Admin's per-day aggregate of those records.
 //!
 //! Privacy: numbers, closed words and the channel's labels only. Never audio, never a transcript word,

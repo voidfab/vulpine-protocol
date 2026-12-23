@@ -7,7 +7,7 @@ import {
   restoreHarnessGlobals,
 } from './clientHarness';
 
-// (docs/contracts/avatar-action.v1.md): the Client Core hands the
+// See docs/contracts/avatar-action.v1.md: the Client Core hands the
 // skin each routed `avatar_action` its own declaration applies (an
 // unsupported one is traced only), and sends the operator's one action
 // (`vulpine-glyphctl avatar`) as an `avatar_action` control. A fake socket, not a

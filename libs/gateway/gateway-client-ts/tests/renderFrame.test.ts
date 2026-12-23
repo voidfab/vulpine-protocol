@@ -14,7 +14,7 @@ import {
 type JsonValue = string | number | boolean | null | undefined | readonly JsonValue[] | { [key: string]: JsonValue };
 type JsonRecord = Record<string, JsonValue>;
 
-// (docs/contracts/answer-card.v1.md, addendum 2026-10-14): the
+// See docs/contracts/answer-card.v1.md, addendum 2026-10-14: the
 // Client Core declares the render kinds its skin draws (`render_kinds`) and
 // relays a `render` frame to its subscribers; a malformed envelope is traced,
 // never relayed. These fakes are a socket, not a gateway qualification.
@@ -73,7 +73,7 @@ describe('parseRenderFrame', () => {
   });
 
   test('the protocol lists every kind the Rust registry has', () => {
-    // and the script visual (docs/contracts/visual.v1.md): and the shown file:
+    // the script visual (docs/contracts/visual.v1.md), the shown file
     // and the named web page (docs/contracts/page.v1.md): operator-activated links (links.v1.md)
     expect(RENDER_COMPONENT_KINDS).toEqual([
       'bar.v1', 'sparkline.v1', 'table.v1', 'line.v1', 'heatmap.v1', 'card.v1', 'visual.v1', 'file.v1', 'page.v1', 'links.v1',

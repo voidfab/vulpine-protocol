@@ -1,11 +1,16 @@
 /**
  * A face's state as one table, from the
- * Stack-chan firmware (Apache-2.0; the five-UI-shelf vet's entry,
+ * Stack-chan firmware (Apache-2.0,
  * `firmware/host/modules/ui/state/face-state.ts:1-68`). Every face a rig
  * draws (shapes, an image pack, a dog or a fox) renders from this ONE
  * struct; the avatar-action verbs write it through the Face, Motion and
  * Lighting capabilities below (docs/contracts/avatar-action.v1.md, "A face
  * on a satellite").
+ *
+ * The state table, its defaults and the emotion order are adapted from
+ * https://github.com/stack-chan/stack-chan
+ * (Copyright 2021 Shinya Ishikawa, Apache-2.0) and changed: the types, the
+ * clamping, and the mood and capability parts are Vulpine's.
  *
  * No runtime imports: the ESPHome satellite bridge loads this file under
  * node's type stripping as well as through the package (a type import is
@@ -79,7 +84,7 @@ export interface FaceCapability {
 /**
  * Stack-chan's `MotionCapability` (capabilities.ts:106-112), the gaze half:
  * `lookAt` takes the rig-frame point the contract's `focus` names. Poses
- * and torque (a servo body) are not part of this slice.
+ * and torque (a servo body) are not part of this.
  */
 export interface MotionCapability {
   lookAt(x: number, y: number): void
@@ -119,8 +124,8 @@ export interface HandCapability {
  * The ten vulpine moods (`MOODS` in ./mood.ts)
  * folded onto the eight emotions, so a face that declares the `mood`
  * feature shows the gateway's mood between avatar actions (the contract's
- * precedence: presence < mood < a brain action). The table is the
- * five-UI-shelf vet's (LIFT): `sad` names reflective, `cold` and `hot`
+ * precedence: presence < mood < a brain action). In the
+ * table `sad` names reflective, `cold` and `hot`
  * are left to the producers. A mood outside the ten folds to nothing (the
  * face keeps its phase look).
  */
@@ -204,18 +209,18 @@ export function faceDeclaration(): {
   }
 }
 
-/**: a face rig's report (the `rig_report` fields): what it was asked for and what it painted. */
+/** A face rig's report (the `rig_report` fields): what it was asked for and what it painted. */
 export type FaceRigReport = {
   kind: 'face'
   manifestId: string
   state: FaceEmotion
   decode: 'table' | 'text'
   drawnAs?: string
-  /**: the mood layer the face holds (the gateway's mood and the emotion it folds onto). */
+  /** The mood layer the face holds (the gateway's mood and the emotion it folds onto). */
   mood?: { name: string; foldsTo: FaceEmotion }
 }
 
-/**: a face's mood layer as FaceRig.setMood keeps it. */
+/** A face's mood layer as FaceRig.setMood keeps it. */
 export type FaceMoodLayer = { mood: string; emotion: FaceEmotion }
 
 /**
